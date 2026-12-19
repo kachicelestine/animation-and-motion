@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.7 Two.js &amp; Zdog</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+  <style>
+    .host { height: 380px; border-radius: 12px; background: #07080c; overflow: hidden; margin: 12px 0; }
+    .host > * { display: block; width: 100%; height: 100%; }
+    .zdog-canvas { width: 100%; height: 380px; display: block; border-radius: 12px; background: #07080c; cursor: grab; margin: 12px 0; }
+    .row label { display: inline-flex; gap: 6px; align-items: center; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Two.js &amp; Zdog</h1>
+      <p><b>Two.js</b> has one drawing API with three renderers: SVG, Canvas 2D and WebGL. <b>Zdog</b> is a tiny "pseudo-3D" engine: it draws flat circles and strokes, sorted by depth, so models look 3D and cute at a few kilobytes.</p>
+    </header>
+    <div class="grid two">
+      <section class="card">
+        <h2>Two.js</h2>
+        <div class="row">
+          <label><input type="radio" name="type" value="svg" checked /> SVG</label>
+          <label><input type="radio" name="type" value="canvas" /> Canvas</label>
+          <label><input type="radio" name="type" value="webgl" /> WebGL</label>
+        </div>
+        <div id="two" class="host"></div>
+        <p class="readout" id="two-info"></p>
+      </section>
+      <section class="card">
+        <h2>Zdog</h2>
+        <canvas class="zdog-canvas" width="600" height="380" aria-label="Zdog pseudo-3D model. Drag to rotate."></canvas>
+        <p class="readout">Drag to rotate. Zdog has no lighting or real 3D: just flat shapes ordered back to front.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

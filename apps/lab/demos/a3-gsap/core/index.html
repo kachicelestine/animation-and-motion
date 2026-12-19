@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.1 GSAP core</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · GSAP</div>
+      <h1>GSAP core: tweens, timelines, stagger</h1>
+      <p>GSAP tweens numbers on any object. Timelines sequence tweens with a position parameter, so overlaps and offsets are easy to choreograph and the whole thing can be scrubbed, reversed and sped up.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>Timeline with labels</h2>
+        <div class="stage tall" id="scene">
+          <div class="tl-box a"></div><div class="tl-box b"></div><div class="tl-box c"></div>
+          <div class="tl-title">Choreography</div>
+        </div>
+        <div class="row">
+          <button class="btn" data-tl="play">Play</button><button class="btn" data-tl="pause">Pause</button>
+          <button class="btn" data-tl="reverse">Reverse</button><button class="btn" data-tl="intro">→ intro</button>
+          <button class="btn" data-tl="spin">→ spin</button><button class="btn" data-tl="slow">timeScale 0.3</button>
+          <button class="btn" data-tl="normal">timeScale 1</button>
+        </div>
+        <input type="range" id="progress" min="0" max="1" step="0.001" value="0" style="width:100%" aria-label="Timeline progress" />
+      </section>
+      <section class="card"><h2>Stagger grid</h2>
+        <div class="stagger-grid" id="stagger"></div>
+        <div class="row">
+          <button class="btn" data-from="start">from: start</button><button class="btn" data-from="center">from: center</button>
+          <button class="btn" data-from="edges">from: edges</button><button class="btn" data-from="random">from: random</button>
+        </div>
+      </section>
+      <section class="card"><h2><code>gsap.quickTo()</code> follower</h2>
+        <p>Move the mouse inside. quickTo reuses one tween per property, which is far cheaper than creating a tween per mousemove.</p>
+        <div class="stage tall" id="quick-area"><div class="follower" id="follower"></div></div>
+      </section>
+      <section class="card"><h2>Tweening plain objects &amp; <code>matchMedia</code></h2>
+        <p>The number is a JS object property animated by GSAP. The card motion switches to a fade when reduced motion is on.</p>
+        <div class="stage"><div class="big-number" id="num">0</div></div>
+        <div class="row"><button class="btn primary" id="count">Count to 1,000,000</button></div>
+        <div class="readout" id="mm"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

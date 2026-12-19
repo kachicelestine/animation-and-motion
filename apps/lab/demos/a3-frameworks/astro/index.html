@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.20 Astro ClientRouter</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Framework-native</div>
+      <h1>Astro <code>&lt;ClientRouter /&gt;</code></h1>
+      <p>Astro is a framework with its own build, so this demo is a separate app in <code>apps/astro-transitions</code>. It shows cross-page view transitions in a real multi-page site: shared elements, built-in and custom animations, a persisted nav bar, and router events.</p>
+    </header>
+
+    <div id="status" class="support info">Checking whether the Astro dev server is running on port 4321…</div>
+
+    <section class="card">
+      <h2>How to run it</h2>
+      <ol>
+        <li>Open a second terminal in the project root.</li>
+        <li>Run <code>pnpm dev:astro</code>.</li>
+        <li>Open <a id="open" href="http://localhost:4321/" target="_blank" rel="noopener">http://localhost:4321/</a>. This page re-checks every 3 seconds.</li>
+      </ol>
+      <h2>What to look for</h2>
+      <ul>
+        <li>Click a card: the colored swatch and title morph into the detail page (<code>transition:name</code>).</li>
+        <li>Use the browser back button: the morph runs in reverse.</li>
+        <li>Type in the nav input, then navigate: the text and the spinner survive (<code>transition:persist</code>).</li>
+        <li>Open About: its section uses a custom keyframe animation (<code>transition:animate={...}</code>).</li>
+        <li>Watch the event log in the nav: <code>astro:before-preparation</code> → <code>astro:after-swap</code> → <code>astro:page-load</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module">
+    const status = document.getElementById('status');
+    async function check() {
+      try {
+        // no-cors: we can't read the response, but a network error means "not running"
+        await fetch('http://localhost:4321/', { mode: 'no-cors', cache: 'no-store' });
+        status.className = 'support ok';
+        status.innerHTML = 'The Astro dev server is running. <a href="http://localhost:4321/" target="_blank" rel="noopener">Open it →</a>';
+      } catch {
+        status.className = 'support no';
+        status.innerHTML = 'The Astro dev server isn’t running. Run <code>pnpm dev:astro</code> in a second terminal.';
+      }
+    }
+    check();
+    setInterval(check, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C3.2 Three.js WebGPURenderer + TSL</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C3 · WebGPU</div>
+      <h1>Three.js WebGPURenderer and TSL</h1>
+      <p>Three.js’s new renderer runs on WebGPU and falls back to WebGL 2 by itself. Its materials are written in <b>TSL</b> (Three Shading Language): JavaScript functions that build a node graph, which Three.js compiles to <b>WGSL</b> for WebGPU or <b>GLSL</b> for WebGL. The blob is a TSL material; the particles are moved by a TSL <b>compute</b> shader, which still works on the WebGL 2 fallback.</p>
+    </header>
+    <div class="row controls">
+      <label>backend <select id="backend"><option value="auto">auto (WebGPU if available)</option><option value="webgl">force WebGL 2</option></select></label>
+      <label>particles <select id="count"><option value="50000">50,000</option><option value="200000" selected>200,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option></select></label>
+      <label>swirl <input type="range" id="swirl" min="0" max="4" step="0.05" value="1.6" /></label>
+      <label>turbulence <input type="range" id="turb" min="0" max="4" step="0.05" value="1.2" /></label>
+      <label>blob noise <input type="range" id="amp" min="0" max="0.8" step="0.01" value="0.3" /></label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage"><canvas id="c" aria-label="A glowing blob with particles orbiting it. Click to push the particles outward."></canvas><div class="hud">Click: pulse · drag: orbit</div></div>
+    <section class="card code-card">
+      <h2>The blob’s material in TSL</h2>
+      <pre><code id="tsl-src"></code></pre>
+    </section>
+    <section class="card code-card">
+      <h2>What Three.js generated from it</h2>
+      <div class="row">
+        <button class="btn" id="show-vs">Show vertex shader</button>
+        <button class="btn" id="show-fs">Show fragment shader</button>
+        <span class="readout" id="lang"></span>
+      </div>
+      <pre><code id="gen-src">Press a button: Three.js returns the shader it built for the current backend.</code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

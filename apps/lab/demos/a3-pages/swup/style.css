@@ -1,0 +1,5 @@
+/* Swup waits for transitions on elements matching [class*="transition-"]. */
+html.is-changing .transition-main { transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1), filter .35s ease; }
+html.is-animating .transition-main { opacity: 0; transform: translateY(24px) scale(.98); filter: blur(6px); }
+/* Leaving and entering can differ: leave upward, enter from below */
+html.is-leaving .transition-main { transform: translateY(-24px) scale(.98); }

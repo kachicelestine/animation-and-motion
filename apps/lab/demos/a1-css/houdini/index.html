@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.13 Houdini Paint API</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Houdini Paint API</h1>
+      <p>A paint worklet is a tiny JavaScript drawing function the browser calls whenever an element needs painting. Feed it registered custom properties, animate those with CSS, and the drawing animates. (Its sibling, the Animation Worklet, was abandoned.)</p>
+    </header>
+    <div id="support"></div>
+    <div class="grid">
+      <section class="card"><h2><code>paint(ripples)</code></h2><div class="paint ripples">Hover me</div><pre>background-image: paint(ripples);
+animation: ripple-t 2.4s linear infinite;  /* animates --t */</pre></section>
+      <section class="card"><h2><code>paint(blobs)</code></h2><div class="paint blobs">Hover me</div><pre>--seed, --t and --blob-color are
+inputProperties of the worklet</pre></section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

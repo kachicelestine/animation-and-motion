@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.2 GSAP ScrollTrigger</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <nav class="jump">
+    <button class="btn" data-to="#s-toggle">toggleActions</button>
+    <button class="btn" data-to="#s-scrub">scrub</button>
+    <button class="btn" data-to="#s-pin">pin</button>
+    <button class="btn" data-to="#s-batch">batch</button>
+    <button class="btn" data-to="#s-observer">Observer</button>
+  </nav>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · GSAP</div>
+      <h1>ScrollTrigger, ScrollTo &amp; Observer</h1>
+      <p>ScrollTrigger links animations to scroll: play on enter, scrub with scroll, pin sections, snap, and batch many elements. Start and end markers are on so you can see the trigger points. The buttons on the left use ScrollToPlugin.</p>
+    </header>
+    <div class="spacer">Scroll ↓</div>
+
+    <section id="s-toggle" class="sect">
+      <h2 class="section-title">toggleActions: <code>"play reverse play reverse"</code></h2>
+      <div class="row toggles"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+    </section>
+
+    <section id="s-scrub" class="sect">
+      <h2 class="section-title">scrub: a timeline tied to scroll, with 1 s smoothing</h2>
+      <div class="scrub-track"><div class="scrub-ball"></div></div>
+    </section>
+  </main>
+
+  <section id="s-pin" class="pin-section">
+    <div class="pin-inner">
+      <h2>Pinned while the timeline plays</h2>
+      <div class="pin-cards"><div class="pc">1</div><div class="pc">2</div><div class="pc">3</div><div class="pc">4</div></div>
+      <div class="pin-progress"><span></span></div>
+    </div>
+  </section>
+
+  <main class="page" style="padding-top:40px">
+    <section id="s-batch" class="sect">
+      <h2 class="section-title">ScrollTrigger.batch(): many elements, grouped staggers</h2>
+      <div class="batch-grid" id="batch"></div>
+    </section>
+
+    <section id="s-observer" class="sect">
+      <h2 class="section-title">Observer: wheel, touch &amp; pointer as one event stream</h2>
+      <p class="desc">Wheel, swipe or drag inside the box. Observer normalizes the input into up/down callbacks, which is how full-page “slide” sites are built.</p>
+      <div class="observer-box" id="obs"><div class="slides" id="slides"><div>Slide 1</div><div>Slide 2</div><div>Slide 3</div><div>Slide 4</div></div></div>
+    </section>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

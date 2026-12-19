@@ -1,0 +1,7 @@
+#mojs-stage { cursor: crosshair; }
+.hint { color: var(--muted); font-size: 13px; }
+.sm-zone { height: 70vh; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; align-content: center; gap: 12px; color: var(--muted); margin-bottom: 40px; }
+#sm-box { transition: transform .6s cubic-bezier(.2,.9,.3,1.4), background .6s; }
+#sm-box.active { transform: scale(1.8) rotate(45deg); background: var(--accent-3); }
+.aos-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.aos-grid .card { height: 160px; justify-content: center; align-items: center; font-weight: 800; }

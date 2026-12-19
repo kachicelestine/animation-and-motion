@@ -1,0 +1,5 @@
+.tw-lanes { display: grid; gap: 6px; }
+.tw-lane { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; }
+.tw-track { position: relative; height: 34px; border-radius: 8px; background: #0e1116; }
+.tw-track .dot { position: absolute; top: 10px; left: 8px; }
+#chain-box { position: absolute; left: 40px; top: 40px; }

@@ -1,0 +1,5 @@
+.controls { margin-bottom: 12px; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; }
+.stage-canvas { width: 100%; height: 60vh; min-height: 360px; display: block; border-radius: 16px; background: #07080c; cursor: crosshair; touch-action: none; }
+.code-card { margin-top: 24px; }
+.code-card pre { margin: 0; overflow: auto; font-size: 13px; line-height: 1.5; color: var(--text); }

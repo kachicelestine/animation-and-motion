@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C3.4 gpu-curtains: WebGPU shaders on DOM images</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    /* gpu-curtains draws every plane into one fixed, full-window canvas behind the page. */
+    #gpu-curtains { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .page { position: relative; z-index: 1; }
+    .gallery { display: grid; gap: 48px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); margin-top: 32px; }
+    /* Square corners: the WebGPU plane is a rectangle and cannot follow a CSS border-radius. */
+    .plane { aspect-ratio: 16 / 9; overflow: hidden; background: #13161d; cursor: pointer; }
+    .plane img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* The second image is only a texture source for the hover transition. */
+    .plane img + img { display: none; }
+    /* Once WebGPU has taken over a plane, hide its <img>: the canvas draws it instead. */
+    /* The canvas sits behind the page, so the element must also drop its background to let it show. */
+    .plane.gpu-ready { background: transparent; }
+    .plane.gpu-ready img { opacity: 0; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .hud { position: fixed; right: 16px; bottom: 16px; z-index: 2; font: 600 12px/1.4 ui-monospace, Consolas, monospace; color: var(--accent-3); background: rgba(7, 8, 12, .7); padding: 6px 10px; border-radius: 8px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div id="gpu-curtains"></div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C3 · WebGPU · DOM</div>
+      <h1>gpu-curtains: WebGPU shaders on DOM images</h1>
+      <p>The WebGPU rewrite of curtains.js (C2.20), by the same author, with shaders in WGSL. Each figure keeps its <code>&lt;img&gt;</code> elements for layout, accessibility and as a fallback; gpu-curtains turns them into textures on a plane that follows the element. <b>Hover</b> an image: it dissolves into the next frame along a noise pattern and bulges toward you. <b>Scroll fast</b>: the planes bend and split their colors with scroll velocity. Compare with C2.20 for the same effects in WebGL.</p>
+    </header>
+    <div class="gallery" id="gallery">
+      <figure><div class="plane"><img src="/media/frames/f_000.webp" alt="Fractal zoom, frame 1" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_030.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 1 → 31</figcaption></figure>
+      <figure><div class="plane"><img src="/media/frames/f_030.webp" alt="Fractal zoom, frame 31" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_060.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 31 → 61</figcaption></figure>
+      <figure><div class="plane"><img src="/media/frames/f_060.webp" alt="Fractal zoom, frame 61" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_090.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 61 → 91</figcaption></figure>
+      <figure><div class="plane"><img src="/media/frames/f_090.webp" alt="Fractal zoom, frame 91" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_105.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 91 → 106</figcaption></figure>
+      <figure><div class="plane"><img src="/media/frames/f_105.webp" alt="Fractal zoom, frame 106" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_119.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 106 → 120</figcaption></figure>
+      <figure><div class="plane"><img src="/media/frames/f_119.webp" alt="Fractal zoom, frame 120" data-texture-name="frameA" crossorigin="anonymous" /><img src="/media/frames/f_000.webp" alt="" data-texture-name="frameB" crossorigin="anonymous" /></div><figcaption>Frame 120 → 1</figcaption></figure>
+    </div>
+    <section class="card code-card" style="margin-top: 48px">
+      <h2>The fragment shader (WGSL)</h2>
+      <pre><code id="fs-src"></code></pre>
+    </section>
+    <div class="spacer">End of gallery</div>
+  </main>
+  <div class="hud" id="hud">scroll velocity 0</div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

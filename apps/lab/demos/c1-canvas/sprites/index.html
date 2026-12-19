@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.9 Sprite sheets &amp; image sequences</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Sprite sheets &amp; scroll-scrubbed image sequences</h1>
+      <p>Two classic raster techniques. A <b>sprite sheet</b> packs every frame of an animation into one image; each frame you copy one tile with <code>drawImage()</code>. An <b>image sequence</b> is a folder of frames; scrubbing it with the scroll position is how Apple-style product pages "play a video" as you scroll.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Sprite sheet (8 × 4 tiles)</h2>
+        <div class="sprite-row">
+          <canvas id="sprite" width="256" height="256" aria-label="Animated sprite"></canvas>
+          <div class="sheet-wrap"><img src="/media/sprite.png" alt="The full sprite sheet" id="sheet" /><div class="tile-marker" id="marker"></div></div>
+        </div>
+        <label class="row">sprite FPS <input type="range" id="fps" min="1" max="60" value="24" /> <output id="fps-out">24</output></label>
+        <p class="readout">The sprite runs at its own frame rate. Your display may refresh at 60, 120 or 144 Hz; a 12 FPS sprite still shows each tile for 1/12 s.</p>
+      </section>
+      <section class="card">
+        <h2>Why not just use a video?</h2>
+        <ul>
+          <li>Seeking a video to an exact frame on every scroll event is slow unless every frame is a keyframe (see D.2).</li>
+          <li>Images decode independently, so any frame can be shown instantly once loaded.</li>
+          <li>The cost: many requests and more bytes. Preload, and use WebP/AVIF.</li>
+        </ul>
+        <div class="loader"><div id="load-bar"></div></div>
+        <p class="readout" id="load-info">Loading 120 frames…</p>
+      </section>
+    </div>
+
+    <section class="scrub-section" id="scrub">
+      <div class="sticky">
+        <canvas id="seq" aria-label="Image sequence controlled by scrolling"></canvas>
+        <div class="seq-label readout" id="seq-info">Scroll ↓</div>
+      </div>
+    </section>
+    <div class="spacer">End of the sequence</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

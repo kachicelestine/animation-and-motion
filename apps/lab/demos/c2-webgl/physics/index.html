@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.9 Physics: cannon-es and Rapier</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Physics: cannon-es and Rapier</h1>
+      <p>A physics engine moves bodies; Three.js only draws them. Each frame the engine advances in fixed 1/60 s steps (an accumulator catches up after slow frames), then the code copies every body’s position and rotation onto an instanced mesh. <b>cannon-es</b> is plain JavaScript; <b>Rapier</b> is Rust compiled to WebAssembly.</p>
+    </header>
+
+    <div class="row controls">
+      <button class="btn primary" id="drop">Drop 50 boxes in both</button>
+      <button class="btn" id="reset">Reset</button>
+      <label><input type="checkbox" id="spheres" /> spheres instead of boxes</label>
+    </div>
+    <div class="grid two">
+      <section class="card">
+        <h2>cannon-es</h2>
+        <div class="gl-stage short" id="cannon"><div class="hud" id="cannon-hud"></div></div>
+      </section>
+      <section class="card">
+        <h2>Rapier (WASM)</h2>
+        <div class="gl-stage short" id="rapier"><div class="hud" id="rapier-hud"></div></div>
+      </section>
+    </div>
+    <section class="card code-card">
+      <h2>Fixed timestep</h2>
+      <pre><code>acc += frameDelta;
+while (acc >= STEP) {        // STEP = 1/60 s, whatever the display refresh rate
+  world.step(STEP);
+  acc -= STEP;
+}
+for (const body of bodies) mesh.setMatrixAt(i, matrixFrom(body.position, body.quaternion));</code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

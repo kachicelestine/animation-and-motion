@@ -1,0 +1,10 @@
+.spinner { animation: spin 3s linear infinite; transition: scale .6s; }
+.spinner:hover { scale: 1.4; }
+@keyframes spin { to { rotate: 1turn; } }
+video { width: 100%; border-radius: 8px; background: #000; }
+.io-list { height: 200px; overflow: auto; border-radius: 8px; border: 1px solid var(--line); padding: 8px; display: grid; gap: 8px; }
+.io-list div { height: 70px; border-radius: 8px; background: var(--panel-2); display: grid; place-items: center; transition: background .3s, color .3s; color: var(--muted); }
+.io-list div.in { background: #1d3b2a; color: #7dffb0; }
+.resizable { resize: both; overflow: hidden; width: 260px; height: 120px; min-width: 120px; min-height: 60px; max-width: 100%; border: 1px solid var(--accent); border-radius: 8px; display: grid; place-items: center; }
+#ro-text { font-weight: 800; white-space: nowrap; }
+.scroller { height: 160px; overflow: auto; border-radius: 8px; border: 1px solid var(--line); }

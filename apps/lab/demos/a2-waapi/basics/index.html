@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A2.1 element.animate()</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A2 · Web Animations API</div>
+      <h1><code>element.animate()</code> &amp; the Animation object</h1>
+      <p>WAAPI exposes the browser's animation engine to JavaScript. You get an <code>Animation</code> object you can play, pause, reverse, seek, speed up, await and commit. It runs on the compositor when it can, just like CSS.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>Transport controls</h2>
+        <div class="stage"><div class="box" id="player"></div></div>
+        <div class="row">
+          <button class="btn" data-a="play">Play</button><button class="btn" data-a="pause">Pause</button>
+          <button class="btn" data-a="reverse">Reverse</button><button class="btn" data-a="slow">0.25×</button>
+          <button class="btn" data-a="fast">2×</button><button class="btn" data-a="finish">Seek to end</button>
+        </div>
+        <input type="range" id="scrub" min="0" max="1000" value="0" style="width:100%" aria-label="Scrub" />
+        <div class="readout" id="state"></div>
+      </section>
+      <section class="card"><h2>Sequencing with <code>finished</code></h2>
+        <div class="stage"><div class="row" style="gap:18px"><div class="box sm s"></div><div class="box sm s"></div><div class="box sm s"></div></div></div>
+        <button class="btn primary" id="seq">Run sequence</button>
+        <pre>for (const el of boxes) {
+  await el.animate(keyframes, 400).finished;
+}</pre>
+      </section>
+      <section class="card"><h2>Composite modes</h2>
+        <p>Each box has a running rotate wiggle. A second animation adds <code>translateX(80px)</code> with a different <code>composite</code> value.</p>
+        <div class="comp-grid">
+          <div><div class="box sm c" data-c="replace"></div><code>replace</code></div>
+          <div><div class="box sm c" data-c="add"></div><code>add</code></div>
+          <div><div class="box sm c" data-c="accumulate"></div><code>accumulate</code></div>
+        </div>
+        <button class="btn" id="comp">Run</button>
+      </section>
+      <section class="card"><h2><code>commitStyles()</code> &amp; <code>KeyframeEffect</code></h2>
+        <div class="stage"><div class="row" style="gap:40px"><div><div class="box sm" id="nocommit"></div><p class="cap">no commit</p></div><div><div class="box sm" id="commit"></div><p class="cap">commitStyles()</p></div></div></div>
+        <div class="row"><button class="btn primary" id="do-commit">Animate &amp; commit</button><button class="btn" id="cancel">Cancel all</button></div>
+        <pre>const effect = new KeyframeEffect(el, frames, { duration: 600, fill: 'forwards' });
+const anim = new Animation(effect, document.timeline);
+anim.play(); await anim.finished;
+anim.commitStyles(); anim.cancel();</pre>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

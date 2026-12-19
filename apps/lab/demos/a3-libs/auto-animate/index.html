@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.13 AutoAnimate</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Other engines</div>
+      <h1>AutoAnimate</h1>
+      <p>Zero configuration: call <code>autoAnimate(parent)</code> once. It observes the children and animates adds, removes and moves automatically.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>With <code>autoAnimate(list)</code></h2>
+        <div class="row"><button class="btn primary" data-act="add">Add</button><button class="btn" data-act="sort">Sort</button><button class="btn" data-act="shuffle">Shuffle</button></div>
+        <ul class="aa-list" id="with"></ul>
+      </section>
+      <section class="card"><h2>Without (same DOM changes)</h2>
+        <p class="desc">The same buttons change this list too, with no animation.</p>
+        <ul class="aa-list" id="without"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

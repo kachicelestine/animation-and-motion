@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C4.1 HTML-in-Canvas: live DOM in a 2D canvas</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C4 · HTML-in-Canvas · experimental</div>
+      <h1>HTML-in-Canvas: real, interactive HTML drawn by a canvas</h1>
+      <p>Until now a canvas could not draw HTML: libraries re-implemented text and layout, or screenshotted the DOM. The <b>HTML-in-Canvas</b> proposal lets a <code>&lt;canvas&gt;</code> lay out its own child elements and draw them like images, while they stay real DOM: focusable, selectable, readable by screen readers, and clickable where they are drawn. Below, a live form is drawn with canvas effects applied. Type in it and click it: the drawing updates on the canvas <code>paint</code> event.</p>
+    </header>
+    <div class="row controls">
+      <label>effect <select id="effect"><option value="wobble" selected>wobble (canvas transform)</option><option value="reflection">reflection</option><option value="slices">glitch slices</option><option value="none">none</option></select></label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div id="support-table" class="support-table"></div>
+    <div class="hic-stage">
+      <canvas id="c" aria-label="A form drawn by the canvas; its controls remain usable">
+        <form class="hic-card" id="card">
+          <div class="hic-title">Hello, <span id="name-out">canvas</span> <span class="hic-spinner" aria-hidden="true"></span></div>
+          <label>Your name <input id="name" value="canvas" autocomplete="off" /></label>
+          <label>Hue <input type="range" id="hue" min="0" max="360" value="220" /></label>
+          <label class="hic-check"><input type="checkbox" id="bold" checked /> bold heading</label>
+          <button type="button" class="btn" id="count">Clicked 0 times</button>
+          <p class="hic-note">This is ordinary HTML: CSS layout, fonts, a CSS animation and form controls.</p>
+        </form>
+      </canvas>
+      <div id="fallback" class="hic-fallback"></div>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

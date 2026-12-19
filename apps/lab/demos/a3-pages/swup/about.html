@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.24 Swup · About</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="./index.html">Home</a>
+    <a href="./about.html">About</a>
+    <span class="log" id="log">html classes: –</span>
+  </nav>
+
+  <main id="swup" class="page transition-main">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Page transitions</div>
+      <h1>About this page</h1>
+      <p>This is <code>about.html</code>. Swup replaced only <code>#swup</code>; the nav stayed. The animation is pure CSS in <code>style.css</code>, keyed on <code>html.is-animating</code>.</p>
+    </header>
+    <div class="hero about">About</div>
+    <div class="cards">
+      <div class="card"><h3>Direction</h3><p>Going back adds <code>is-animating</code> too. Read <code>visit.history.direction</code> in a hook to animate backwards.</p></div>
+      <div class="card"><h3>Plugins</h3><p>Official plugins add scroll restoration, head updates, forms, progress bars and JavaScript animations.</p></div>
+      <div class="card"><h3>Today</h3><p>Swup can also use native view transitions with <code>native: true</code>.</p></div>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

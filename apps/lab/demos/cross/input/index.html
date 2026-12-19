@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.1 Input drivers: pointer, drag, gestures, tilt, gamepad</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    .pad { position: relative; height: 300px; border-radius: 10px; background: #0e1116; border: 1px dashed #2a303c; overflow: hidden; touch-action: none; user-select: none; }
+    .follower { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none; will-change: transform; }
+    .follower.raw { background: #9aa3b2; width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+    .follower.lerp { background: var(--accent-2); }
+    .follower.damp { background: var(--accent); box-shadow: 0 0 0 3px #8ab4ff33; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    #vel { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+    .card-drag { position: absolute; left: 0; top: 0; width: 120px; height: 80px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; cursor: grab;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0d11; box-shadow: 0 12px 30px #0008; will-change: transform; }
+    .card-drag.dragging { cursor: grabbing; }
+    .tile { position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 18px; will-change: transform;
+      background: conic-gradient(from 0deg, #8ab4ff, #ff7ab6, #ffd27a, #7dffb0, #8ab4ff); display: grid; place-items: center; color: #0b0d11; font-weight: 800; }
+    .tilt-wrap { perspective: 700px; display: grid; place-items: center; height: 260px; }
+    .tilt { width: 220px; height: 140px; border-radius: 16px; transform-style: preserve-3d; will-change: transform; display: grid; place-items: center; font-weight: 700;
+      background: linear-gradient(135deg, #2b4a86, #6b2b86); box-shadow: 0 20px 40px #0009; position: relative; }
+    .tilt .shine { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), #ffffff40, transparent 55%); }
+    .ship { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 30px solid var(--accent-3); margin: -15px 0 0 -14px; will-change: transform; }
+    .ship.pulse { filter: drop-shadow(0 0 14px var(--accent-3)); }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 1 · Drivers</div>
+      <h1>Input drivers: what moves the animation</h1>
+      <p>Time is one driver of animation. Input is another: the pointer, a drag, two fingers, the tilt of a phone, a game controller. The same pattern repeats on every card below. Events only record the latest input in a variable, and the frame loop turns that into motion with smoothing, velocity and limits. Animating inside the event handler ties the motion to how often the device sends events.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>1 · Pointer follow: raw, lerp, damp</h2>
+        <div class="pad" id="follow"><canvas id="vel"></canvas>
+          <div class="follower lerp" id="f-lerp"></div><div class="follower damp" id="f-damp"></div><div class="follower raw" id="f-raw"></div>
+        </div>
+        <div class="legend"><span><i style="background:#9aa3b2"></i>raw pointer</span><span><i style="background:var(--accent-2)"></i>lerp 0.1 per frame</span><span><i style="background:var(--accent)"></i>damp λ=8 per second</span></div>
+        <label class="inline">Simulate a <select id="hz"><option value="0">native</option><option value="30">30 Hz</option><option value="144">144 Hz</option></select> display</label>
+        <div class="readout" id="follow-out">move the pointer over the pad</div>
+        <p class="desc">“lerp 0.1 per frame” moves 10% of the way each frame, so it is twice as fast at 120 Hz as at 60 Hz. <code>damp</code> uses <code>1 − e<sup>−λ·dt</sup></code> and feels the same at any refresh rate. Switch the simulated rate and watch the pink dot change speed while the blue one does not. The line shows the pointer's velocity, computed from <code>getCoalescedEvents()</code>.</p>
+      </section>
+
+      <section class="card">
+        <h2>2 · Drag with inertia and rubber-band edges</h2>
+        <div class="pad" id="drag"><div class="card-drag" id="dragee">drag &amp; fling</div></div>
+        <div class="row">
+          <label class="inline">friction <input type="range" id="friction" min="1" max="12" step="0.5" value="4" /></label>
+          <label class="inline"><input type="checkbox" id="snap" /> snap to 3×2 grid</label>
+        </div>
+        <div class="readout" id="drag-out"></div>
+        <p class="desc"><code>setPointerCapture</code> keeps the drag alive outside the pad. On release, the card keeps the velocity of the last ~80 ms and decays with friction. Past an edge it moves at a fraction of the pointer's speed, then springs back, as native scroll views do. With snapping on, it predicts where it would stop and springs to the nearest cell instead.</p>
+      </section>
+
+      <section class="card">
+        <h2>3 · Pinch, rotate and pan (two pointers)</h2>
+        <div class="pad" id="gesture"><div class="tile" id="tile">pinch me</div></div>
+        <div class="row"><button class="btn" id="g-reset">Reset</button><span class="readout" id="g-out"></span></div>
+        <p class="desc">On a touch screen, use two fingers. On a trackpad, pinch (the browser sends <code>wheel</code> with <code>ctrlKey</code>). With a mouse, drag to pan, Ctrl + wheel to zoom and Shift + wheel to rotate (the plain wheel still scrolls the page). Scale, rotation and pan come from the distance, angle and midpoint of the two pointers, and the tile follows them exactly, with no smoothing: when the user moves something directly, any lag feels broken.</p>
+      </section>
+
+      <section class="card">
+        <h2>4 · Device tilt (DeviceOrientation)</h2>
+        <div class="tilt-wrap" id="tilt-wrap"><div class="tilt" id="tilt"><div class="shine"></div>tilt your phone</div></div>
+        <div class="row"><button class="btn" id="tilt-perm">Enable motion sensors</button><span class="readout" id="tilt-out">no sensor data yet; using the pointer</span></div>
+        <p class="desc">Phones report <code>beta</code> (front-back) and <code>gamma</code> (left-right) in degrees. iOS asks for permission from a click (<code>DeviceOrientationEvent.requestPermission()</code>). On desktop the card falls back to the pointer. Keep the effect small: following the device's motion can make some people motion-sick (see X.9).</p>
+      </section>
+
+      <section class="card">
+        <h2>5 · Gamepad</h2>
+        <div class="pad" id="gp-pad" style="height: 240px"><div class="ship" id="ship"></div></div>
+        <div class="readout" id="gp-out">connect a controller and press any button</div>
+        <p class="desc">The Gamepad API has no events for sticks or buttons, only <code>gamepadconnected</code>. You read <code>navigator.getGamepads()</code> every frame. The left stick moves the ship with a dead zone. Button A (button 0) fires a pulse and a rumble if the controller supports <code>vibrationActuator</code>.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

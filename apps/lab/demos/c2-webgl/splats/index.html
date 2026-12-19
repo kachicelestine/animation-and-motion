@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.8 Gaussian splats (Spark)</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Gaussian splats with Spark</h1>
+      <p>A Gaussian splat is a soft, colored 3D ellipsoid. Millions of them, usually captured from photos, make photoreal scenes. <a href="https://sparkjs.dev" target="_blank" rel="noopener">Spark</a> renders splats inside a normal Three.js scene, sorted together with meshes. Here a galaxy of splats is generated in code, and a GPU modifier written in GLSL moves every splat each frame.</p>
+    </header>
+
+    <div class="row controls">
+      <label>splats <input type="range" id="count" min="20000" max="400000" step="10000" value="150000" /> <output id="count-out">150,000</output></label>
+      <label>wave <input type="range" id="wave" min="0" max="0.6" step="0.01" value="0.15" /></label>
+      <label>spin <input type="range" id="spin" min="0" max="1" step="0.01" value="0.15" /></label>
+      <button class="btn" id="reseed">Re-seed</button>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage" id="stage"></div>
+
+    <section class="card code-card">
+      <h2>The GPU modifier</h2>
+      <p class="desc">Spark compiles this into its splat shader. <code>t</code> and <code>amp</code> are uniforms that JavaScript updates each frame; the splats themselves are never re-uploaded.</p>
+      <pre><code id="mod-src"></code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

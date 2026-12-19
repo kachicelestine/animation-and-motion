@@ -1,0 +1,191 @@
+import type { Branch } from './types';
+
+export const c2: Branch = {
+  key: 'c2',
+  title: 'C2 · WebGL',
+  blurb: 'GPU drawing with shaders: a JavaScript binding to OpenGL ES that ANGLE translates to Direct3D, Metal or Vulkan. Raw WebGL2, thin wrappers, 3D engines and their framework bindings, 2D GPU engines, shader effects, physics, data visualization, and exported runtimes.',
+  demos: [
+    /* ---------- Raw & wrappers ---------- */
+    {
+      id: 'C2.1', path: 'demos/c2-webgl/raw/', title: 'Raw WebGL2: shaders, buffers, instancing',
+      covers: ['getContext("webgl2")', 'GLSL ES 3.0 vertex + fragment shaders', 'VAO & buffers', 'instanced drawing', 'uniforms over time'],
+      tags: ['gpu'],
+      try: ['Raise the instance count to 200,000 and watch the fps.', 'Toggle additive blending.', 'Read the vertex shader below the canvas.'],
+      notice: ['One draw call renders every instance. The GPU runs the vertex shader once per vertex per instance.'],
+    },
+    {
+      id: 'C2.2', path: 'demos/c2-webgl/wrappers/', title: 'Thin wrappers: OGL, regl, twgl.js, luma.gl',
+      covers: ['OGL', 'regl (functional, stateless)', 'twgl.js', 'luma.gl 9'],
+      tags: ['gpu'],
+      try: ['Compare the four canvases and their code: the same animated shader, four APIs.'],
+      notice: ['Wrappers remove WebGL boilerplate but keep you close to shaders. Engines like Three.js add scenes, materials and loaders.'],
+    },
+    /* ---------- Three.js ---------- */
+    {
+      id: 'C2.3', path: 'demos/c2-webgl/three-basics/', title: 'Three.js: scene, glTF, AnimationMixer',
+      covers: ['Scene / Camera / Renderer', 'GLTFLoader', 'AnimationMixer crossFadeTo', 'OrbitControls', 'shadows'],
+      tags: ['gpu'],
+      try: ['Switch between Survey, Walk and Run: the mixer cross-fades between clips.', 'Orbit with the mouse.'],
+      notice: ['Skeletal animation lives in the glTF file; Three.js blends clips by weight each frame.'],
+    },
+    {
+      id: 'C2.4', path: 'demos/c2-webgl/three-shaders/', title: 'Three.js shaders + LYGIA',
+      covers: ['ShaderMaterial', 'vertex displacement with noise', 'LYGIA shader functions', 'uniforms from JS'],
+      tags: ['gpu'],
+      try: ['Drag the sliders: amplitude, frequency, speed. Move the mouse over the blob.'],
+      notice: ['The shape changes on the GPU: the vertex shader moves every vertex each frame. JavaScript only updates a few uniforms.'],
+    },
+    {
+      id: 'C2.5', path: 'demos/c2-webgl/three-postprocessing/', title: 'Post-processing (pmndrs/postprocessing)',
+      covers: ['EffectComposer', 'Bloom', 'Depth of field', 'Chromatic aberration', 'Vignette & noise', 'tone mapping'],
+      tags: ['gpu'],
+      try: ['Toggle each effect and adjust its strength.'],
+      notice: ['Effects run on the rendered image as full-screen shader passes. pmndrs merges several effects into one pass.'],
+    },
+    {
+      id: 'C2.6', path: 'demos/c2-webgl/three-scroll/', title: 'Scroll story: GSAP ScrollTrigger drives Three.js',
+      covers: ['ScrollTrigger scrub', 'camera path', 'tweening Three.js objects and uniforms'],
+      tags: ['gpu'],
+      try: ['Scroll slowly through the chapters, then scroll back up.'],
+      notice: ['GSAP tweens any number, so it can drive camera positions and shader uniforms just like CSS.'],
+    },
+    {
+      id: 'C2.7', path: 'demos/c2-webgl/theatre/', title: 'Theatre.js', tags: ['gpu', 'at-risk'],
+      covers: ['@theatre/core sheets & objects', '@theatre/studio timeline editor', 'sequence.play()'],
+      try: ['Press Show studio. Select Cube in the outline, then drag keyframes in the timeline at the bottom.', 'Press Reset my edits to go back to the generated keyframes.'],
+      notice: ['Theatre.js is a visual timeline for code. Its last public release was 0.7 (2023); version 1.0 work moved to a private repo.', 'The studio checks updates.theatrejs.com once it is shown.'],
+    },
+    {
+      id: 'C2.8', path: 'demos/c2-webgl/splats/', title: 'Gaussian splats (Spark)',
+      covers: ['@sparkjsdev/spark SplatMesh', 'procedural splats', 'animating splats'],
+      tags: ['gpu'],
+      try: ['Orbit the galaxy. Press Re-seed.'],
+      notice: ['Splats are fuzzy, colored ellipsoids, normally captured from photos. Here they are generated in code so nothing is downloaded.'],
+    },
+    {
+      id: 'C2.9', path: 'demos/c2-webgl/physics/', title: 'Physics: cannon-es & Rapier',
+      covers: ['cannon-es (pure JS)', 'Rapier (Rust → WASM)', 'fixed timestep', 'syncing bodies to meshes'],
+      tags: ['gpu'],
+      try: ['Drop boxes in both worlds. Raise the count and compare the step time.'],
+      notice: ['Physics advances in fixed 1/60 s steps (an accumulator catches up after slow frames). The engine moves bodies; you copy their positions to meshes.'],
+    },
+    /* ---------- React Three Fiber ---------- */
+    {
+      id: 'C2.10', path: 'demos/c2-webgl/r3f-basics/', title: 'React Three Fiber: Drei, Leva, postprocessing', src: 'main.tsx',
+      covers: ['@react-three/fiber', 'useFrame', 'drei helpers (OrbitControls, Float, Text, StatsGl)', 'Leva controls', '@react-three/postprocessing'],
+      tags: ['gpu'],
+      try: ['Hover and click the shapes. Tweak the Leva panel (top right).'],
+      notice: ['R3F renders Three.js objects as React components. Animation happens in <code>useFrame</code>, outside React renders.'],
+    },
+    {
+      id: 'C2.11', path: 'demos/c2-webgl/r3f-ecosystem/', title: 'R3F ecosystem: Rapier, uikit, XR', src: 'main.tsx',
+      covers: ['@react-three/rapier', '@react-three/uikit', '@react-three/xr'],
+      tags: ['gpu', 'xr'],
+      try: ['Press Spawn 10 and Shake on the panel inside the scene.', 'Press Enter VR: on localhost without a headset an emulated Quest 3 starts.'],
+      notice: ['uikit renders flexbox UI inside the 3D scene, so it works in VR where the DOM can’t go.'],
+    },
+    /* ---------- Other bindings & engines ---------- */
+    {
+      id: 'C2.12', path: 'demos/c2-webgl/tresjs/', title: 'TresJS (Three.js for Vue)', src: 'Scene.vue',
+      covers: ['@tresjs/core', 'TresCanvas', 'useLoop'],
+      tags: ['gpu'],
+      try: ['Hover and click the cubes.', 'Change the cube count and speed.'],
+      notice: ['Same idea as R3F, with Vue components and reactivity.'],
+    },
+    {
+      id: 'C2.13', path: 'demos/c2-webgl/threlte/', title: 'Threlte (Three.js for Svelte)', src: 'Scene.svelte',
+      covers: ['@threlte/core', '<T.Mesh>', 'useTask', '@threlte/extras interactivity', 'Svelte Spring & Tween'],
+      tags: ['gpu'],
+      try: ['Hover the shapes: Svelte springs animate their scale. Click to spin.', 'Change stiffness and damping, then hover again.'],
+      notice: ['Threlte maps Three.js classes to Svelte components with <code>&lt;T.*&gt;</code>.'],
+    },
+    {
+      id: 'C2.14', path: 'demos/c2-webgl/aframe/', title: 'A-Frame (HTML for 3D & WebXR)',
+      covers: ['<a-scene> entity-component system', 'animation component', 'VR button'],
+      tags: ['gpu', 'xr'],
+      try: ['Look around with the mouse (drag). Click the box. Use the VR button with a headset or emulator.'],
+      notice: ['A-Frame scenes are HTML. It is built on Three.js and is the quickest way to a WebXR scene.'],
+    },
+    {
+      id: 'C2.15', path: 'demos/c2-webgl/babylon/', title: 'Babylon.js (WebGL or WebGPU)',
+      covers: ['Engine / WebGPUEngine', 'Babylon Animation & easing', 'particle system', 'Inspector'],
+      tags: ['gpu', 'webgpu'],
+      try: ['Switch between WebGL2 and WebGPU.', 'Open the Inspector (it downloads from cdn.babylonjs.com).'],
+      notice: ['Babylon runs the same scene on WebGL2 or WebGPU; it chooses at engine creation.'],
+    },
+    {
+      id: 'C2.16', path: 'demos/c2-webgl/playcanvas/', title: 'PlayCanvas engine',
+      covers: ['Application / Entity / Component', 'scripts & update loop', 'tweening with the engine loop'],
+      tags: ['gpu'],
+      try: ['Watch the scripts animate each shape; click to change the light color.'],
+      notice: ['PlayCanvas is an entity-component engine with a web editor. The open-source engine runs without it.'],
+    },
+    {
+      id: 'C2.17', path: 'demos/c2-webgl/needle/', title: 'Needle Engine',
+      covers: ['<needle-engine> web component', 'Behaviour components on three.js objects', 'Unity / Blender export pipeline'],
+      tags: ['gpu', 'network'],
+      try: ['Orbit the scene. Change the orbit speed.'],
+      notice: ['Needle exports Unity and Blender scenes to three.js with components. Here it loads the local fox and adds behaviours in code.', 'Needle contacts needle.tools (license check, usage ping) and loads its default environment from cdn.needle.tools.'],
+    },
+    /* ---------- 2D on GPU ---------- */
+    {
+      id: 'C2.18', path: 'demos/c2-webgl/pixi/', title: 'PixiJS v8 (+ GSAP PixiPlugin)',
+      covers: ['Application / Container / Sprite / Graphics', 'Ticker', 'filters', 'GSAP PixiPlugin', 'WebGL or WebGPU renderer'],
+      tags: ['gpu'],
+      try: ['Raise the sprite count.', 'Click the stage: GSAP tweens the logo there.', 'Switch to the WebGPU renderer.'],
+      notice: ['PixiJS batches thousands of sprites into a few draw calls; that is why 2D on the GPU is so fast.'],
+    },
+    {
+      id: 'C2.19', path: 'demos/c2-webgl/phaser/', title: 'Phaser (2D game engine)',
+      covers: ['Scene lifecycle', 'Arcade physics', 'tweens', 'particles'],
+      tags: ['gpu'],
+      try: ['Click the game, then use ← → and ↑/Space (or click) to jump. Collect the stars.'],
+      notice: ['Phaser bundles a renderer, physics, input, audio, tweens and a scene system: a whole game engine.'],
+    },
+    /* ---------- Shader effects ---------- */
+    {
+      id: 'C2.20', path: 'demos/c2-webgl/curtains/', title: 'curtains.js: shaders on DOM images',
+      covers: ['curtains.js planes synced to <img> elements', 'hover distortion', 'scroll velocity'],
+      tags: ['gpu'],
+      try: ['Hover the images. Scroll fast.'],
+      notice: ['Each WebGL plane follows the position of an HTML image. The author’s WebGPU rewrite is gpu-curtains (C3.4).'],
+    },
+    {
+      id: 'C2.21', path: 'demos/c2-webgl/shaders/', title: 'Shader playground & presets (Shadertoy-style, Vanta)',
+      covers: ['full-screen fragment shader', 'Shadertoy uniforms (iTime, iResolution, iMouse)', 'live GLSL editing', 'Vanta.js presets'],
+      tags: ['gpu'],
+      try: ['Edit the GLSL and press Run (or Ctrl+Enter). Pick another preset.', 'Switch the Vanta background.'],
+      notice: ['A fragment shader runs once per pixel per frame. Every Shadertoy effect is just this.'],
+    },
+    /* ---------- Data & runtimes ---------- */
+    {
+      id: 'C2.22', path: 'demos/c2-webgl/deckgl/', title: 'deck.gl: data on the GPU',
+      covers: ['@deck.gl/core Deck', 'ScatterplotLayer', 'ArcLayer', 'transitions on layer props'],
+      tags: ['gpu'],
+      try: ['Press Next layout: deck.gl interpolates positions and colors on the GPU.', 'Raise the point count to 250,000 and try again.'],
+      notice: ['deck.gl animates attribute changes with GPU transitions, so 100,000 points move smoothly.'],
+    },
+    {
+      id: 'C2.23', path: 'demos/c2-webgl/rive/', title: 'Rive runtime', tags: ['network'],
+      covers: ['@rive-app/canvas', 'state machines', 'inputs'],
+      try: ['Play the animations listed on the right; run the state machine and fire its input.', 'Open your own .riv file (works offline).'],
+      notice: ['Rive files carry state machines: designers wire the logic, code only sets inputs. The WebAssembly runtime is served locally; the sample .riv file loads from cdn.rive.app.'],
+      allowErrors: ['rive'],
+    },
+    {
+      id: 'C2.24', path: 'demos/c2-webgl/spline/', title: 'Spline runtime', tags: ['network'],
+      covers: ['@splinetool/runtime', 'loading a .splinecode scene', 'events & object API'],
+      try: ['Wait for the scene to load, then interact with it.', 'Click an object name to spin it from code.', 'Paste your own .splinecode URL (Export → Code in Spline).'],
+      notice: ['Spline exports a scene file and a runtime that renders it with WebGL or WebGPU. Scenes load from prod.spline.design, the runtime’s WASM helpers from cdn.spline.design.'],
+      allowErrors: ['spline'],
+    },
+    {
+      id: 'C2.25', path: 'demos/c2-webgl/runtimes/', title: 'Exported runtimes: Unity, Godot, Flutter, Wonderland, Spine, Unicorn Studio',
+      covers: ['Unity WebGL/WebGPU', 'Godot web export', 'Flutter Web (CanvasKit / Skwasm)', 'Wonderland Engine', 'Spine runtimes', 'Unicorn Studio'],
+      tags: ['external'], src: 'index.html',
+      try: ['Read the cards: each one says how that tool reaches the browser and when to use it.'],
+      notice: ['These tools compile a whole app or effect to WebGL/WebGPU (often via WebAssembly). You embed the export instead of writing graphics code.'],
+      smoke: 'load-only',
+    },
+  ],
+};

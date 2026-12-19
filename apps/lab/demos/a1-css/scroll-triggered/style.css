@@ -1,0 +1,20 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.trig { height: 200px; justify-content: center; align-items: center; font: 800 28px system-ui; }
+@keyframes reveal { from { opacity: 0; translate: 0 60px; rotate: -4deg; scale: .9; } }
+
+/* Native path */
+@supports (timeline-trigger-name: --t) {
+  .trig {
+    timeline-trigger: --t view() contain 15% contain 85% / entry 100% exit 0%;
+    animation: reveal .8s cubic-bezier(.2,.7,.2,1) both;
+    animation-trigger: --t play-forwards play-backwards;
+  }
+  .trig.once { animation-trigger: --t play-forwards; }
+  .s1 .trig:nth-child(2), .s2 .trig:nth-child(2) { animation-delay: .1s; }
+  .s1 .trig:nth-child(3), .s2 .trig:nth-child(3) { animation-delay: .2s; }
+}
+
+/* Fallback path: IntersectionObserver adds .in; the same keyframes run forwards or in reverse */
+html.fallback .trig { opacity: 0; }
+html.fallback .trig.in { opacity: 1; animation: reveal .8s cubic-bezier(.2,.7,.2,1) both; }
+html.fallback .trig.out { opacity: 0; animation: reveal .5s ease-in reverse both; }

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.6 Easing, springs & interpolation</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    svg.curve { width: 100%; max-width: 360px; aspect-ratio: 1; display: block; margin: 0 auto; touch-action: none; overflow: visible; }
+    svg.curve .grid { stroke: #262b36; stroke-width: .004; }
+    svg.curve .handle-line { stroke: #475066; stroke-width: .006; }
+    svg.curve .curve-path { fill: none; stroke: var(--accent); stroke-width: .012; }
+    svg.curve .h { fill: var(--accent-2); cursor: grab; }
+    .lane { position: relative; height: 36px; border-radius: 8px; background: #0e1116; margin: 24px 0 6px; }
+    .lane .runner { position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 6px; background: var(--accent); }
+    .lane .runner.b { background: #9aa3b2; }
+    .lane .lbl { position: absolute; left: 2px; top: -18px; font-size: 11px; color: var(--muted); } /* above the lane, so the runner never covers it */
+    canvas.plot { width: 100%; height: 180px; display: block; border-radius: 8px; background: #0e1116; }
+    .sliders { display: grid; grid-template-columns: 110px 1fr 54px; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+    .sliders output { font: 600 12px ui-monospace, Consolas, monospace; color: var(--text); text-align: right; }
+    .grad { height: 34px; border-radius: 8px; margin: 4px 0 10px; }
+    .grad-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+    .swatch { height: 56px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; color: #0b0d11; font-weight: 700; }
+    textarea.css-out { width: 100%; min-height: 64px; background: var(--panel-2); color: var(--accent-3); border: 1px solid var(--line); border-radius: 8px; font: 12px ui-monospace, Consolas, monospace; padding: 8px; resize: vertical; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 2 · Motion design fundamentals</div>
+      <h1>Easing, springs &amp; interpolation</h1>
+      <p>There are two ways to describe how a value travels from A to B. <b>Duration-based</b>: a fixed time and an easing curve (CSS transitions, keyframes, most tweens). <b>Physics-based</b>: a spring with stiffness, damping and mass; the duration falls out of the physics. Springs handle interruption well because they carry velocity. The last card shows that the colour space you interpolate in changes the colours in between.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>1 · Cubic Bézier easing</h2>
+        <p>Drag the two pink handles. The curve maps time (x) to progress (y). A y above 1 or below 0 overshoots.</p>
+        <svg class="curve" id="bez" viewBox="-0.08 -1.58 1.16 2.16"></svg>
+        <div class="row" id="presets"></div>
+        <div class="lane"><div class="runner" id="run-bez"></div><span class="lbl">your curve</span></div>
+        <div class="lane"><div class="runner b" id="run-lin"></div><span class="lbl">linear</span></div>
+        <div class="readout" id="bez-out"></div>
+      </section>
+
+      <section class="card">
+        <h2>2 · Spring</h2>
+        <div class="sliders">
+          <label for="k">stiffness</label><input id="k" type="range" min="20" max="600" value="170" /><output id="k-o"></output>
+          <label for="c">damping</label><input id="c" type="range" min="1" max="60" value="12" /><output id="c-o"></output>
+          <label for="m">mass</label><input id="m" type="range" min="0.2" max="5" step="0.1" value="1" /><output id="m-o"></output>
+          <label for="v0">initial velocity</label><input id="v0" type="range" min="-20" max="20" value="0" /><output id="v0-o"></output>
+        </div>
+        <canvas class="plot" id="plot"></canvas>
+        <div class="readout" id="spring-out"></div>
+        <div class="lane"><div class="runner" id="run-spring"></div><span class="lbl">CSS linear() from this spring</span></div>
+        <textarea class="css-out" id="css-out" readonly aria-label="Generated CSS"></textarea>
+        <p class="desc">Damping ratio ζ = c / (2√(k·m)). Below 1 the spring overshoots and bounces; at 1 (critical damping) it arrives as fast as possible without overshoot; above 1 it creeps in. The text box holds the spring sampled into a CSS <code>linear()</code> easing (see A1.4), which plays on the compositor but cannot be retargeted mid-flight.</p>
+      </section>
+
+      <section class="card">
+        <h2>3 · Interruption: click quickly, several times</h2>
+        <div class="row"><button class="btn primary" id="toggle">Toggle position</button><span class="desc">or press <kbd>Space</kbd> while the button has focus</span></div>
+        <div class="lane"><div class="runner" id="run-css"></div><span class="lbl">CSS transition 600 ms</span></div>
+        <div class="lane"><div class="runner" id="run-js"></div><span class="lbl">spring (keeps velocity)</span></div>
+        <p class="desc">Reverse in mid-flight. The transition starts a new 600 ms curve from wherever it was, so it stops dead and accelerates again from zero (browsers shorten reversed transitions, which helps only a little). The spring keeps its current velocity and bends smoothly towards the new target. This is why gesture-driven UI (drag, swipe, sheets) uses springs.</p>
+      </section>
+
+      <section class="card">
+        <h2>4 · Colour interpolation</h2>
+        <div id="grads"></div>
+        <p class="desc">Same two colours, different interpolation spaces (<code>linear-gradient(in oklch, …)</code>). sRGB goes through a dull, greyish middle. Oklab keeps lightness even; oklch keeps saturation by turning the hue.</p>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 10px">
+          <div class="swatch" id="sw-hex">hex colours</div>
+          <div class="swatch" id="sw-oklch">oklch() colours</div>
+        </div>
+        <p class="desc">Both swatches animate between the same blue and yellow. CSS interpolates legacy colours (hex, rgb()) in sRGB but modern syntax (oklch(), lab()…) in Oklab, so their middle frames differ.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.gap-xl { gap: 40px; }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { scale: 1.18; box-shadow: 0 0 0 14px #8ab4ff22; } }
+.spin { animation: spin 2.4s linear infinite; border-radius: 20%; }
+@keyframes spin { to { rotate: 1turn; } }
+.ball-wrap { position: relative; width: 50px; height: 140px; }
+.ball { position: absolute; left: 5px; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-3); animation: bounce 1s infinite; }
+.shadow { position: absolute; left: 5px; bottom: 0; width: 40px; height: 8px; border-radius: 50%; background: #0008; animation: shadow 1s infinite; }
+@keyframes bounce {
+  0%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(.5, 0, 1, .5); }
+  50% { translate: 0 92px; scale: 1.15 .85; animation-timing-function: cubic-bezier(0, .5, .5, 1); }
+}
+@keyframes shadow { 0%, 100% { scale: .5; opacity: .4; } 50% { scale: 1.1; opacity: 1; } }
+
+#seq .box { animation: rise .6s cubic-bezier(.2,.8,.2,1.2) both; }
+#seq .box:nth-child(1) { animation-delay: 0s; }
+#seq .box:nth-child(2) { animation-delay: .12s; }
+#seq .box:nth-child(3) { animation-delay: .24s; }
+#seq .box:nth-child(4) { animation-delay: .36s; }
+#seq .box:nth-child(5) { animation-delay: .48s; }
+@keyframes rise { from { translate: 0 60px; opacity: 0; } }
+
+.fill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+.fill-grid > div { display: grid; justify-items: center; gap: 8px; padding: 10px 0; background: #0e1116; border-radius: 10px; }
+.fill-grid .box { animation: fade-move 1s ease-out 1s; background: var(--accent-2); }
+.f-forwards { animation-fill-mode: forwards !important; }
+.f-backwards { animation-fill-mode: backwards !important; }
+.f-both { animation-fill-mode: both !important; }
+@keyframes fade-move { from { opacity: .1; translate: 0 -20px; scale: .6; } to { opacity: 1; translate: 0 20px; scale: 1; background: var(--accent-3); } }
+
+.ctrl { animation: travel 1.5s ease-in-out infinite alternate; }
+@keyframes travel { from { translate: -120px 0; rotate: 0deg; } to { translate: 120px 0; rotate: 180deg; border-radius: 50%; } }
+select.btn { padding: 7px 10px; }

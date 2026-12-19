@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C4.2 HTML-in-Canvas: HTML as a WebGL texture</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .hic-panel {
+      --hue: 280;
+      width: 480px; height: 270px; box-sizing: border-box; padding: 22px 26px; border-radius: 18px;
+      display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px;
+      font: 15px/1.35 system-ui, sans-serif; color: #fff;
+      background: radial-gradient(120% 140% at 0% 0%, hsl(var(--hue) 80% 45%), hsl(calc(var(--hue) + 70) 70% 18%));
+    }
+    .hic-panel .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+    .hic-panel h2 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; }
+    .hic-panel .clock { font: 600 20px ui-monospace, Consolas, monospace; }
+    .hic-panel .bar { height: 8px; border-radius: 4px; background: rgb(255 255 255 / .2); overflow: hidden; }
+    .hic-panel .bar i { display: block; height: 100%; width: 40%; background: #fff; border-radius: 4px; animation: hic-bar 3s ease-in-out infinite alternate; }
+    @keyframes hic-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .hic-panel .bar i { animation: none; } }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C4 · HTML-in-Canvas · experimental</div>
+      <h1>HTML as a WebGL texture: a web page on a waving flag</h1>
+      <p>With HTML-in-Canvas, WebGL can upload a child element of the canvas straight into a texture (<code>texElementSubImage2D</code>; WebGPU has <code>drawElementImageToTexture</code>). The panel on the flag is real HTML and CSS: a web font stack, a gradient, a live clock and a CSS animation. Without the API you redraw the UI by hand with Canvas 2D <code>fillText</code>, which this page does as its fallback, so you can compare the two.</p>
+    </header>
+    <div class="row controls">
+      <label>headline <input id="headline" value="Hello from the DOM" maxlength="40" /></label>
+      <label>hue <input type="range" id="hue" min="0" max="360" value="280" /></label>
+      <label>wind <input type="range" id="wind" min="0" max="2" step="0.05" value="1" /></label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div id="support-table" class="support-table"></div>
+    <div class="hic-stage">
+      <canvas id="c" aria-label="A waving flag showing the panel below">
+        <div class="hic-panel" id="panel">
+          <div class="eyebrow">HTML-in-Canvas · live</div>
+          <h2 id="panel-title">Hello from the DOM</h2>
+          <div class="clock" id="clock">00:00:00</div>
+          <div class="bar"><i></i></div>
+        </div>
+      </canvas>
+    </div>
+    <div id="fallback" class="hic-fallback"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

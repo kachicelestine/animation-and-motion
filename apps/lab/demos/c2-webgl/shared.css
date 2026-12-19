@@ -1,0 +1,9 @@
+/* Shared by the C2 WebGL demos. */
+.controls { margin-bottom: 12px; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.gl-stage { position: relative; width: 100%; height: 62vh; min-height: 380px; border-radius: 16px; overflow: hidden; background: #07080c; border: 1px solid var(--line); }
+.gl-stage > canvas, canvas.gl-stage { display: block; width: 100%; height: 100%; touch-action: none; }
+.gl-stage.short { height: 300px; min-height: 260px; }
+.gl-stage .hud { position: absolute; left: 10px; top: 10px; z-index: 2; pointer-events: none; font: 600 12px/1.4 ui-monospace, Consolas, monospace; color: var(--accent-3); background: rgba(7, 8, 12, .6); padding: 4px 8px; border-radius: 6px; white-space: pre; }
+.code-card { margin-top: 24px; }
+.code-card pre { margin: 0; overflow: auto; font-size: 13px; line-height: 1.5; color: var(--text); }

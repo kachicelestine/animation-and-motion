@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.3 Three.js basics</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Three.js: scene, glTF and AnimationMixer</h1>
+      <p>A rigged fox loaded from a <code>.glb</code> file. Its three clips (Survey, Walk, Run) were authored in a 3D tool. Three.js plays them with an <code>AnimationMixer</code> and cross-fades by blending clip weights every frame.</p>
+    </header>
+
+    <div class="row controls">
+      <span class="readout">clip:</span>
+      <button class="btn" data-clip="Survey" aria-pressed="true">Survey</button>
+      <button class="btn" data-clip="Walk">Walk</button>
+      <button class="btn" data-clip="Run">Run</button>
+      <label>cross-fade <input type="range" id="fade" min="0" max="2" step="0.05" value="0.5" /> <output id="fade-out">0.5 s</output></label>
+      <label>timeScale <input type="range" id="speed" min="0" max="2" step="0.05" value="1" /></label>
+      <label><input type="checkbox" id="skeleton" /> show skeleton</label>
+      <label><input type="checkbox" id="spin" checked /> auto-rotate</label>
+    </div>
+    <div class="gl-stage" id="stage"><div class="hud" id="hud"></div></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

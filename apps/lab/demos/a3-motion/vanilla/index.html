@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.8 Motion (vanilla)</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="scroll-bar" id="scroll-bar"></div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Motion</div>
+      <h1>Motion, without a framework</h1>
+      <p>The <code>motion</code> package works on plain DOM elements: <code>animate()</code> with springs, <code>stagger()</code>, <code>scroll()</code>, <code>inView()</code>, the <code>hover()</code> / <code>press()</code> gestures and <code>animateLayout()</code>.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>Springs</h2>
+        <div class="stage"><div class="box" id="spring-box"></div></div>
+        <div class="row">
+          <button class="btn" data-spring="0.2">bounce 0.2</button><button class="btn" data-spring="0.5">bounce 0.5</button>
+          <button class="btn" data-spring="0.8">bounce 0.8</button><button class="btn" data-spring="0">no bounce</button>
+        </div>
+      </section>
+      <section class="card"><h2>Stagger</h2>
+        <div class="stage"><div class="dots" id="dots"></div></div>
+        <button class="btn" id="stagger">Run</button>
+      </section>
+      <section class="card"><h2><code>hover()</code> &amp; <code>press()</code></h2>
+        <div class="stage"><div class="row" style="gap:18px"><div class="gesture">Hover</div><div class="gesture">Press</div><div class="gesture">Both</div></div></div>
+      </section>
+      <section class="card"><h2><code>animateLayout()</code></h2>
+        <div class="layout-row" id="layout-row">
+          <div class="chip" data-layout>A</div><div class="chip" data-layout>B</div><div class="chip" data-layout>C</div><div class="chip" data-layout>D</div>
+        </div>
+        <div class="row"><button class="btn" id="reorder">Reorder</button><button class="btn" id="justify">Toggle justify</button></div>
+      </section>
+    </div>
+    <h2 class="section-title"><code>inView()</code> reveals</h2>
+    <div class="reveal-grid">
+      <div class="rv card">One</div><div class="rv card">Two</div><div class="rv card">Three</div>
+      <div class="rv card">Four</div><div class="rv card">Five</div><div class="rv card">Six</div>
+    </div>
+    <h2 class="section-title"><code>scroll()</code> linked</h2>
+    <div class="scroll-target" id="scroll-target"><div class="spinner-box"></div><span>rotates with this section's scroll progress</span></div>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

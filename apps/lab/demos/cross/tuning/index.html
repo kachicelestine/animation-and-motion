@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.10 Live tuning tools: Tweakpane, lil-gui, Leva</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    #scene { width: 100%; height: 420px; display: block; border-radius: 12px; background: #0b0d11; }
+    .panels { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+    .panels .card { padding: 14px; }
+    #leva-host { position: relative; min-height: 380px; }
+    #lil-host .lil-gui.root { width: 100%; --width: 100%; }
+    pre#json { margin: 0; font-size: 12px; max-height: 220px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 5 · Live tuning tools</div>
+      <h1>Live tuning: one set of values, three panels</h1>
+      <p>Motion is tuned by feel: you change a value, watch, and change it again. Tuning panels make that loop take seconds instead of a rebuild. All three panels below edit the same JavaScript object that the canvas reads every frame. Change a value in one panel and the other two update. When it feels right, copy the JSON back into your code.</p>
+    </header>
+
+    <canvas id="scene" aria-label="Animated pattern controlled by the panels below" role="img"></canvas>
+
+    <div class="panels" style="margin-top: 18px">
+      <section class="card"><h2>Tweakpane</h2><div id="tp-host"></div><p class="desc">Typed bindings, folders, monitors (the FPS graph) and buttons. Framework-free; the plugins add bezier editors, intervals and more.</p></section>
+      <section class="card"><h2>lil-gui</h2><div id="lil-host"></div><p class="desc">The small successor of dat.GUI, used in most Three.js examples. <code>gui.add(object, 'key', min, max)</code>, and that's it.</p></section>
+      <section class="card"><h2>Leva (React)</h2><div id="leva-host"></div><p class="desc">Built for React and React Three Fiber: <code>useControls()</code> returns values and re-renders the component when they change.</p></section>
+    </div>
+
+    <div class="grid two" style="margin-top: 18px">
+      <section class="card"><h2>The values, as JSON</h2><pre id="json"></pre><button class="btn" id="copy">Copy JSON</button></section>
+      <section class="card">
+        <h2>Other tuning tools in this lab</h2>
+        <ul class="desc" style="margin: 0; padding-left: 18px; display: grid; gap: 6px">
+          <li><a href="/demos/a3-gsap/physics-ease-tools/">A3.7 GSDevTools</a>: scrub, loop and slow down any GSAP timeline.</li>
+          <li><a href="/demos/c2-webgl/theatre/">C2.7 Theatre.js Studio</a>: a keyframe timeline editor for values in code, with saved state.</li>
+          <li><a href="/demos/side/motion-canvas/">S.3 Motion Canvas</a>: an editor where you drag time events instead of editing durations.</li>
+          <li>Browser DevTools → Animations panel: replay, slow down and edit CSS and WAAPI animations.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.tsx"></script>
+</body>
+</html>

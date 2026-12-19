@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.1 Raw Canvas 2D</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Raw Canvas 2D</h1>
+      <p>No library. A <code>requestAnimationFrame</code> loop updates an array of particles and repaints the whole canvas every frame. This is the model every canvas library builds on.</p>
+    </header>
+
+    <div class="row controls">
+      <label>particles/frame <input type="range" id="rate" min="1" max="60" value="12" /> <output id="rate-out">12</output></label>
+      <label>gravity <input type="range" id="gravity" min="-400" max="1200" value="500" /></label>
+      <label><input type="checkbox" id="trails" checked /> trails</label>
+      <label><input type="checkbox" id="additive" checked /> additive blending</label>
+      <label><input type="checkbox" id="dpr" checked /> match devicePixelRatio</label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <canvas id="c" class="stage-canvas" aria-label="Particle fountain. Drag to emit particles."></canvas>
+
+    <section class="card code-card">
+      <h2>The whole loop</h2>
+      <pre><code>function frame(dt) {
+  spawn(dt);                          // add new particles
+  for (const p of particles) {        // update: simple Euler integration
+    p.vy += gravity * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.life -= dt;
+  }
+  particles = particles.filter((p) =&gt; p.life &gt; 0);
+  ctx.clearRect(0, 0, w, h);          // or a translucent fillRect for trails
+  for (const p of particles) drawDot(p);
+}</code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

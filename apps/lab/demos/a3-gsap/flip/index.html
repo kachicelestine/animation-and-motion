@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.5 GSAP Flip</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · GSAP</div>
+      <h1>Flip: animate any layout change</h1>
+      <p><code>Flip.getState()</code> records where elements are. You then change the DOM or CSS any way you like, and <code>Flip.from()</code> animates every element from its old box to its new one.</p>
+    </header>
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="layout">Toggle grid / list</button>
+      <button class="btn" data-filter="all">All</button>
+      <button class="btn" data-filter="blue">Blue</button>
+      <button class="btn" data-filter="pink">Pink</button>
+      <button class="btn" data-filter="green">Green</button>
+    </div>
+    <div class="featured" id="featured"><span>Featured slot: click a tile</span></div>
+    <div class="flip-grid" id="grid"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.sticky-head { container-type: scroll-state; position: sticky; top: var(--bar); z-index: 20; margin-bottom: 16px; }
+.sticky-head .inner { margin: 8px auto 0; max-width: 1200px; padding: 12px 20px; border-radius: 12px; font-weight: 700; transition: background .3s, box-shadow .3s, border-radius .3s, margin .3s; background: var(--panel); border: 1px solid var(--line); }
+.state::after { content: ''; }
+@container scroll-state(stuck: top) {
+  .inner { background: #1d2a44 !important; box-shadow: 0 10px 30px #0008; border-radius: 0 0 14px 14px !important; margin-top: 0 !important; }
+  .state { font-size: 0; }
+  .state::after { content: 'STUCK ✓'; font-size: 15px; color: var(--accent-3); }
+}
+
+.carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px 30%; scroll-padding: 0 30%; }
+.slide { flex: 0 0 40%; scroll-snap-align: center; container-type: scroll-state; }
+.slide-inner { height: 220px; border-radius: 18px; display: grid; place-items: center; font: 800 48px system-ui; background: var(--panel-2); border: 1px solid var(--line); scale: .85; opacity: .45; transition: scale .4s, opacity .4s, background .4s; }
+@container scroll-state(snapped: x) {
+  .slide-inner { scale: 1; opacity: 1; background: linear-gradient(135deg, #2b4a86, #5a2a5a); }
+}
+
+.hint-box { max-width: 520px; }
+.hint-scroller { container-type: scroll-state; height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; position: relative; }
+.hint { position: sticky; z-index: 1; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; opacity: 0; transition: opacity .3s; background: linear-gradient(var(--bg), transparent); }
+.hint.top { top: 0; }
+.hint.bottom { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+@container scroll-state(scrollable: top) { .hint.top { opacity: 1; } }
+@container scroll-state(scrollable: bottom) { .hint.bottom { opacity: 1; } }

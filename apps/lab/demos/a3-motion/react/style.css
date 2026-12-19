@@ -1,0 +1,14 @@
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #0e1116; width: fit-content; }
+.tab { position: relative; padding: 10px 16px; border: 0; background: none; color: var(--text); font-weight: 700; cursor: pointer; }
+.tab .pill { position: absolute; inset: 0; border-radius: 9px; background: #2b4a86; z-index: -1; }
+.tab { isolation: isolate; }
+.notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; min-height: 230px; }
+.note { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid #2f3646; }
+.note button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; }
+.drag-area { height: 220px; border-radius: 12px; background: #0e1116; display: grid; place-items: center; }
+.draggable { width: 90px; height: 90px; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: grab; touch-action: none; }
+.reorder { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.reorder li { padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid #2f3646; cursor: grab; font-weight: 700; touch-action: none; }
+.expand { border-radius: 16px; background: var(--panel-2); border: 1px solid #2f3646; padding: 16px; cursor: pointer; overflow: hidden; }
+.progress { position: fixed; top: var(--bar); left: 0; right: 0; height: 4px; background: var(--accent-3); transform-origin: 0 0; z-index: 50; }
+.scroll-card { height: 140px; display: grid; place-items: center; font-weight: 800; }

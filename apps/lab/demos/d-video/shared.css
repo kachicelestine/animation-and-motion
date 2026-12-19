@@ -1,0 +1,12 @@
+/* Shared styles for branch D (video & image sequences). */
+.vid-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); margin-top: 16px; }
+.vid-grid figure { margin: 0; }
+.vid-grid video, .vid-grid img, .vid-grid canvas { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #0b0d13; }
+.vid-grid figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.vid-grid figcaption b { color: var(--text, #e8ebf5); }
+table.caps { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+table.caps th, table.caps td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+table.caps td.yes { color: #7dffb0; }
+table.caps td.no { color: #ff8a8a; }
+table.caps td.maybe { color: #ffd27a; }
+.mono { font-family: ui-monospace, Consolas, monospace; }

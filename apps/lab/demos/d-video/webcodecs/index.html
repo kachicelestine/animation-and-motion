@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D.4 WebCodecs & requestVideoFrameCallback</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">D · Video · frame-accurate</div>
+      <h1>WebCodecs and requestVideoFrameCallback</h1>
+      <p><code>&lt;video&gt;</code> hides frames: you set a time and get “roughly that frame”. Two APIs expose them. <b>requestVideoFrameCallback</b> calls you once per frame the video actually presents, with its exact media time, so overlays and effects stay in sync. <b>WebCodecs</b> gives direct access to the encoder and decoder: here a canvas animation is encoded into video chunks in the browser, then decoded back for frame-exact scrubbing, so you can see what keyframes cost.</p>
+    </header>
+
+    <section class="card">
+      <h2>1 · requestVideoFrameCallback</h2>
+      <div class="vid-grid">
+        <figure>
+          <video id="video" muted loop playsinline autoplay>
+            <source src="/media/clip.mp4" type='video/mp4; codecs="avc1.640028"' />
+            <source src="/media/clip.webm" type='video/webm; codecs="vp9"' />
+          </video>
+          <figcaption>The &lt;video&gt; (a 30 fps test pattern)</figcaption>
+        </figure>
+        <figure>
+          <canvas id="mirror" width="960" height="540" aria-label="Copy of each video frame with frame information drawn on top"></canvas>
+          <figcaption>Each presented frame copied to a canvas with its metadata, from the video frame callback</figcaption>
+        </figure>
+      </div>
+      <p class="readout" id="rvfc-stats">…</p>
+    </section>
+
+    <section class="card">
+      <h2>2 · WebCodecs: encode in the browser, then scrub frame by frame</h2>
+      <div class="row controls">
+        <label>keyframe every <select id="gop"><option value="1">1 frame</option><option value="10">10 frames</option><option value="30" selected>30 frames</option><option value="120">120 frames (one)</option></select></label>
+        <button class="btn" id="encode">Encode 120 frames</button>
+        <label>frame <input type="range" id="scrub" min="0" max="119" value="0" disabled /></label>
+        <span class="readout" id="wc-stats"></span>
+      </div>
+      <div class="vid-grid">
+        <figure><canvas id="source" width="640" height="360" aria-label="The animation being encoded"></canvas><figcaption>Source: a canvas animation, captured as VideoFrames</figcaption></figure>
+        <figure><canvas id="decoded" width="640" height="360" aria-label="The frame decoded for the selected position"></canvas><figcaption>Decoded with VideoDecoder: always the exact frame</figcaption></figure>
+      </div>
+      <p class="muted">To show frame N the decoder must start at the keyframe before N and decode every frame up to N. With one keyframe, frame 119 needs 120 decodes; with a keyframe on every frame it needs one, but the file is much larger. Compare the numbers as you drag.</p>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

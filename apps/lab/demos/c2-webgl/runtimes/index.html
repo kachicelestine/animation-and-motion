@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.25 Exported runtimes</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    .card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+    .card dt { color: var(--muted); }
+    .card dd { margin: 0; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · exported runtimes</div>
+      <h1>Exported runtimes</h1>
+      <p>These tools don’t give you a JavaScript animation API. You build in their editor, export, and embed the result. Most compile an engine to WebAssembly that draws with WebGL2 (sometimes WebGPU). You trade bundle size and startup time for a full editor and, for game engines, the same project on other platforms. There is nothing to run here, so this page is a reference.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Unity (Web build)</h2>
+        <dl>
+          <dt>How</dt><dd>C# compiled by IL2CPP to WebAssembly; renders with WebGL2, with WebGPU as an option in Unity 6.</dd>
+          <dt>Size</dt><dd>Usually tens of MB, compressed with Brotli or gzip.</dd>
+          <dt>Use when</dt><dd>You already have a Unity game or 3D app and want it in a browser tab.</dd>
+        </dl>
+        <ul><li>Embed: the generated <code>index.html</code> + <code>Build/</code> folder, or <code>createUnityInstance()</code> on your own canvas.</li><li>Serve <code>.br</code>/<code>.gz</code> files with the right <code>Content-Encoding</code> headers.</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Godot (Web export)</h2>
+        <dl>
+          <dt>How</dt><dd>Engine compiled to WebAssembly; on the web Godot 4 uses its Compatibility renderer (WebGL2).</dd>
+          <dt>Size</dt><dd>Engine ≈ 30–40 MB uncompressed, much less with Brotli; plus your <code>.pck</code>.</dd>
+          <dt>Use when</dt><dd>An open-source game engine fits, and the game targets desktop or mobile too.</dd>
+        </dl>
+        <ul><li>Since Godot 4.3 the web export can be single-threaded, so it no longer needs cross-origin isolation headers.</li><li>Check the Godot docs for C# web export support in your version.</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Flutter Web</h2>
+        <dl>
+          <dt>How</dt><dd>The whole UI is drawn by Skia compiled to WebAssembly: <b>CanvasKit</b>, or <b>skwasm</b> with a <code>--wasm</code> build (Dart compiled to WasmGC).</dd>
+          <dt>Size</dt><dd>A few MB for the renderer, plus the app.</dd>
+          <dt>Use when</dt><dd>A Flutter app needs a web version with the same animations (implicit animations, Hero, Rive/Lottie packages).</dd>
+        </dl>
+        <ul><li>Everything is painted in a canvas, not DOM. Text selection, SEO and accessibility work through a separate semantics tree.</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Wonderland Engine</h2>
+        <dl>
+          <dt>How</dt><dd>A WebAssembly runtime on WebGL2 with an editor; game logic in JavaScript/TypeScript components.</dd>
+          <dt>Size</dt><dd>Small runtime, built for fast loading on standalone headsets.</dd>
+          <dt>Use when</dt><dd>You build WebXR (VR/AR) experiences that must run well on headset browsers.</dd>
+        </dl>
+        <ul><li>Compare with A-Frame (C2.14) and the WebXR branch (E).</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Spine</h2>
+        <dl>
+          <dt>How</dt><dd>2D skeletal animation from the Spine editor. Official web runtimes: <code>spine-webgl</code>, <code>spine-canvas</code>, <code>spine-player</code>, and plugins for PixiJS, Phaser and Three.js.</dd>
+          <dt>Size</dt><dd>Small: the runtime is plain JavaScript; assets are a JSON or binary skeleton plus a texture atlas.</dd>
+          <dt>Use when</dt><dd>Characters with bones, meshes and blending between animations, in 2D games or rich UI.</dd>
+        </dl>
+        <ul><li>Using the runtimes in a product needs a Spine editor license.</li><li>Rive (C2.23) covers similar ground with state machines built in.</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Unicorn Studio</h2>
+        <dl>
+          <dt>How</dt><dd>A no-code editor for layered WebGL effects (gradients, noise, distortion, mouse and scroll interaction). Export is a small script plus a project file.</dd>
+          <dt>Size</dt><dd>Small script; effects render as shaders in one canvas.</dd>
+          <dt>Use when</dt><dd>A designer wants a shader hero background without writing GLSL (compare with C2.21 and Vanta).</dd>
+        </dl>
+        <ul><li>Embed: an element with <code>data-us-project</code> and the Unicorn Studio script.</li></ul>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top: 24px">
+      <h2>How to choose</h2>
+      <ul>
+        <li><b>A few animated graphics on a page</b>: Lottie (B.6), Rive (C2.23) or Spline (C2.24): small runtimes, designer-friendly.</li>
+        <li><b>A whole game or 3D app</b>: Unity, Godot or PlayCanvas (C2.16). Expect megabytes and a loading screen.</li>
+        <li><b>WebXR first</b>: Wonderland Engine, A-Frame (C2.14), or Three.js/R3F with WebXR (E).</li>
+        <li><b>An app UI</b>: Flutter Web only if the app is already Flutter; otherwise DOM + CSS/JS animation (A) is lighter and more accessible.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

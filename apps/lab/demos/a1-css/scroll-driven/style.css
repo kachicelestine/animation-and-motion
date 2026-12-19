@@ -1,0 +1,55 @@
+.progress { position: fixed; top: var(--bar); left: 0; right: 0; height: 4px; z-index: 50; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; scale: 0 1; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root block); }
+}
+@keyframes grow { to { scale: 1 1; } }
+
+.hero-parallax { position: relative; height: 420px; border-radius: 18px; overflow: hidden; background: #0a0f1d; display: grid; place-items: center; margin-bottom: 24px; view-timeline-name: --hero; }
+.layer { position: absolute; inset: -20% 0; background-repeat: repeat; }
+.l1 { background-image: radial-gradient(#ffffff55 1px, transparent 1.5px); background-size: 40px 40px; }
+.l2 { background-image: radial-gradient(#8ab4ff 2px, transparent 2.5px); background-size: 90px 70px; }
+.l3 { background-image: radial-gradient(#ff7ab6 4px, transparent 4.5px); background-size: 160px 130px; }
+.parallax-title { position: relative; font-size: 34px; }
+@supports (animation-timeline: view()) {
+  .l1 { animation: par-1 linear both; animation-timeline: --hero; }
+  .l2 { animation: par-2 linear both; animation-timeline: --hero; }
+  .l3 { animation: par-3 linear both; animation-timeline: --hero; }
+  .parallax-title { animation: title-out linear both; animation-timeline: --hero; animation-range: exit 0% exit 80%; }
+}
+@keyframes par-1 { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes par-2 { from { translate: 0 -12%; } to { translate: 0 12%; } }
+@keyframes par-3 { from { translate: 0 -20%; } to { translate: 0 20%; } }
+@keyframes title-out { to { opacity: 0; scale: .8; filter: blur(6px); } }
+
+.reveal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.reveal { height: 160px; font-size: 26px; font-weight: 800; justify-content: center; align-items: center; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 80px; scale: .9; } }
+
+.zoom-frame { position: relative; height: 380px; border-radius: 18px; overflow: hidden; }
+.zoom-frame span { position: absolute; left: 16px; bottom: 12px; font: 600 13px ui-monospace; }
+.zoom-img { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, #ff7ab6, transparent 40%), radial-gradient(circle at 70% 60%, #8ab4ff, transparent 45%), conic-gradient(from 90deg, #1a1030, #0a1a30, #1a1030); }
+@supports (animation-timeline: view()) {
+  .zoom-img { animation: zoom linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+}
+@keyframes zoom { from { scale: 1.6; rotate: -8deg; } to { scale: 1; rotate: 0deg; } }
+
+.h-section { height: 300vh; view-timeline-name: --h; }
+.h-sticky { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); overflow: hidden; display: flex; align-items: center; }
+.h-track { display: flex; gap: 24px; padding: 0 10vw; }
+.h-card { flex: 0 0 60vw; max-width: 640px; height: 50vh; border-radius: 22px; display: grid; place-items: center; font: 800 32px/1 system-ui; background: linear-gradient(135deg, #1d2840, #2a1730); border: 1px solid var(--line); }
+@supports (animation-timeline: view()) {
+  .h-track { animation: h-move linear both; animation-timeline: --h; animation-range: contain 0% contain 100%; }
+}
+@keyframes h-move { to { translate: calc(-100% + 100vw) 0; } }
+
+.scope-wrap { timeline-scope: --list; display: grid; gap: 12px; }
+.badge { justify-self: start; padding: 8px 14px; border-radius: 99px; font-weight: 700; background: var(--panel-2); border: 1px solid var(--line); }
+.named-list { display: flex; gap: 12px; overflow-x: auto; scroll-timeline: --list inline; padding-bottom: 8px; }
+.named-list > div { flex: 0 0 200px; height: 120px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; }
+@supports (animation-timeline: scroll()) {
+  .badge { animation: badge linear both; animation-timeline: --list; }
+}
+@keyframes badge { from { background: #2a1730; } to { background: #1f6b3a; translate: 200px 0; } }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.18 PixiJS</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · 2D</div>
+      <h1>PixiJS v8 (+ GSAP PixiPlugin)</h1>
+      <p>PixiJS is a 2D renderer for WebGL and WebGPU. Sprites that share a texture are <b>batched</b> into a few draw calls, which is why it can move tens of thousands of them at 60 fps. <code>app.ticker</code> is its frame loop. GSAP’s <code>PixiPlugin</code> tweens Pixi-specific values (tint, blur, scale) with plain GSAP syntax.</p>
+    </header>
+    <div class="row controls">
+      <label>sprites <input type="range" id="count" min="100" max="50000" step="100" value="3000" /> <output id="count-out">3,000</output></label>
+      <label><input type="checkbox" id="blur" /> blur filter on the sprite layer</label>
+      <button class="btn" data-renderer="webgl">WebGL</button>
+      <button class="btn" data-renderer="webgpu">WebGPU</button>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage" id="stage"></div>
+    <p class="desc" style="margin-top: 10px">Click anywhere on the stage: GSAP tweens the logo there with the PixiPlugin (position, rotation, tint, scale and blur).</p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

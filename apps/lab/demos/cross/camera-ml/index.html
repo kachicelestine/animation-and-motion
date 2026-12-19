@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.3 Camera & ML: hand tracking drives motion</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    .cam { position: relative; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0e1116; border: 1px solid var(--line); }
+    .cam video, .cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cam video { transform: scaleX(-1); opacity: .45; } /* mirrored, like a mirror */
+    .cam .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 20px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 1 · Drivers</div>
+      <h1>Camera &amp; ML: your hand drives the animation</h1>
+      <p>MediaPipe's hand landmarker finds 21 points per hand in each camera frame, in a WebAssembly and WebGL model that runs entirely in the browser: the video never leaves your computer. The points become an input like the pointer: the index fingertip attracts particles, and a pinch grabs the ball, which you can throw.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card" style="grid-column: 1 / -1">
+        <div class="row">
+          <button class="btn primary" id="start">Start camera</button>
+          <button class="btn" id="stop" disabled>Stop</button>
+          <label class="inline">run the model on <select id="delegate"><option value="auto">GPU, else CPU</option><option value="gpu">GPU</option><option value="cpu">CPU</option></select></label>
+          <label class="inline"><input type="checkbox" id="filter" checked /> One Euro filter (smoothing)</label>
+          <label class="inline"><input type="checkbox" id="video" checked /> show video</label>
+        </div>
+        <div class="cam" id="cam">
+          <video id="v" playsinline muted></video>
+          <canvas id="c"></canvas>
+          <div class="hint" id="hint">Press “Start camera”. The browser will ask for permission. The model (7.8 MB) loads from this server.</div>
+        </div>
+        <div class="readout" id="out"></div>
+      </section>
+
+      <section class="card">
+        <h2>Why the One Euro filter</h2>
+        <p>Landmarks jitter by a few pixels even when the hand is still, and plain smoothing (lerp or damp) adds lag when it moves fast. The One Euro filter (Casiez et al., 2012) is a low-pass filter whose cutoff rises with speed: strong smoothing when the hand is still, little lag when it moves. Untick it and hold your hand still: the grey (raw) fingertip shakes; the blue (filtered) one does not.</p>
+      </section>
+
+      <section class="card">
+        <h2>Pipeline</h2>
+        <ol class="desc" style="padding-left: 18px; margin: 0; display: grid; gap: 4px">
+          <li><code>getUserMedia</code> → <code>&lt;video&gt;</code></li>
+          <li><code>requestVideoFrameCallback</code>: run the model once per <i>new</i> camera frame (cameras run at 30 fps, displays at 60–120 Hz)</li>
+          <li><code>HandLandmarker.detectForVideo()</code> → 21 normalised points per hand</li>
+          <li>filter → gesture (pinch = thumb tip close to index tip, relative to hand size)</li>
+          <li><code>requestAnimationFrame</code>: animate at display rate from the latest result</li>
+        </ol>
+        <p class="desc">Inference runs on the main thread here, to keep the code short. It costs about 5–15 ms per frame on a recent laptop and 40–60 ms on an older integrated GPU, which the animation then has to share. For production, move it into a Web Worker. The GPU delegate starts slower (it compiles shaders on first use) but usually infers faster; compare both with the select above.</p>
+        <p class="desc">The same tasks package also has face landmarks with 52 blendshapes (smile, blink…), pose, and gesture recognition.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

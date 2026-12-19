@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.7 Theatre.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Theatre.js: a timeline editor for code</h1>
+      <p>Code declares <b>objects</b> and the props that can animate. Theatre’s studio is a keyframe editor in the page: you scrub, add keyframes and tweak curves, then export a JSON state file that <code>@theatre/core</code> plays in production without the studio. The keyframes on this page are generated in code, so the demo needs no saved file.</p>
+    </header>
+
+    <div class="row controls">
+      <button class="btn primary" id="play">Play</button>
+      <button class="btn" id="pause">Pause</button>
+      <button class="btn" id="studio-toggle" aria-pressed="false">Show studio</button>
+      <button class="btn" id="reset">Reset my edits</button>
+      <span class="readout" id="pos"></span>
+    </div>
+    <p class="desc" style="margin: 0 0 12px">The studio checks <code>updates.theatrejs.com</code> for new versions once it is visible. It also saves your edits in this browser (localStorage). <b>Alt + \</b> hides and shows it too.</p>
+    <div class="gl-stage" id="stage"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.stage-svg { width: 100%; max-height: 300px; display: block; background: #0e1116; border-radius: 12px; margin-bottom: 12px; overflow: visible; }
+.stage-svg.wide { max-height: none; }
+.hidden-shapes { display: none; }
+#morph { fill: var(--accent); }
+#draw-path { fill: none; stroke: var(--accent-2); stroke-width: 8; stroke-linecap: round; }
+#route { fill: none; stroke: #2f3646; stroke-width: 3; stroke-dasharray: 8 8; }
+.row label { display: inline-flex; gap: 6px; align-items: center; }

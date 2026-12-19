@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C3.3 TypeGPU: flocking in TypeScript shaders</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <style>
+    .src-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+    .src-grid pre { max-height: 520px; overflow: auto; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C3 · WebGPU</div>
+      <h1>TypeGPU: a flock simulated in TypeScript shaders</h1>
+      <p><b>TypeGPU</b> wraps WebGPU in TypeScript. Buffers are described by typed schemas, and shader functions marked <code>'use gpu'</code> are ordinary TypeScript that a build plugin compiles to WGSL, so the CPU and GPU sides share one set of types. Each boid steers by three rules (separation, alignment, cohesion), computed on the GPU against every other boid each frame. Flocking is emergent motion: no boid follows a path; the flock’s shapes come from the rules.</p>
+    </header>
+    <div class="row controls">
+      <label>boids <select id="count"><option value="1024">1,024</option><option value="2048" selected>2,048</option><option value="4096">4,096</option><option value="8192">8,192</option></select></label>
+      <label>separation <input type="range" id="sep" min="0" max="3" step="0.05" value="1" /></label>
+      <label>alignment <input type="range" id="ali" min="0" max="3" step="0.05" value="1" /></label>
+      <label>cohesion <input type="range" id="coh" min="0" max="3" step="0.05" value="1" /></label>
+      <label>view radius <input type="range" id="rad" min="0.02" max="0.3" step="0.01" value="0.1" /></label>
+      <label>max speed <input type="range" id="spd" min="0.1" max="1.5" step="0.05" value="0.5" /></label>
+      <label>pointer <input type="range" id="ptr" min="-2" max="2" step="0.05" value="-1" /></label>
+      <button class="btn" id="reset">Scatter</button>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage"><canvas id="c" aria-label="Thousands of small triangles flocking like birds; the pointer scatters or attracts them"></canvas><div class="hud">pointer: negative scatters, positive attracts</div></div>
+    <div class="src-grid">
+      <section class="card code-card">
+        <h2>What you write: boids.ts (TypeScript)</h2>
+        <pre><code id="ts-src"></code></pre>
+      </section>
+      <section class="card code-card">
+        <h2>What runs: the compute shader TypeGPU generated (WGSL)</h2>
+        <pre><code id="wgsl-src"></code></pre>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

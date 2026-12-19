@@ -1,0 +1,10 @@
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.tiles i { aspect-ratio: 1; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); animation: pop .5s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes pop { from { opacity: 0; scale: .2; rotate: -30deg; } }
+.fallback i { animation-delay: calc(var(--i) * 30ms); }
+.fallback.center i { animation-delay: calc(var(--d) * 40ms); }
+@supports (order: sibling-index()) {
+  .native i { animation-delay: calc((sibling-index() - 1) * 30ms); }
+  /* Distance from the middle: abs() of (index - count/2) */
+  .native.center i { animation-delay: calc(abs(sibling-index() - (sibling-count() + 1) / 2) * 40ms); }
+}

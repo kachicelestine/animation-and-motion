@@ -1,0 +1,5 @@
+.vt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vt-list li { padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid #2f3646; font-weight: 700; }
+.vt-list li::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; background: var(--c); }
+::view-transition-group(*) { animation-duration: 1.2s; }
+.type-test { width: min(420px, 100%); padding: 10px 12px; border-radius: 9px; border: 1px solid #333a48; background: var(--bg); color: var(--text); font: inherit; }

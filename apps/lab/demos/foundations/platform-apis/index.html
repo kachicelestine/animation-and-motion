@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L.3 Timing & observer APIs</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">L · Foundations · Level 1</div>
+      <h1>Timing &amp; observer APIs</h1>
+      <p>The plumbing under every animation library: the document timeline, the list of running animations, per-video-frame callbacks, observers for visibility and size, tab visibility, the <code>scrollend</code> event and the reduced-motion preference.</p>
+    </header>
+    <div class="grid two">
+      <section class="card">
+        <h2><code>document.timeline</code> &amp; <code>getAnimations()</code></h2>
+        <p>The box has a CSS animation; hover it to add a CSS transition.</p>
+        <div class="stage"><div class="box spinner" id="anim-box"></div></div>
+        <div class="readout" id="timeline"></div>
+      </section>
+      <section class="card">
+        <h2><code>requestVideoFrameCallback()</code></h2>
+        <p>Fires once per presented video frame, with its exact media time.</p>
+        <video id="video" src="/media/clip.mp4" muted loop playsinline autoplay></video>
+        <div class="readout" id="rvfc">waiting for frames…</div>
+      </section>
+      <section class="card">
+        <h2><code>IntersectionObserver</code></h2>
+        <p>Scroll this list. Items log when ≥ 50 % visible.</p>
+        <div class="io-list" id="io-list"></div>
+        <div class="readout" id="io-log"></div>
+      </section>
+      <section class="card">
+        <h2><code>ResizeObserver</code></h2>
+        <p>Drag the bottom-right corner. The text scales to fit the box.</p>
+        <div class="resizable" id="resizable"><span id="ro-text">Resize me</span></div>
+        <div class="readout" id="ro"></div>
+      </section>
+      <section class="card">
+        <h2>Page Visibility</h2>
+        <p>Switch tabs for a few seconds, then come back.</p>
+        <div class="readout" id="vis">Visible. Ticks while hidden will appear here.</div>
+      </section>
+      <section class="card">
+        <h2><code>scroll</code> vs <code>scrollend</code></h2>
+        <div class="scroller" id="scroller"><div style="height:900px;background:linear-gradient(#1b2232,#2b1630)"></div></div>
+        <div class="readout" id="se">scroll events: 0 · scrollend events: 0</div>
+      </section>
+      <section class="card">
+        <h2><code>prefers-reduced-motion</code></h2>
+        <p>DevTools → Rendering → “Emulate CSS prefers-reduced-motion”. This updates live.</p>
+        <div class="readout" id="rm"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

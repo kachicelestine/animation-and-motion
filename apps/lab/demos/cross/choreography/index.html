@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.7 Choreography: stagger, sequencing & FLIP</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    .dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; padding: 14px; border-radius: 10px; background: #0e1116; cursor: crosshair; }
+    .dots i { aspect-ratio: 1; border-radius: 50%; background: #3a4357; display: block; }
+    .notif { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+    .notif .ic { grid-row: span 3; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .notif .t { font-weight: 700; }
+    .notif .b { color: var(--muted); font-size: 13px; }
+    .notif .acts { display: flex; gap: 8px; margin-top: 6px; }
+    .timeline { position: relative; display: grid; gap: 4px; font-size: 11px; color: var(--muted); }
+    .timeline .bar-row { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 8px; }
+    .timeline .lane { position: relative; height: 10px; background: #0e1116; border-radius: 5px; }
+    .timeline .seg { position: absolute; top: 0; height: 100%; border-radius: 5px; background: var(--accent); }
+    .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; min-height: 200px; }
+    .tile { height: 84px; border-radius: 12px; display: grid; place-items: center; font: 800 22px system-ui; color: #0b0d11; will-change: transform; }
+    .tile.wide { grid-column: span 2; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 2 · Motion design fundamentals</div>
+      <h1>Choreography: stagger, sequencing &amp; FLIP</h1>
+      <p>When several things move, the question is how they move together. Stagger turns many identical moves into one wave. Overlap links the steps of a sequence. FLIP animates layout changes (reordering, filtering, resizing) cheaply, using only transforms.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>1 · Stagger patterns</h2>
+        <div class="dots" id="dots" title="click to start a ripple from that point"></div>
+        <div class="row" id="patterns"></div>
+        <label class="inline">stagger <input type="range" id="stagger" min="5" max="80" value="28" /> <span id="stagger-o"></span> ms per step</label>
+        <p class="desc">Delay = stagger × distance in some order: the index, the distance from the centre, from the point you click, or random. A small stagger reads as a single wave; a large one reads as separate events. Keep the total (last delay + duration) under about 500–700 ms for UI.</p>
+      </section>
+
+      <section class="card">
+        <h2>2 · Sequencing and overlap</h2>
+        <div class="notif" id="notif">
+          <div class="ic"></div>
+          <div class="t">Your export is ready</div>
+          <div class="b">motion-reel.mp4 · 24 MB · rendered in 41 s</div>
+          <div class="acts"><button class="btn primary" tabindex="-1">Download</button><button class="btn" tabindex="-1">Dismiss</button></div>
+        </div>
+        <div class="row" id="seq-modes"></div>
+        <div class="timeline" id="timeline"></div>
+        <div class="readout" id="seq-out"></div>
+        <p class="desc">“All at once” is fast but reads as one blob. “Sequential” is clear but slow, with dead time between steps. “Overlapping” starts each part while the previous one is still moving, at 30–40% of its duration: the same order, in about half the time, and the parts read as connected.</p>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>3 · FLIP: First, Last, Invert, Play</h2>
+        <div class="row">
+          <button class="btn primary" id="shuffle">Shuffle</button>
+          <button class="btn" id="filter">Filter: <span id="filter-o">all</span></button>
+          <button class="btn" id="add">Add</button>
+          <button class="btn" id="remove">Remove random</button>
+          <button class="btn" id="widen">Toggle a wide tile</button>
+          <label class="inline"><input type="checkbox" id="flip-on" checked /> FLIP on</label>
+          <label class="inline">duration <input type="range" id="flip-dur" min="150" max="2000" value="450" /> <span id="flip-dur-o"></span> ms</label>
+        </div>
+        <div class="flip-grid" id="flip"></div>
+        <p class="desc"><b>First</b>: record every tile's rectangle. Change the DOM in any way. <b>Last</b>: record the rectangles again. <b>Invert</b>: transform each tile so it appears where it was. <b>Play</b>: animate the transform back to none. The browser lays the page out once and then animates only transforms, which run on the compositor. Click quickly or set a long duration: because First is measured with <code>getBoundingClientRect()</code>, which includes running transforms, a FLIP started mid-flight continues smoothly. View transitions (A1.9) are the browser's built-in version of the same idea; Motion's <code>layout</code> prop (A3.9) does it in React.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

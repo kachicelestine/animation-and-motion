@@ -1,0 +1,28 @@
+.hint { color: var(--muted); font-size: 14px; }
+.lerp { display: inline-flex; gap: 6px; align-items: center; margin-left: auto; }
+
+.targets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.target { display: grid; place-items: center; height: 80px; border-radius: 12px; background: var(--panel-2); border: 1px solid #2f3646; color: var(--text); text-decoration: none; font-weight: 700; }
+
+.magnets { display: flex; gap: 32px; align-items: center; justify-content: center; padding: 40px 0; }
+.magnet { padding: 18px 28px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0d12; font: 800 18px/1 inherit; cursor: pointer; }
+.magnet span { display: inline-block; pointer-events: none; }
+.magnet.round { width: 80px; height: 80px; padding: 0; font-size: 28px; }
+
+.huge { font-size: clamp(48px, 10vw, 140px); font-weight: 900; line-height: 1; margin: 20px 0 30vh; }
+
+/* Custom cursor: a dot at the pointer and a ring that lags behind */
+.custom-cursor { position: fixed; inset: 0; pointer-events: none; z-index: 70; display: none; mix-blend-mode: difference; }
+body.mode-custom .custom-cursor { display: block; }
+body.mode-custom, body.mode-custom a, body.mode-custom button { cursor: none; }
+.custom-cursor .dot, .custom-cursor .ring { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.custom-cursor .dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #fff; }
+.custom-cursor .ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 2px solid #fff; transition: width .25s, height .25s, margin .25s; }
+.custom-cursor.hovering .ring { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+
+/* Cuberto styles: the "-inverse", "-lg", "-exclusion" states from the docs */
+.mf-cursor.-inverse::before { background: #fff; }
+.mf-cursor.-lg::before { transform: scale(2); }
+.mf-cursor.-exclusion { mix-blend-mode: exclusion; }
+.mf-cursor.-exclusion::before { background: #fff; }
+.mf-cursor::before { background: var(--accent); }

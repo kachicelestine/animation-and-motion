@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A2.2 ScrollTimeline & ViewTimeline</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="bar-progress" id="bar"></div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A2 · Web Animations API</div>
+      <h1><code>ScrollTimeline</code> &amp; <code>ViewTimeline</code> from JS</h1>
+      <p>The JavaScript side of scroll-driven animations. Build a timeline object, pass it as the <code>timeline</code> option, and the animation's progress follows scroll.</p>
+    </header>
+    <div id="support"></div>
+    <section class="card" style="margin:16px 0">
+      <h2>One animation, two clocks</h2>
+      <p>The box below runs on <b id="which">the document timeline</b>.</p>
+      <div class="row"><button class="btn primary" id="swap">Switch timeline</button></div>
+      <div class="stage"><div class="box" id="swapper"></div></div>
+    </section>
+    <div class="spacer">Scroll ↓</div>
+    <div class="vt-row">
+      <div class="vt-item card">ViewTimeline · entry range</div>
+      <div class="vt-item card">ViewTimeline · entry range</div>
+      <div class="vt-item card">ViewTimeline · entry range</div>
+    </div>
+    <div class="spacer">…</div>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

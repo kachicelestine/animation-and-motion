@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S.3 Motion Canvas: TypeScript → video</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    table.cmp th { color: var(--muted); font-weight: 600; }
+    table.cmp td:first-child { color: var(--muted); white-space: nowrap; }
+    #editor { width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 12px; background: #141414; }
+    pre.src { max-height: 520px; font-size: 13px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Side family · Web tech → video</div>
+      <h1>Motion Canvas: an animation is a generator function</h1>
+      <p>Motion Canvas draws on a Canvas 2D scene graph. You write the timeline as a TypeScript generator: <code>yield*</code> waits for an animation, <code>all()</code> runs animations together, and <code>waitUntil('event')</code> pauses until a marker that you drag in the editor's timeline. The editor plays, scrubs and renders the result to an image sequence or a video.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>1 · Start the editor</h2>
+        <p>The project is a separate app in <code>apps/motion-canvas</code>, because Motion Canvas 3.17 requires Vite 4 or 5 and the lab runs on Vite 8. In a second terminal, from the repository root, run:</p>
+        <pre>pnpm dev:motion-canvas</pre>
+        <div class="support info" id="status">Checking http://localhost:9000 …</div>
+        <div class="row">
+          <a class="btn primary" href="http://localhost:9000/" target="_blank" rel="noopener">Open the editor in a new tab</a>
+          <button class="btn" id="embed" disabled>Embed it below</button>
+          <button class="btn" id="recheck">Check again</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2 · Things to try in the editor</h2>
+        <ol class="desc" style="padding-left: 18px; display: grid; gap: 6px;">
+          <li>Press play, then drag the playhead: every frame can be reached directly.</li>
+          <li>Drag the blue <b>grow</b> and <b>swap</b> markers on the timeline. This retimes the animation without touching the code; the new times are saved to <code>intro.meta</code>.</li>
+          <li>Edit <code>apps/motion-canvas/src/scenes/intro.tsx</code> (for example the radius 160) and save: the preview updates in place and keeps the playhead where it was.</li>
+          <li>Select the second scene, <b>code</b>: the source text is animated as a diff, token by token.</li>
+          <li>Render: the video settings panel (camera icon) → exporter <b>Image sequence</b> (PNG frames) or <b>Video (FFmpeg)</b> (an MP4, written by the ffmpeg plugin in the Vite server), then press RENDER. The files go to <code>apps/motion-canvas/output/</code>.</li>
+        </ol>
+      </section>
+    </div>
+
+    <h2 class="section-title">Scene 1 source: the generator is the timeline</h2>
+    <pre class="src" id="src-intro"></pre>
+
+    <h2 class="section-title">Remotion, Motion Canvas or Revideo?</h2>
+    <table class="cmp">
+      <thead><tr><th></th><th>Remotion (S.2)</th><th>Motion Canvas (this page)</th><th>Revideo</th></tr></thead>
+      <tbody>
+        <tr><td>Model</td><td>A React component of the frame number (declarative)</td><td>A generator that plays commands in order (imperative)</td><td>A fork of Motion Canvas, same generator model</td></tr>
+        <tr><td>Draws with</td><td>DOM, CSS, SVG, canvas: anything a page can show</td><td>Its own Canvas 2D scene graph (shapes, text, code, LaTeX, images, video)</td><td>Motion Canvas's scene graph</td></tr>
+        <tr><td>Renders by</td><td>Headless Chrome screenshots each frame; ffmpeg encodes; Lambda for scale</td><td>The editor tab draws each frame and sends it to an exporter (PNG frames, or ffmpeg through the dev server)</td><td>Headless rendering from Node or an API, no editor needed</td></tr>
+        <tr><td>Best for</td><td>Data-driven and personalised videos, reusing a web design system</td><td>Explainers, programming and maths videos, with fine control of timing</td><td>Generating Motion Canvas-style videos from a server or a web app</td></tr>
+        <tr><td>Status (Dec 2026)</td><td>Active (4.0.x, frequent releases); company licence above three people</td><td>3.17.2, last released February 2025; MIT</td><td>Active (0.11, July 2026); MIT</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title" hidden id="embed-title">The editor, embedded</h2>
+    <div id="embed-slot"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

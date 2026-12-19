@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.11 R3F ecosystem: Rapier, uikit, XR</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · React</div>
+      <h1>R3F ecosystem: Rapier, uikit and XR</h1>
+      <p>Three pmndrs packages in one scene. <code>@react-three/rapier</code> adds physics as components, <code>@react-three/uikit</code> lays out a flexbox panel <i>inside</i> the 3D scene (so it also works in VR), and <code>@react-three/xr</code> turns the same scene into a WebXR session.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn primary" id="enter-vr">Enter VR</button>
+      <button class="btn" id="enter-ar">Enter AR</button>
+      <span class="readout" id="xr-status">checking WebXR…</span>
+    </div>
+    <p class="desc" style="margin: 0 0 12px">On <code>localhost</code> without a headset, <code>@react-three/xr</code> injects an emulated Meta Quest 3 (IWER), so Enter VR works in a desktop browser. Inside a session, controller models load from <code>cdn.jsdelivr.net</code>.</p>
+    <div id="root"></div>
+  </main>
+  <script type="module" src="./main.tsx"></script>
+</body>
+</html>

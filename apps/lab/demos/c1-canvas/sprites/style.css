@@ -1,0 +1,14 @@
+.sprite-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#sprite { width: 128px; height: 128px; border-radius: 12px; background: #07080c; image-rendering: auto; }
+.sheet-wrap { position: relative; flex: 1; min-width: 200px; }
+.sheet-wrap img { width: 100%; display: block; border-radius: 8px; opacity: .55; }
+.tile-marker { position: absolute; width: 12.5%; height: 25%; outline: 2px solid var(--accent-2); border-radius: 4px; transition: left 60ms linear, top 60ms linear; }
+.row input[type=range] { flex: 1; }
+
+.loader { height: 8px; border-radius: 99px; background: #0e1116; overflow: hidden; }
+#load-bar { height: 100%; width: 0; background: var(--accent-3); transition: width .2s; }
+
+.scrub-section { height: 500vh; margin-top: 40px; }
+.sticky { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); display: grid; place-items: center; }
+#seq { width: min(100%, 960px); aspect-ratio: 16 / 9; border-radius: 16px; background: #07080c; }
+.seq-label { position: absolute; bottom: 24px; padding: 6px 12px; border-radius: 99px; background: #141821ee; }

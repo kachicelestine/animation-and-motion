@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.3 SVG.js, Flubber, KUTE.js, Vivus, Snap.svg</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">B · SVG</div>
+      <h1>SVG.js, Flubber, KUTE.js, Vivus, Snap.svg</h1>
+      <p>Smaller, SVG-focused libraries. <b>SVG.js</b> is actively maintained. <b>Flubber</b> only does the math for morphing (you bring the loop). <b>KUTE.js</b>, <b>Vivus</b> and <b>Snap.svg</b> are older but still common in existing sites.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>SVG.js <span class="badge">active</span></h2>
+        <div id="svgjs" class="svg-host"></div>
+        <div class="row"><button class="btn" id="svgjs-run">Run</button></div>
+        <p class="readout">Shapes are created in JS: <code>draw.rect().animate(800, 0, 'now').move().rotate()</code>. Runners chain on one timeline.</p>
+      </section>
+
+      <section class="card">
+        <h2>Flubber <span class="badge">math only</span></h2>
+        <svg viewBox="0 0 300 200" class="svg-host"><g id="flubber-g"></g></svg>
+        <div class="row">
+          <button class="btn" id="fl-next">Next shape</button>
+          <button class="btn" id="fl-split">Split into 3</button>
+        </div>
+        <p class="readout">Flubber returns <code>t → path</code>. Here, WAAPI-style easing is applied by hand in a requestAnimationFrame loop.</p>
+      </section>
+
+      <section class="card">
+        <h2>KUTE.js <span class="badge legacy">legacy</span></h2>
+        <svg viewBox="0 0 300 200" class="svg-host">
+          <path id="kute-a" d="M150 30 L250 170 L50 170 Z" />
+          <path id="kute-b" class="ghost" d="M150 20 C 210 20, 260 70, 260 110 C 260 160, 210 185, 150 185 C 90 185, 40 160, 40 110 C 40 70, 90 20, 150 20 Z" />
+          <path id="kute-line" d="M20 190 L280 190" />
+        </svg>
+        <div class="row"><button class="btn" id="kute-run">Morph + draw</button></div>
+      </section>
+
+      <section class="card">
+        <h2>Vivus <span class="badge legacy">legacy</span></h2>
+        <svg id="vivus-svg" viewBox="0 0 300 200" class="svg-host line-art">
+          <path d="M40 160 L40 80 L150 30 L260 80 L260 160 Z" />
+          <path d="M120 160 L120 110 L180 110 L180 160" />
+          <path d="M60 95 L100 95 L100 130 L60 130 Z" />
+          <path d="M200 95 L240 95 L240 130 L200 130 Z" />
+          <path d="M210 60 L210 30 L235 30 L235 72" />
+          <path d="M20 160 L280 160" />
+        </svg>
+        <div class="row">
+          <button class="btn" data-vivus="delayed">delayed</button>
+          <button class="btn" data-vivus="sync">sync</button>
+          <button class="btn" data-vivus="oneByOne">oneByOne</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Snap.svg <span class="badge legacy">legacy</span></h2>
+        <svg id="snap" viewBox="0 0 300 200" class="svg-host"></svg>
+        <div class="row"><button class="btn" id="snap-run">Animate (mina.elastic)</button></div>
+        <p class="readout">Adobe's successor to Raphaël. No longer maintained.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

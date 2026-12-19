@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.24 Spline</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    #url { flex: 1 1 420px; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font: 13px ui-monospace, Consolas, monospace; }
+    #objects { max-height: 180px; overflow: auto; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · runtimes</div>
+      <h1>Spline runtime</h1>
+      <p>Spline is a browser-based 3D design tool. <b>Export → Code</b> gives a <code>.splinecode</code> URL; <code>@splinetool/runtime</code> loads it into a canvas with the animations, states and events the designer set up. Code can then find objects by name, move them and trigger their events. The scene and the runtime’s WebAssembly helpers load from <code>prod.spline.design</code> and <code>cdn.spline.design</code>.</p>
+    </header>
+    <div class="row controls">
+      <input id="url" type="url" value="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode" aria-label=".splinecode URL" />
+      <button class="btn primary" id="load">Load</button>
+      <span class="readout" id="status"></span>
+    </div>
+    <div class="gl-stage"><canvas id="spline"></canvas></div>
+    <section class="card code-card">
+      <h2>Objects in the scene</h2>
+      <p class="desc">Click a name to spin that object from code (<code>findObjectByName(name).rotation.y += …</code>). Events authored in Spline (mouse down, hover) are logged below.</p>
+      <div class="row" id="objects"></div>
+      <pre id="events" style="max-height: 140px">events will appear here</pre>
+    </section>
+    <p class="desc">Sample scene from the <code>@splinetool/runtime</code> README. Made with <a href="https://spline.design" target="_blank" rel="noopener">Spline</a>.</p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

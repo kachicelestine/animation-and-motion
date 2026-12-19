@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.4 Paper.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../raw/style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Paper.js</h1>
+      <p>Paper.js gives canvas a <b>vector scene graph</b>: paths with segments and curve handles, groups, hit testing and boolean operations. You change the objects; Paper redraws the canvas each frame from them.</p>
+    </header>
+    <div class="row controls">
+      <label><input type="checkbox" id="smooth" checked /> <code>path.smooth()</code></label>
+      <label><input type="checkbox" id="selected" /> show segments &amp; handles</label>
+      <span class="readout">Drag the blob's points. Click on its outline to add a point. Shift-click a point to remove it.</span>
+    </div>
+    <canvas id="c" class="stage-canvas" resize></canvas>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

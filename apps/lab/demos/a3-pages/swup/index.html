@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.24 Swup · Home</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="./index.html">Home</a>
+    <a href="./about.html">About</a>
+    <span class="log" id="log">html classes: –</span>
+  </nav>
+
+  <main id="swup" class="page transition-main">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Page transitions</div>
+      <h1>Swup</h1>
+      <p>Swup is CSS-first. During a visit it adds classes to <code>&lt;html&gt;</code>: <code>is-changing</code>, <code>is-leaving</code>, <code>is-animating</code>, <code>is-rendering</code>. Your CSS transitions react to them, and Swup waits for those transitions before swapping <code>#swup</code>.</p>
+    </header>
+    <div class="hero home">Home</div>
+    <div class="cards">
+      <div class="card"><h3>Preload</h3><p>Hover the About link: the preload plugin fetches it before you click.</p></div>
+      <div class="card"><h3>Cache</h3><p>Visited pages are kept in memory, so going back skips the network.</p></div>
+      <div class="card"><h3>Hooks</h3><p>The nav shows the classes on <code>&lt;html&gt;</code> live. Swup also has a hook for every step (<code>visit:start</code>, <code>content:replace</code>…).</p></div>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

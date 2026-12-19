@@ -1,0 +1,21 @@
+.hint { color: var(--muted); font-size: 14px; }
+
+/* Splitting.js adds .char spans with --char-index (and --char-total on the parent) */
+.splitting-demo { font-size: 40px; margin: 16px 0; }
+.splitting-demo .char {
+  display: inline-block;
+  animation: drop-in .6s cubic-bezier(.2, 1.4, .4, 1) both;
+  animation-delay: calc(var(--char-index) * 35ms);
+}
+@keyframes drop-in { from { opacity: 0; transform: translateY(-40px) rotate(-20deg); } }
+
+.wave { font-size: 32px; margin: 16px 0; cursor: default; }
+.wave .char { display: inline-block; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), color .35s; transition-delay: calc(var(--char-index) * 18ms); }
+.wave:hover .char { transform: translateY(-10px); color: var(--accent-2); }
+
+.lines { font-size: 20px; line-height: 1.5; }
+.lines .line { overflow: hidden; } /* mask each line so words slide up from below */
+.lines .word { display: inline-block; }
+
+.typed-line { font-size: 30px; min-height: 1.5em; }
+#typed { color: var(--accent-3); }

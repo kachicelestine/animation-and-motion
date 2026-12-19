@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.2 Thin WebGL wrappers</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL</div>
+      <h1>Thin wrappers: OGL, regl, twgl.js, luma.gl</h1>
+      <p>The same fragment shader in four libraries. Each draws one full-screen triangle and passes the time as a uniform; only the API around the shader differs. Each canvas animates only while it is on screen.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>OGL</h2>
+        <p>A tiny Three.js-like scene graph (Renderer, Program, Mesh) with almost no abstraction over WebGL.</p>
+        <div class="gl-stage short"><canvas id="ogl-canvas"></canvas></div>
+        <pre><code>const program = new Program(gl, { vertex, fragment, uniforms: { uTime: { value: 0 } } });
+const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
+// each frame
+program.uniforms.uTime.value = t;
+renderer.render({ scene: mesh });</code></pre>
+      </section>
+      <section class="card">
+        <h2>regl</h2>
+        <p>Functional: a draw command is a function built from a description. regl manages WebGL state for you.</p>
+        <div class="gl-stage short"><canvas id="regl-canvas"></canvas></div>
+        <pre><code>const draw = regl({ vert, frag, count: 3,
+  attributes: { position: [[-1, -1], [3, -1], [-1, 3]] },
+  uniforms: { uTime: regl.prop('time') } });
+// each frame
+draw({ time: t });</code></pre>
+      </section>
+      <section class="card">
+        <h2>twgl.js</h2>
+        <p>Helpers that cut WebGL boilerplate (programs, buffers, uniforms) but leave you calling WebGL yourself.</p>
+        <div class="gl-stage short"><canvas id="twgl-canvas"></canvas></div>
+        <pre><code>const programInfo = twgl.createProgramInfo(gl, [vs, fs]);
+const bufferInfo = twgl.createBufferInfoFromArrays(gl, { position: { numComponents: 2, data } });
+// each frame
+twgl.setUniforms(programInfo, { uTime: t });
+twgl.drawBufferInfo(gl, bufferInfo);</code></pre>
+      </section>
+      <section class="card">
+        <h2>luma.gl</h2>
+        <p>The GPU layer under deck.gl. Version 9 has one API over WebGL2 and WebGPU, with uniform blocks instead of loose uniforms.</p>
+        <div class="gl-stage short"><canvas id="luma-canvas"></canvas></div>
+        <pre><code>const device = await luma.createDevice({ adapters: [webgl2Adapter], createCanvasContext: { canvas } });
+const model = new Model(device, { vs, fs, shaderInputs, vertexCount: 3 });
+// each frame
+shaderInputs.setProps({ app: { time: t } });
+const pass = device.beginRenderPass({ clearColor: [0, 0, 0, 1] });
+model.draw(pass); pass.end(); device.submit();</code></pre>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

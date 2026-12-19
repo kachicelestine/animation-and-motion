@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { items } from '../../data';
+
+export function getStaticPaths() {
+  return items.map((item) => ({ params: { id: item.id } }));
+}
+const item = items.find((i) => i.id === Astro.params.id)!;
+const index = items.indexOf(item);
+const prev = items[(index - 1 + items.length) % items.length];
+const next = items[(index + 1) % items.length];
+---
+<Base title={item.title}>
+  <main>
+    <a href="/">← All</a>
+    <div class="hero" style={`background:${item.bg}`} transition:name={`swatch-${item.id}`}></div>
+    <h1 transition:name={`title-${item.id}`}>{item.title}</h1>
+    <!-- Built-in animations: fade (default), slide, none, initial -->
+    <p transition:animate="slide">{item.text}</p>
+    <p class="pager" transition:animate="fade">
+      <a href={`/item/${prev.id}/`}>← {prev.title}</a>
+      <a href={`/item/${next.id}/`}>{next.title} →</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .hero { aspect-ratio: 16 / 7; border-radius: 24px; margin: 16px 0; }
+  h1 { font-size: 48px; margin: 0; display: inline-block; }
+  .pager { display: flex; justify-content: space-between; }
+</style>

@@ -1,0 +1,12 @@
+.scroll-bar { position: fixed; top: var(--bar); left: 0; right: 0; height: 4px; background: var(--accent-2); transform-origin: 0 0; scale: 0 1; z-index: 50; }
+.dots { display: flex; gap: 10px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+.gesture { padding: 22px 26px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 800; cursor: pointer; user-select: none; }
+.layout-row { display: flex; gap: 10px; padding: 14px; border-radius: 12px; background: #0e1116; justify-content: flex-start; }
+.layout-row.end { justify-content: flex-end; }
+.chip { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; font-weight: 900; color: #0b0d11; background: var(--accent-3); }
+.chip:nth-child(2) { background: var(--accent); } .chip:nth-child(3) { background: var(--accent-2); } .chip:nth-child(4) { background: var(--warn); }
+.reveal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.rv { height: 150px; justify-content: center; align-items: center; font: 800 24px system-ui; opacity: 0; }
+.scroll-target { height: 120vh; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; align-content: center; gap: 16px; color: var(--muted); }
+.spinner-box { width: 120px; height: 120px; border-radius: 24px; background: conic-gradient(var(--accent), var(--accent-2), var(--accent-3), var(--accent)); position: sticky; top: 40vh; }

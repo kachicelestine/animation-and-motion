@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.2 @keyframes animations</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1><code>@keyframes</code> animations</h1>
+      <p>Keyframes run on their own clock: they can loop, run in sequence, wait, reverse and pause, with no state change needed.</p>
+    </header>
+    <div class="grid">
+      <section class="card"><h2>Loops</h2>
+        <div class="stage"><div class="row gap-xl"><div class="box pulse"></div><div class="box spin"></div><div class="ball-wrap"><div class="ball"></div><div class="shadow"></div></div></div></div>
+        <p class="desc">The bounce sets a different easing on each keyframe: ease-in on the way down, ease-out on the way up.</p>
+      </section>
+      <section class="card"><h2>Sequence with delays</h2>
+        <div class="stage"><div class="row" id="seq"><div class="box sm"></div><div class="box sm"></div><div class="box sm"></div><div class="box sm"></div><div class="box sm"></div></div></div>
+        <button class="btn" id="replay-seq">Replay</button>
+      </section>
+      <section class="card"><h2><code>animation-fill-mode</code></h2>
+        <p>1 s delay, then fade and move. Watch the delay and the end state.</p>
+        <div class="fill-grid" id="fill">
+          <div><div class="box sm f-none"></div><code>none</code></div>
+          <div><div class="box sm f-forwards"></div><code>forwards</code></div>
+          <div><div class="box sm f-backwards"></div><code>backwards</code></div>
+          <div><div class="box sm f-both"></div><code>both</code></div>
+        </div>
+        <button class="btn" id="replay-fill">Replay</button>
+      </section>
+      <section class="card"><h2>Controls</h2>
+        <div class="stage"><div class="box ctrl" id="ctrl"></div></div>
+        <div class="row">
+          <button class="btn" id="pause" aria-pressed="false">Pause</button>
+          <select id="dir" class="btn"><option>normal</option><option>reverse</option><option selected>alternate</option><option>alternate-reverse</option></select>
+          <select id="count" class="btn"><option value="infinite" selected>infinite</option><option>1</option><option>3</option></select>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

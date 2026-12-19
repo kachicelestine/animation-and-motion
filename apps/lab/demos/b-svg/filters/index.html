@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.5 SVG filters</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <!-- Filter definitions. They are used by HTML elements below via CSS filter: url(#id). -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <filter id="ripple" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="ripple-noise" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="noise" />
+      <feDisplacementMap id="ripple-map" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="liquid">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" dur="8s" values="0.02;0.035;0.02" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" />
+    </filter>
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
+      <!-- Push alpha contrast: soft blurred edges become a hard edge again, so blobs fuse -->
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+    </filter>
+    <filter id="morph">
+      <feMorphology id="morph-op" operator="dilate" radius="0" />
+    </filter>
+  </svg>
+
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">B · SVG</div>
+      <h1>SVG filters</h1>
+      <p>SVG filters are small image-processing graphs: noise, blur, color matrices, displacement. You can apply them to SVG <em>and</em> to HTML (CSS <code>filter: url(#id)</code>), and animate their attributes with SMIL or JavaScript.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Ripple on hover (turbulence + displacement)</h2>
+        <div class="ripple-target" id="ripple-target">
+          <img src="/media/frames/f_060.webp" alt="" />
+          <span>Hover me</span>
+        </div>
+        <div class="row">
+          <label>baseFrequency <input type="range" id="freq" min="0.002" max="0.06" step="0.001" value="0.012" /></label>
+          <label>max scale <input type="range" id="scale" min="0" max="120" value="60" /></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Liquid text (SMIL-animated noise)</h2>
+        <p class="liquid">liquid</p>
+        <p class="readout">An <code>&lt;animate&gt;</code> inside <code>&lt;feTurbulence&gt;</code> changes <code>baseFrequency</code> forever. No JavaScript.</p>
+      </section>
+
+      <section class="card">
+        <h2>Gooey blobs (blur + alpha contrast)</h2>
+        <div class="goo-area" id="goo-area">
+          <div class="goo-layer">
+            <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+            <div class="blob follower" id="follower"></div>
+          </div>
+        </div>
+        <label class="row"><input type="checkbox" id="goo-on" checked /> filter on (turn off to see the plain circles)</label>
+      </section>
+
+      <section class="card">
+        <h2><code>feMorphology</code>: dilate / erode</h2>
+        <p class="morph-text">Bold?</p>
+        <div class="row">
+          <label>radius <input type="range" id="morph-r" min="0" max="4" step="0.1" value="0" /></label>
+          <label><input type="radio" name="op" value="dilate" checked /> dilate</label>
+          <label><input type="radio" name="op" value="erode" /> erode</label>
+          <button class="btn" id="morph-pulse">Pulse</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

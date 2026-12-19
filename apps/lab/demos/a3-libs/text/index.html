@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.26 Splitting.js, SplitType, Typed.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Text</div>
+      <h1>Splitting.js, SplitType, Typed.js</h1>
+      <p>Text can't be animated letter by letter until each letter is its own element. These libraries do the splitting; something else (CSS, GSAP, WAAPI) does the animating. GSAP's own SplitText is in A3.4.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Splitting.js + pure CSS</h2>
+        <p class="hint">Each char gets <code>--char-index</code>. The CSS uses it as a delay, so there's no JavaScript animation code.</p>
+        <h3 class="splitting-demo" data-splitting>Motion is meaning</h3>
+        <button class="btn" id="replay-splitting">Replay</button>
+      </section>
+
+      <section class="card">
+        <h2>Splitting.js: words + hover wave</h2>
+        <p class="hint">Hover the line. Each char rises with a delay from <code>--char-index</code>.</p>
+        <h3 class="wave" data-splitting>Hover over this headline</h3>
+      </section>
+
+      <section class="card">
+        <h2>SplitType + WAAPI (lines)</h2>
+        <p class="hint">SplitType splits into lines, words and chars. Lines are found by measuring, so resize the window and press Re-split.</p>
+        <p id="split-type" class="lines">Good motion explains what changed. It points the eye, shows where things came from and where they went, and gives each change a little weight so it feels physical.</p>
+        <div class="row">
+          <button class="btn" id="play-lines">Play lines</button>
+          <button class="btn" id="play-chars">Play chars</button>
+          <button class="btn" id="resplit">Re-split</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Typed.js</h2>
+        <p class="hint">Types, pauses, backspaces only the part that differs, and loops.</p>
+        <h3 class="typed-line">Animate with <span id="typed"></span></h3>
+        <div class="row">
+          <button class="btn" id="typed-toggle">Pause</button>
+          <button class="btn" id="typed-reset">Reset</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

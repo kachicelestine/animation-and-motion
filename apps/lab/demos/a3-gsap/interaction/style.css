@@ -1,0 +1,8 @@
+.arena { position: relative; height: 360px; border-radius: 12px; background-color: #0e1116; background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 80px 80px; overflow: hidden; }
+.throw { position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 16px; display: grid; place-items: center; font: 900 28px system-ui; color: #0b0d11; cursor: grab; touch-action: none; }
+.throw:nth-child(1) { background: var(--accent); } .throw:nth-child(2) { background: var(--accent-2); left: 160px; } .throw:nth-child(3) { background: var(--accent-3); left: 320px; }
+.knob { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(#2b4a86, #5a2a5a, #2b4a86); position: relative; cursor: grab; touch-action: none; box-shadow: 0 10px 40px #0008; }
+.knob span { position: absolute; left: 50%; top: 10px; width: 6px; height: 30px; margin-left: -3px; border-radius: 3px; background: #fff; }
+.slider { position: relative; height: 12px; border-radius: 99px; background: var(--panel-2); margin: 30px 12px; }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: var(--accent); }
+.handle { position: absolute; top: 50%; left: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; cursor: grab; touch-action: none; }

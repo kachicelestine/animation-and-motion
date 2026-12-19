@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.14 Tween.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Other engines</div>
+      <h1>Tween.js</h1>
+      <p>A tiny tweening library that changes numbers on an object. It has no render loop: you call <code>group.update()</code> in yours. That's why it's a common companion to Three.js, which already has a loop.</p>
+    </header>
+    <section class="card">
+      <div class="row">
+        <button class="btn primary" id="start">Start</button>
+        <select id="family" class="btn">
+          <option>Quadratic</option><option>Cubic</option><option>Quintic</option><option>Sinusoidal</option>
+          <option>Exponential</option><option>Circular</option><option selected>Elastic</option><option>Back</option><option>Bounce</option>
+        </select>
+      </div>
+      <div class="tw-lanes" id="lanes"></div>
+      <h2>Chained tweens (<code>.chain()</code>) with <code>yoyo</code></h2>
+      <div class="stage tall"><div class="box" id="chain-box"></div></div>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

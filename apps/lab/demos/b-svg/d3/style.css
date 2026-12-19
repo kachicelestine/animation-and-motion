@@ -1,0 +1,6 @@
+#bars, #donut, #dots { width: 100%; display: block; background: #0e1116; border-radius: 12px; margin: 12px 0; }
+#donut { max-height: 320px; }
+.row label { display: inline-flex; gap: 6px; align-items: center; }
+.row select { padding: 6px 8px; border-radius: 8px; border: 1px solid #2f3646; background: #0e1116; color: var(--text); font: inherit; }
+svg text { fill: var(--muted); font: 12px ui-monospace, monospace; }
+.axis path, .axis line { stroke: #2f3646; }

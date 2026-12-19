@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.28 Cursor followers &amp; magnetic buttons</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Cursor</div>
+      <h1>Cursor followers &amp; magnetic buttons</h1>
+      <p>A custom cursor is an element that follows the pointer a little late. Each frame it moves a fraction of the remaining distance (a <em>lerp</em>), which makes it feel smooth and heavy. Cuberto's <b>mouse-follower</b> adds states driven by <code>data-cursor-*</code> attributes.</p>
+    </header>
+
+    <div class="row">
+      <span>Cursor:</span>
+      <button class="btn" data-mode="cuberto" aria-pressed="true">Cuberto mouse-follower</button>
+      <button class="btn" data-mode="custom" aria-pressed="false">Custom lerp cursor</button>
+      <button class="btn" data-mode="none" aria-pressed="false">System cursor</button>
+      <label class="lerp">custom lerp <input type="range" id="lerp" min="0.02" max="1" step="0.01" value="0.15" /> <output id="lerp-out">0.15</output></label>
+    </div>
+    <p id="coarse" class="support info" hidden>Your main pointer is touch (<code>pointer: coarse</code>). Custom cursors are for mice; the demo still works with a mouse or trackpad.</p>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>States (mouse-follower)</h2>
+        <div class="targets">
+          <a href="#" class="target" data-cursor-text="View">Text: “View”</a>
+          <a href="#" class="target" data-cursor="-inverse">Inverse</a>
+          <a href="#" class="target" data-cursor="-exclusion -lg">Large + exclusion</a>
+          <a href="#" class="target" data-cursor-img="/media/frames/f_060.webp">Image preview</a>
+          <a href="#" class="target" data-cursor-stick>Sticky</a>
+          <a href="#" class="target" data-cursor="-hidden">Hide cursor</a>
+        </div>
+        <p class="readout">These only react in Cuberto mode.</p>
+      </section>
+
+      <section class="card">
+        <h2>Magnetic buttons</h2>
+        <p class="hint">Hover the buttons. They lean toward the pointer, and the label leans further for depth. They spring back when you leave.</p>
+        <div class="magnets">
+          <button class="magnet" data-strength="0.4"><span>Hire us</span></button>
+          <button class="magnet round" data-strength="0.6"><span>→</span></button>
+          <button class="magnet" data-strength="0.25"><span>Subtle</span></button>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="section-title">Big text with <code>mix-blend-mode</code></h2>
+    <p class="huge">Move across this text</p>
+  </main>
+
+  <div class="custom-cursor" aria-hidden="true"><div class="dot"></div><div class="ring"></div></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

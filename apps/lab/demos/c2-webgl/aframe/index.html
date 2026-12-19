@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.14 A-Frame</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .aframe-host { position: relative; }
+    .aframe-host a-scene { width: 100%; height: 100%; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · WebXR</div>
+      <h1>A-Frame: 3D scenes written in HTML</h1>
+      <p>A-Frame is built on Three.js. A scene is HTML: <code>&lt;a-box&gt;</code>, <code>&lt;a-sphere&gt;</code> and other entities get behavior from <b>components</b> written as attributes. The built-in <code>animation</code> component tweens any property; <code>startEvents</code> starts a tween on an event such as <code>click</code>. The <code>wobble</code> component below is custom, registered in <code>main.ts</code>.</p>
+    </header>
+    <div class="row controls">
+      <span class="readout" id="log">Drag to look around. Click the box and the sphere.</span>
+    </div>
+    <div class="gl-stage aframe-host" id="host"></div>
+
+    <section class="card code-card">
+      <h2>The scene markup</h2>
+      <pre><code id="markup"></code></pre>
+    </section>
+  </main>
+
+  <!-- Cloned into #host by main.ts, after the custom component is registered. -->
+  <template id="scene-tpl">
+    <a-scene embedded cursor="rayOrigin: mouse" raycaster="objects: .clickable" renderer="antialias: true; colorManagement: true" background="color: #0a0c12" xr-mode-ui="enabled: true">
+      <a-entity light="type: ambient; intensity: 0.4"></a-entity>
+      <a-entity light="type: directional; intensity: 1.6" position="2 4 3"></a-entity>
+
+      <a-box class="clickable" position="-1.5 1.2 -4" color="#8ab4ff"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
+        animation__click="property: scale; from: 1.4 1.4 1.4; to: 1 1 1; dur: 600; easing: easeOutElastic; startEvents: click"></a-box>
+
+      <a-sphere class="clickable" position="0 1.4 -5" radius="0.8" color="#ff7ab6"
+        animation="property: position; to: 0 2.4 -5; dir: alternate; loop: true; dur: 1400; easing: easeInOutSine"
+        animation__click="property: material.color; type: color; from: #ffd27a; to: #ff7ab6; dur: 900; startEvents: click"></a-sphere>
+
+      <a-cylinder position="1.6 0.9 -4" radius="0.5" height="1.5" color="#7dffb0" wobble="speed: 2; amount: 12"></a-cylinder>
+
+      <a-torus position="0 1.6 -7" radius="2.6" radius-tubular="0.04" color="#cfd8ff"
+        animation="property: rotation; to: 360 360 0; loop: true; dur: 16000; easing: linear"></a-torus>
+
+      <a-plane rotation="-90 0 0" width="20" height="20" color="#151922"></a-plane>
+      <a-entity camera look-controls="pointerLockEnabled: false" wasd-controls position="0 1.6 0"></a-entity>
+    </a-scene>
+  </template>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

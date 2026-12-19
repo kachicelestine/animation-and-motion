@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L.2 Main thread vs compositor</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">L · Foundations · Level 1</div>
+      <h1>Main thread vs compositor thread</h1>
+      <p>Browsers can move <code>transform</code> and <code>opacity</code> animations to a separate compositor thread on the GPU. Those keep running even when JavaScript blocks the main thread. Anything that changes layout or needs JS each frame can't.</p>
+    </header>
+    <section class="card">
+      <h2>Three ways to move a box</h2>
+      <div class="lane"><div class="box sm css-transform"></div><span>CSS animation on <code>transform</code> (compositor)</span></div>
+      <div class="lane"><div class="box sm css-left"></div><span>CSS animation on <code>left</code> (layout, main thread)</span></div>
+      <div class="lane"><div class="box sm js-raf"></div><span>JS rAF writing <code>transform</code> (main thread)</span></div>
+      <div class="row">
+        <button class="btn primary" id="block">Block main thread 2 s</button>
+        <label class="inline"><input type="checkbox" id="wc" /> <code>will-change: transform</code> on all boxes</label>
+        <span class="readout" id="status"></span>
+      </div>
+      <p class="desc">Tip: DevTools → Rendering → <b>Paint flashing</b> shows green where the browser repaints; the <code>left</code> box repaints every frame.</p>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>Layout thrashing</h2>
+      <p>400 bars. Each one reads its width, then writes a new width. Interleaving forces a fresh layout on every read.</p>
+      <div class="row">
+        <button class="btn" id="thrash">Interleaved (read, write, read, write…)</button>
+        <button class="btn" id="batch">Batched (read all, then write all)</button>
+        <span class="readout" id="timing"></span>
+      </div>
+      <div class="bars" id="bars"></div>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E.1 WebXR with Three.js: VR & AR</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <style>
+    /* Three.js's VRButton / ARButton position themselves at the bottom of the page; keep them inside the stage. */
+    .gl-stage { position: relative; }
+    .gl-stage > button, .gl-stage > a { position: absolute !important; bottom: 16px !important; z-index: 3; }
+    #xr-status .support { margin: 4px 0; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">E · Immersive (WebXR)</div>
+      <h1>WebXR with Three.js: the same scene in VR and AR</h1>
+      <p>WebXR gives a page the headset’s pose, the controllers (or hands) and, in AR, the real world’s surfaces. The page renders a view per eye each frame through WebGL (C2) or WebGPU (C3). Animation in XR follows the same rules as on screen, with stricter limits: 72–120 fps without drops, no motion the user didn’t cause, and interactions anchored to the user’s hands.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn" id="emulate">Use the built-in headset emulator</button>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div id="xr-status"></div>
+    <div class="gl-stage" id="stage"><canvas id="c" aria-label="Floating shapes; click one to pop it"></canvas><div class="hud">Desktop: drag to orbit, click a shape · VR: trigger pops, grip grabs · AR: tap a surface to place a shape</div></div>
+    <section class="card">
+      <h2>Without a headset</h2>
+      <ul>
+        <li><b>Built-in emulator</b> (button above): loads Meta’s IWER, which adds a WebXR runtime to this page with an emulated Quest 3. Press “Enter VR”, then use its panel to move the headset and controllers.</li>
+        <li><b>Immersive Web Emulator</b> browser extension (Chrome / Edge): the same emulator as a DevTools panel, for any page.</li>
+        <li><b>Android phone with ARCore</b> in Chrome: AR works over HTTPS. Run <code>pnpm dev -- --host</code> and use a tunnel or <code>chrome://inspect</code> port forwarding to reach localhost.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

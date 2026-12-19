@@ -1,0 +1,10 @@
+.lane { position: relative; height: 52px; border-bottom: 1px dashed var(--line); }
+.lane span { position: absolute; right: 0; top: 16px; font-size: 13px; color: var(--muted); }
+.lane .box { position: absolute; top: 8px; left: 0; }
+.css-transform { animation: slide-t 2s ease-in-out infinite alternate; }
+.css-left { animation: slide-l 2s ease-in-out infinite alternate; }
+@keyframes slide-t { to { transform: translateX(min(520px, 60vw)); } }
+@keyframes slide-l { to { left: min(520px, 60vw); } }
+.will-change .box { will-change: transform; }
+.bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(10px, 1fr)); gap: 2px; height: 120px; overflow: hidden; }
+.bars i { display: block; height: 10px; background: var(--accent); border-radius: 2px; }

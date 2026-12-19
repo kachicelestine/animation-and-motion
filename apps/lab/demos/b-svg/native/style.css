@@ -1,0 +1,52 @@
+.hint { color: var(--muted); font-size: 14px; }
+svg text { fill: var(--muted); font: 12px ui-monospace, monospace; }
+svg text.on-shape { fill: #fff; font-weight: 700; pointer-events: none; }
+.smil { width: 100%; background: #0e1116; border-radius: 16px; margin-bottom: 24px; }
+.clickable { cursor: pointer; }
+
+/* transform-box demo */
+.gears { width: 100%; background: #0e1116; border-radius: 12px; }
+.gear { animation: spin 6s linear infinite; }
+.gear.right { transform-box: fill-box; transform-origin: center; }
+.gear.right use { fill: var(--accent-3); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* line drawing */
+.signature { width: 100%; background: #0e1116; border-radius: 12px; }
+#sig { fill: none; stroke: var(--accent-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#sig.drawn { animation: draw 2.4s cubic-bezier(.6, .1, .3, 1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* d: path() */
+.morph { width: 200px; display: block; margin: 0 auto; }
+#morph { fill: var(--accent); transition: d .7s cubic-bezier(.3, 1.4, .5, 1), fill .7s; }
+#morph.alt { fill: var(--accent-2); }
+
+/* WAAPI */
+.waapi { width: 100%; background: #0e1116; border-radius: 12px; }
+#pulse { fill: var(--accent); }
+#slide { fill: var(--accent-3); }
+
+/* hover icons */
+.icons { justify-content: center; gap: 20px; margin-top: 16px; }
+.icon-btn { width: 64px; height: 64px; border-radius: 16px; border: 1px solid #2f3646; background: var(--panel-2); display: grid; place-items: center; cursor: pointer; }
+.icon-btn svg { width: 36px; height: 36px; overflow: visible; }
+.icon-btn line, .icon-btn path, .icon-btn circle { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+
+#burger line { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+#burger[aria-pressed=true] .l1 { transform: translateY(5px) rotate(45deg); }
+#burger[aria-pressed=true] .l2 { opacity: 0; transform: scaleX(0); }
+#burger[aria-pressed=true] .l3 { transform: translateY(-5px) rotate(-45deg); }
+
+.check circle, .check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease; }
+.check path { transition-delay: 0s; stroke: var(--accent-3); }
+.check:hover circle, .check:focus-visible circle { stroke-dashoffset: 0; }
+.check:hover path, .check:focus-visible path { stroke-dashoffset: 0; transition-delay: .3s; }
+
+.heart path { transform-box: fill-box; transform-origin: center; transition: fill .3s; }
+.heart:hover path { fill: var(--accent-2); stroke: var(--accent-2); animation: beat .8s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gear, .heart:hover path { animation: none; }
+}

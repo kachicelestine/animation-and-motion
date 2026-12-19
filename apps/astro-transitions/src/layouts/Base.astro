@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+interface Props { title: string }
+const { title } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Astro transitions</title>
+    <!-- One line turns the site into a client-routed app with view transitions -->
+    <ClientRouter />
+  </head>
+  <body>
+    <!-- transition:persist keeps this exact DOM node across pages: the spinner never restarts, the input keeps its text -->
+    <nav transition:persist="nav">
+      <a href="http://localhost:5173/demos/a3-frameworks/astro/" data-astro-reload>← Lab</a>
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Gallery</a>
+      <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+      <span class="spinner" title="Persisted: never restarts"></span>
+      <input placeholder="Type here, then navigate" aria-label="Persisted input" />
+      <ol id="events" aria-label="Router events"></ol>
+    </nav>
+    <slot />
+    <script>
+      // Bundled scripts run once. Router events tell you about each navigation.
+      const log = (name: string) => {
+        const list = document.getElementById('events');
+        if (!list) return;
+        const li = document.createElement('li');
+        li.textContent = `${new Date().toLocaleTimeString()} ${name}`;
+        list.prepend(li);
+        while (list.children.length > 5) list.lastElementChild?.remove();
+      };
+      for (const name of ['astro:before-preparation', 'astro:after-preparation', 'astro:before-swap', 'astro:after-swap', 'astro:page-load']) {
+        document.addEventListener(name, () => log(name));
+      }
+    </script>
+    <style is:global>
+      :root { color-scheme: dark; --bg: #0b0d12; --panel: #141821; --text: #e7ebf3; --muted: #9aa4b6; --accent: #8ab4ff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.55 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+      a { color: var(--accent); }
+      nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px 24px; background: #0e1116ee; border-bottom: 1px solid #222838; }
+      nav a { text-decoration: none; font-weight: 700; }
+      nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+      nav input { padding: 6px 10px; border-radius: 8px; border: 1px solid #2f3646; background: var(--panel); color: var(--text); }
+      #events { flex-basis: 100%; margin: 0; padding: 0; list-style: none; font: 12px/1.4 ui-monospace, monospace; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+      .spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #2f3646; border-top-color: var(--accent); animation: spin 1.2s linear infinite; }
+      @keyframes spin { to { rotate: 360deg; } }
+      main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 80px; }
+      @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+.boxes { position: relative; height: 260px; border-radius: 10px; background: #0e1116; overflow: hidden; } /* no `contain` here: it would hide part of the layout cost being measured */
+.boxes i { position: absolute; left: var(--x); top: var(--y); width: 16px; height: 16px; border-radius: 4px; background: var(--accent); animation-duration: 1.6s; animation-iteration-count: infinite; animation-direction: alternate; animation-timing-function: ease-in-out; }
+.boxes.transform i { animation-name: p-transform; }
+.boxes.opacity i { animation-name: p-opacity; }
+.boxes.left i { animation-name: p-left; }
+.boxes.size i { animation-name: p-size; }
+.boxes.shadow i { animation-name: p-shadow; }
+.boxes.blur i { animation-name: p-blur; }
+@keyframes p-transform { to { transform: translate(60px, 30px) rotate(90deg); } }
+@keyframes p-opacity { to { opacity: .1; } }
+@keyframes p-left { to { left: calc(var(--x) + 60px); top: calc(var(--y) + 30px); } }
+@keyframes p-size { to { width: 40px; height: 34px; } }
+@keyframes p-shadow { to { box-shadow: 0 0 24px 8px #ff7ab6; } }
+@keyframes p-blur { to { filter: blur(6px); } }
+
+.cls-box { position: relative; border-radius: 10px; background: #0e1116; padding: 12px; overflow: hidden; min-height: 170px; }
+.banner { background: linear-gradient(90deg, #2b4a86, #6b2b86); border-radius: 8px; padding: 0 14px; height: 0; overflow: hidden; line-height: 64px; font-weight: 700; }
+.banner.overlay { position: absolute; left: 12px; right: 12px; top: 12px; height: 64px; transform: translateY(-120%); z-index: 1; }
+.cls-content { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+.press { transition: transform .08s, background .08s; }
+.press.pressed { transform: scale(.94); background: #2b4a86; }
+
+.gl-wrap { position: relative; }
+#gl { width: 100%; height: 340px; display: block; border-radius: 10px; background: #000; }
+#stats-host { position: absolute; left: 8px; top: 8px; }
+#stats-host > div { position: static !important; }
+
+.cv-list { height: 300px; overflow: auto; border-radius: 10px; background: #0e1116; }
+.cv-list.cv .item { content-visibility: auto; contain-intrinsic-size: auto 58px; }
+.cv-list .item { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.cv-list .item .av { width: 40px; height: 40px; border-radius: 50%; }
+.cv-list .item .tx { font-size: 13px; color: var(--muted); }
+.cv-list.alt .item .tx { font-size: 14px; letter-spacing: .01em; }
+.cv-list .item .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-3); animation: p-opacity 1s infinite alternate; }

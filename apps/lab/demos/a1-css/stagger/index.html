@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.5 Stagger with sibling-index()</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Stagger with <code>sibling-index()</code></h1>
+      <p><code>sibling-index()</code> returns an element's position among its siblings, so a stagger is one line of CSS. Until it ships everywhere, the classic fallback is a <code>--i</code> custom property set by JavaScript or a templating loop.</p>
+    </header>
+    <div id="support"></div>
+    <div class="row" style="margin:14px 0">
+      <button class="btn primary" id="replay">Replay</button>
+      <button class="btn" id="mode" aria-pressed="false">Pattern: in order</button>
+    </div>
+    <div class="grid two">
+      <section class="card"><h2>Pure CSS: <code>sibling-index()</code></h2><div class="tiles native" id="native"></div>
+        <pre>animation-delay: calc((sibling-index() - 1) * 30ms);</pre></section>
+      <section class="card"><h2>Fallback: <code>--i</code> set by JS</h2><div class="tiles fallback" id="fallback"></div>
+        <pre>el.style.setProperty('--i', index);
+animation-delay: calc(var(--i) * 30ms);</pre></section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.11 Anime.js v5</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Other engines</div>
+      <h1>Anime.js v5</h1>
+      <p>A modular rewrite (since v4): import only the parts you use. It animates CSS, SVG, DOM attributes and plain JS objects, and <code>waapi.animate()</code> runs the same API on the browser's own engine.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2><code>animate()</code> + <code>stagger()</code></h2>
+        <div class="stage"><div class="squares" id="squares"></div></div>
+      </section>
+      <section class="card"><h2><code>createTimeline()</code></h2>
+        <div class="stage"><div class="row" style="gap:16px"><div class="box sm t1"></div><div class="box sm t2"></div><div class="box sm t3"></div></div></div>
+        <button class="btn" id="tl-replay">Replay</button>
+      </section>
+      <section class="card"><h2><code>createDraggable()</code></h2>
+        <div class="drag-zone" id="drag-zone"><div class="box" id="draggable"></div></div>
+      </section>
+      <section class="card"><h2><code>splitText()</code> + <code>scrambleText()</code></h2>
+        <h3 class="anime-text" id="split">Split, staggered, sprung.</h3>
+        <h3 class="anime-text mono" id="scramble">anime.js v5</h3>
+        <button class="btn" id="text-replay">Replay</button>
+      </section>
+      <section class="card"><h2><code>svg.createDrawable()</code></h2>
+        <svg viewBox="0 0 200 100" class="draw-svg"><path id="draw-path" d="M10,80 C40,10 65,10 95,50 S150,90 190,20" /></svg>
+        <button class="btn" id="draw-replay">Replay</button>
+      </section>
+      <section class="card"><h2><code>createLayout()</code></h2>
+        <div class="anime-layout" id="anime-layout"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+        <button class="btn" id="layout-shuffle">Shuffle</button>
+      </section>
+      <section class="card"><h2><code>waapi.animate()</code></h2>
+        <p>Same API, hardware-accelerated by the browser's own engine.</p>
+        <div class="stage"><div class="box" id="waapi-box"></div></div>
+      </section>
+    </div>
+    <h2 class="section-title"><code>onScroll()</code> synced animation</h2>
+    <div class="scroll-zone" id="scroll-zone"><div class="box" id="scroll-box"></div></div>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

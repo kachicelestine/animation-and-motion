@@ -1,0 +1,53 @@
+packages:
+  - apps/*
+
+# Packages newer than pnpm's minimum release age, accepted on purpose.
+minimumReleaseAgeExclude:
+  - '@angular/common@22.3.4'
+  - '@angular/compiler@22.3.4'
+  - '@angular/core@22.3.4'
+  - '@angular/platform-browser@22.3.4'
+  - '@splinetool/runtime@2.0.258'
+  - '@typescript/typescript-aix-ppc64@7.1.2'
+  - '@typescript/typescript-android-arm64@7.1.2'
+  - '@typescript/typescript-darwin-arm64@7.1.2'
+  - '@typescript/typescript-darwin-x64@7.1.2'
+  - '@typescript/typescript-freebsd-arm64@7.1.2'
+  - '@typescript/typescript-freebsd-x64@7.1.2'
+  - '@typescript/typescript-linux-arm64@7.1.2'
+  - '@typescript/typescript-linux-arm@7.1.2'
+  - '@typescript/typescript-linux-loong64@7.1.2'
+  - '@typescript/typescript-linux-mips64el@7.1.2'
+  - '@typescript/typescript-linux-ppc64@7.1.2'
+  - '@typescript/typescript-linux-riscv64@7.1.2'
+  - '@typescript/typescript-linux-s390x@7.1.2'
+  - '@typescript/typescript-linux-x64@7.1.2'
+  - '@typescript/typescript-netbsd-arm64@7.1.2'
+  - '@typescript/typescript-netbsd-x64@7.1.2'
+  - '@typescript/typescript-openbsd-arm64@7.1.2'
+  - '@typescript/typescript-openbsd-x64@7.1.2'
+  - '@typescript/typescript-sunos-x64@7.1.2'
+  - '@typescript/typescript-win32-arm64@7.1.2'
+  - '@typescript/typescript-win32-x64@7.1.2'
+  - playcanvas@2.25.0
+  - typescript@7.1.2
+
+# A-Frame depends on a git fork of three-bmfont-text. pnpm blocks git sub-dependencies
+# (supply-chain protection), so point it at the published npm release instead.
+# Only <a-text> uses it, and the lab does not.
+overrides:
+  three-bmfont-text: 3.0.1
+
+# Install scripts are blocked by default. Allow only what the lab needs.
+allowBuilds:
+  ffmpeg-static: true            # downloads the ffmpeg binary used by `pnpm media`
+  canvas: false                  # node-canvas (server-side rendering); not needed in the browser
+  '@vaadin/vaadin-usage-statistics': false   # telemetry
+  esbuild: false                 # Vite 5 (apps/motion-canvas): the binary comes as an optional dependency; the script only verifies it
+
+# Also install WebAssembly builds of native packages. Windows Application Control can block
+# unsigned native .node files (it blocks Astro's compiler here); Astro then falls back to
+# @astrojs/compiler-binding-wasm32-wasi.
+supportedArchitectures:
+  os: [current]
+  cpu: [current, wasm32]

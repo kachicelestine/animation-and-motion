@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C3.1 Raw WebGPU: compute particles</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C3 · WebGPU</div>
+      <h1>Raw WebGPU: up to two million particles in a compute shader</h1>
+      <p>WebGPU’s big addition over WebGL is the <b>compute shader</b>: general GPU code that reads and writes buffers. Here a compute pass moves every particle (velocity, a swirling flow field, attraction to the pointer), then a render pass draws each one as a tiny quad read straight from the same buffer. The CPU never touches a particle. Shaders are WGSL.</p>
+    </header>
+    <div class="row controls">
+      <label>particles <select id="count"><option value="100000">100,000</option><option value="250000" selected>250,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option><option value="2000000">2,000,000</option></select></label>
+      <label>flow <input type="range" id="flow" min="0" max="3" step="0.05" value="1" /></label>
+      <label>pointer pull <input type="range" id="pull" min="-3" max="3" step="0.05" value="1.2" /></label>
+      <button class="btn" id="reset">Reset</button>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage"><canvas id="c" aria-label="Particles flowing; they are pulled toward the pointer"></canvas></div>
+    <section class="card code-card">
+      <h2>The compute shader (WGSL)</h2>
+      <pre><code id="cs-src"></code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

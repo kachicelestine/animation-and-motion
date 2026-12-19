@@ -1,0 +1,18 @@
+{
+  "name": "animation-and-motion",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "setup": "pnpm install && pnpm media && pnpm --filter lab exec playwright install chromium",
+    "media": "pnpm --filter lab media",
+    "dev": "pnpm --filter lab dev",
+    "build": "pnpm --filter lab build",
+    "preview": "pnpm --filter lab preview",
+    "test": "pnpm --filter lab test",
+    "test:all-browsers": "pnpm --filter lab test:all-browsers",
+    "typecheck": "pnpm --filter lab typecheck",
+    "dev:astro": "pnpm --filter astro-transitions dev",
+    "dev:motion-canvas": "pnpm --filter motion-canvas-lab dev"
+  }
+}

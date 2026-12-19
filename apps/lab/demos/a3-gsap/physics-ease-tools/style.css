@@ -1,0 +1,7 @@
+.confetti-stage { position: relative; height: 300px; border-radius: 10px; background: #0e1116; overflow: hidden; }
+.confetti-stage i { position: absolute; left: 50%; bottom: 10px; width: 10px; height: 14px; border-radius: 2px; }
+.ease-list { display: grid; gap: 8px; }
+.ease-row { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 12px; }
+.ease-row code { font-size: 12px; }
+.ease-track { position: relative; height: 30px; border-radius: 8px; background: #0e1116; }
+.ease-track .dot { position: absolute; top: 8px; left: 8px; }

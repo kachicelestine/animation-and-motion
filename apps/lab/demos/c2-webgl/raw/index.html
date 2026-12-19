@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.1 Raw WebGL2</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL</div>
+      <h1>Raw WebGL2</h1>
+      <p>No library. Two small GLSL programs, one vertex buffer, one per-instance buffer, and a single <code>drawArraysInstanced</code> call per frame. The browser hands the shaders to ANGLE, which translates them for Direct3D, Metal or Vulkan.</p>
+    </header>
+
+    <div class="row controls">
+      <label>instances <input type="range" id="count" min="1" max="200000" step="1" value="20000" /> <output id="count-out">20,000</output></label>
+      <label>speed <input type="range" id="speed" min="0" max="3" step="0.01" value="1" /></label>
+      <label><input type="checkbox" id="additive" checked /> additive blending</label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="gl-stage"><canvas id="c" aria-label="Thousands of spinning triangles drawn with one instanced draw call"></canvas></div>
+
+    <section class="card code-card">
+      <h2>The vertex shader does the animation</h2>
+      <p class="desc">JavaScript uploads per-instance data once. Each frame it only sets <code>u_time</code>; the GPU computes every position.</p>
+      <pre><code id="vs-src"></code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

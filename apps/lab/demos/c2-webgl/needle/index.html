@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.17 Needle Engine</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>needle-engine { display: block; width: 100%; height: 100%; }</style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Needle Engine</h1>
+      <p>Needle Engine is a component system on top of Three.js, fed by exports from Unity or Blender. A scene is a <code>&lt;needle-engine src="scene.glb"&gt;</code> web component; components are <code>Behaviour</code> classes with Unity-style <code>start()</code> and <code>update()</code>. Here the element loads the local fox model, and <code>main.ts</code> adds orbiting shapes that each carry a custom <code>Orbit</code> behaviour.</p>
+    </header>
+    <div class="row controls">
+      <label>orbit speed <input type="range" id="speed" min="0" max="3" step="0.05" value="1" /></label>
+      <span class="readout" id="info">loading…</span>
+    </div>
+    <p class="desc" style="margin: 0 0 12px">Needle Engine contacts <code>needle.tools</code> at runtime (license check and usage ping) and loads its default environment and fonts from <code>cdn.needle.tools</code> and Google Fonts. Its free license shows a “Made with Needle” badge.</p>
+    <div class="gl-stage">
+      <needle-engine src="/models/Fox.glb" camera-controls="true" background-color="#0a0c12"></needle-engine>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

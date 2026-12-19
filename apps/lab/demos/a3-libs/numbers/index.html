@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.27 NumberFlow &amp; CountUp.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Numbers</div>
+      <h1>NumberFlow &amp; CountUp.js</h1>
+      <p>Two ways to animate a changing number. NumberFlow rolls each digit like an odometer and keeps the layout steady. CountUp tweens the whole value and re-renders the text every frame. Both format with <code>Intl.NumberFormat</code>.</p>
+    </header>
+
+    <div class="row">
+      <button class="btn primary" id="randomize">Randomize</button>
+      <button class="btn" id="up">+1</button>
+      <button class="btn" id="down">−1</button>
+      <label>Format
+        <select id="format">
+          <option value="number">Number</option>
+          <option value="currency">Currency (USD)</option>
+          <option value="percent">Percent</option>
+          <option value="compact">Compact (1.2K)</option>
+        </select>
+      </label>
+      <label>Locale
+        <select id="locale">
+          <option>en-US</option><option>de-DE</option><option>fr-FR</option><option>ja-JP</option><option>ar-EG</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="continuous" /> NumberFlow <code>continuous</code></label>
+    </div>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>NumberFlow</h2>
+        <div class="big"><number-flow id="flow"></number-flow></div>
+        <p class="readout">Each digit is its own column; only the digits that change spin. <code>trend</code> picks the spin direction.</p>
+      </section>
+      <section class="card">
+        <h2>CountUp.js</h2>
+        <div class="big" id="countup">0</div>
+        <p class="readout">The value is tweened (ease-out) and formatted every frame, so the width can jump around.</p>
+      </section>
+    </div>
+
+    <h2 class="section-title">Scroll spy: CountUp starts when visible</h2>
+    <div class="stats">
+      <div class="card stat"><div class="big" data-count="1280">0</div><p>commits</p></div>
+      <div class="card stat"><div class="big" data-count="98.6" data-decimals="1" data-suffix="%">0</div><p>uptime</p></div>
+      <div class="card stat"><div class="big" data-count="42000" data-prefix="$">0</div><p>raised</p></div>
+    </div>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

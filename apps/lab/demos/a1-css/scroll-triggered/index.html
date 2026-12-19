@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.7 Scroll-triggered animations</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Scroll-triggered animations</h1>
+      <p>Scroll-<em>driven</em> animations map scroll position to progress. Scroll-<em>triggered</em> animations just <em>start</em> when an element crosses a range, then play on their own clock. CSS now has this natively with <code>timeline-trigger</code> + <code>animation-trigger</code>.</p>
+    </header>
+    <div id="support"></div>
+    <pre>.card {
+  timeline-trigger: --t view() contain 15% contain 85% / entry 100% exit 0%;
+  animation: reveal .8s cubic-bezier(.2,.7,.2,1) both;
+  animation-trigger: --t play-forwards play-backwards;
+}</pre>
+    <div class="spacer">↓ Scroll</div>
+    <h2 class="section-title">1 · Plays forwards on enter, backwards on leave</h2>
+    <div class="cards s1">
+      <div class="trig card">Alpha</div><div class="trig card">Beta</div><div class="trig card">Gamma</div>
+    </div>
+    <div class="spacer">↓ Keep going</div>
+    <h2 class="section-title">2 · Plays once (<code>play-forwards</code> only)</h2>
+    <div class="cards s2">
+      <div class="trig once card">Delta</div><div class="trig once card">Epsilon</div><div class="trig once card">Zeta</div>
+    </div>
+    <div class="spacer">Scroll back up and watch section 1 reverse.</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

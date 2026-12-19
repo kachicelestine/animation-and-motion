@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.13 Threlte</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Svelte</div>
+      <h1>Threlte: Three.js as Svelte components</h1>
+      <p>Threlte maps every Three.js class to <code>&lt;T.ClassName&gt;</code>. <code>useTask</code> runs per-frame code, <code>interactivity()</code> from <code>@threlte/extras</code> adds pointer events to meshes, and Svelte’s own <code>Spring</code> and <code>Tween</code> (see A3.18) animate values: here the scale and spin of each shape.</p>
+    </header>
+    <div id="app"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

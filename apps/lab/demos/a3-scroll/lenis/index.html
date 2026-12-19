@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.21 Lenis smooth scroll</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="native-progress" aria-hidden="true"></div>
+
+  <aside class="hud" aria-label="Lenis controls">
+    <label class="toggle"><input type="checkbox" id="enabled" checked /> Lenis on</label>
+    <label>lerp <input type="range" id="lerp" min="0.02" max="1" step="0.01" value="0.1" /> <output id="lerp-out">0.10</output></label>
+    <div class="readout" id="stats">scroll 0 · velocity 0 · direction 0</div>
+    <div class="row">
+      <button class="btn" data-to="#s-sticky">Sticky</button>
+      <button class="btn" data-to="#s-gsap">GSAP</button>
+      <button class="btn" data-to="#s-nested">Nested</button>
+      <button class="btn" data-to="top">Top</button>
+    </div>
+  </aside>
+
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Smooth scroll</div>
+      <h1>Lenis</h1>
+      <p>Lenis intercepts wheel input and eases the page toward the target scroll position every frame. It moves the real scroll position (the page isn't faked with transforms), so <code>position: sticky</code>, scroll-driven CSS, anchors and IntersectionObserver keep working.</p>
+      <p>Scroll with the mouse wheel. Then switch Lenis off (top right) and compare. Try lerp 0.02 (floaty) and 1 (no smoothing).</p>
+    </header>
+
+    <section class="card" id="s-sticky">
+      <h2>Sticky still works</h2>
+      <div class="sticky-wrap">
+        <div class="sticky-box">I'm <code>position: sticky</code></div>
+        <div class="tall-copy">
+          <p>Libraries that fake scrolling with <code>transform</code> on a wrapper break sticky positioning. Lenis doesn't, because the browser still owns the scroll position.</p>
+          <p>The thin bar at the very top is a pure-CSS <code>animation-timeline: scroll()</code>. It stays in sync with Lenis for the same reason.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="s-gsap">
+      <h2>GSAP ScrollTrigger integration</h2>
+      <p>Lenis is driven from <code>gsap.ticker</code> and calls <code>ScrollTrigger.update</code> on every scroll, so scrubbed animations follow the smoothed position.</p>
+      <div class="scrub-track"><div class="scrub-box" id="scrub-box"></div></div>
+    </section>
+
+    <section class="card" id="s-nested">
+      <h2>Nested scroll area: <code>data-lenis-prevent</code></h2>
+      <p>Wheel events inside this box scroll the box with native behavior, not the page.</p>
+      <div class="nested" data-lenis-prevent>
+        <ol id="nested-list"></ol>
+      </div>
+    </section>
+
+    <div class="spacer">End of page</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.10 View transitions (cross-document)</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>View transitions (cross-document)</h1>
+      <p>Two separate HTML pages. Both opt in with <code>@view-transition { navigation: auto; }</code>, and the card and the detail hero share a <code>view-transition-name</code>. Click a card: it's a real page load.</p>
+    </header>
+    <div id="support"></div>
+    <div class="mpa-grid">
+      <a class="mpa-card" href="./detail.html?id=0"><div class="mpa-img" style="--h:200; view-transition-name: card-0"></div><b>Nebula</b></a>
+      <a class="mpa-card" href="./detail.html?id=1"><div class="mpa-img" style="--h:320; view-transition-name: card-1"></div><b>Coral</b></a>
+      <a class="mpa-card" href="./detail.html?id=2"><div class="mpa-img" style="--h:140; view-transition-name: card-2"></div><b>Moss</b></a>
+      <a class="mpa-card" href="./detail.html?id=3"><div class="mpa-img" style="--h:40; view-transition-name: card-3"></div><b>Amber</b></a>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

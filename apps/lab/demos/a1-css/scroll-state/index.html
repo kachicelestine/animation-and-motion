@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.8 Scroll-state queries & scroll snap</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Scroll-state queries &amp; scroll snap</h1>
+      <p>Container queries that react to scroll state: is a sticky element stuck, is a snap item snapped, can a container still scroll? Pure CSS, no listeners.</p>
+    </header>
+    <header class="sticky-head"><div class="inner">Sticky header: <span class="state">not stuck</span></div></header>
+    <div id="support"></div>
+    <h2 class="section-title"><code>scroll-state(snapped: x)</code> carousel</h2>
+    <div class="carousel">
+      <div class="slide"><div class="slide-inner">1</div></div><div class="slide"><div class="slide-inner">2</div></div>
+      <div class="slide"><div class="slide-inner">3</div></div><div class="slide"><div class="slide-inner">4</div></div>
+      <div class="slide"><div class="slide-inner">5</div></div><div class="slide"><div class="slide-inner">6</div></div>
+    </div>
+    <h2 class="section-title"><code>scroll-state(scrollable)</code> fade hints</h2>
+    <div class="hint-box">
+      <div class="hint-scroller">
+        <div class="hint top">↑ more above</div>
+        <p>Scroll me. The hints appear only when there is content in that direction.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+        <p>Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+        <p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+        <p>The end.</p>
+        <div class="hint bottom">↓ more below</div>
+      </div>
+    </div>
+    <div class="spacer">Scroll the page to see the sticky header react.</div>
+    <div class="spacer">…</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

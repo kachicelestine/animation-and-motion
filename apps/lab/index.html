@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion Lab: Web Animation Atlas</title>
+    <link rel="stylesheet" href="/src/lab/demo.css" />
+    <link rel="stylesheet" href="/src/atlas/atlas.css" />
+  </head>
+  <body>
+    <main class="page atlas">
+      <header class="atlas-head">
+        <div class="eyebrow">Motion Lab</div>
+        <h1>Web Animation &amp; Motion: the whole family tree, runnable</h1>
+        <p>Every leaf of <code>TREE.md</code> as a working demo. Open one, follow the <b>Guide</b>
+          (press <kbd>G</kbd>), then mark it <b>✓ works</b>, <b>✗ broken</b> or <b>– can't test here</b>.
+          Your results stay in this browser and can be exported as a report.</p>
+      </header>
+
+      <section class="panel caps">
+        <h2>This browser</h2>
+        <div id="caps" class="caps-grid"></div>
+      </section>
+
+      <section class="panel progress">
+        <div class="progress-row">
+          <div>
+            <h2>Test progress</h2>
+            <p id="progress-text" class="muted"></p>
+          </div>
+          <div class="row">
+            <a id="start" class="btn primary" href="#">Start / continue guided test →</a>
+            <button id="export" class="btn">Export report (.md)</button>
+            <button id="reset" class="btn">Reset results</button>
+          </div>
+        </div>
+        <div class="bar-track"><span class="pass"></span><span class="fail"></span><span class="skip"></span></div>
+      </section>
+
+      <section class="panel filters">
+        <input id="q" type="search" placeholder="Filter: gsap, scroll, webgpu, A1.6…" />
+        <div id="tag-filters" class="row"></div>
+      </section>
+
+      <div id="tree"></div>
+    </main>
+    <script type="module" src="/src/atlas/atlas.ts"></script>
+  </body>
+</html>

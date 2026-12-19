@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.6 Lottie: lottie-web &amp; dotLottie</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">B · SVG / C · Canvas</div>
+      <h1>Lottie: lottie-web &amp; dotLottie</h1>
+      <p>A Lottie file is JSON that describes layers, shapes and keyframes, usually exported from After Effects or made in Lottie Creator. <b>lottie-web</b> plays it by building SVG, canvas or HTML. <b>dotLottie</b> plays it with ThorVG compiled to WebAssembly and draws to a canvas (software, WebGL or WebGPU). Both players here load the same hand-written <code>anim.json</code>.</p>
+    </header>
+
+    <div class="row controls">
+      <button class="btn primary" id="play">Pause</button>
+      <label>speed <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1" /> <output id="speed-out">1×</output></label>
+      <label><input type="checkbox" id="reverse" /> reverse</label>
+      <label>frame <input type="range" id="frame" min="0" max="119" value="0" /></label>
+      <button class="btn" data-seg="0,60">Segment: first bounce</button>
+      <button class="btn" data-seg="60,120">Segment: second bounce</button>
+      <button class="btn" data-seg="">Full</button>
+    </div>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>lottie-web</h2>
+        <div class="row">
+          <label><input type="radio" name="lw" value="svg" checked /> svg</label>
+          <label><input type="radio" name="lw" value="canvas" /> canvas</label>
+          <label><input type="radio" name="lw" value="html" /> html</label>
+        </div>
+        <div id="lw-host" class="player"></div>
+        <p class="readout" id="lw-info"></p>
+      </section>
+
+      <section class="card">
+        <h2>dotLottie (ThorVG)</h2>
+        <div class="row">
+          <label><input type="radio" name="dl" value="software" checked /> software (canvas 2D)</label>
+          <label><input type="radio" name="dl" value="webgl" /> WebGL</label>
+          <label><input type="radio" name="dl" value="webgpu" /> WebGPU</label>
+        </div>
+        <div id="dl-host" class="player"><canvas id="dl-canvas"></canvas></div>
+        <p class="readout" id="dl-info"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

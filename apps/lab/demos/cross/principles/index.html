@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.5 The 12 principles of animation, for interfaces</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 2 · Motion design fundamentals</div>
+      <h1>The 12 principles of animation, for interfaces</h1>
+      <p>Disney animators Ollie Johnston and Frank Thomas described these principles in <i>The Illusion of Life</i> (1981). They explain why some motion feels alive and some feels mechanical, and they apply to a button as much as to a character. Each card shows one principle: switch it off and on and compare. Click a stage to replay it.</p>
+    </header>
+    <div class="row" style="margin-bottom: 16px">
+      <button class="btn primary" id="play-all">Play all</button>
+      <button class="btn" id="all-off">All principles off</button>
+      <button class="btn" id="all-on">All principles on</button>
+    </div>
+    <div class="grid" id="cards"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L.1 Frame loop, refresh rate & jank</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">L · Foundations · Level 0 + 1</div>
+      <h1>Frame loop, refresh rate &amp; jank</h1>
+      <p>Your display refreshes at a fixed rate. Each refresh is a chance to show a new frame, and the browser has to finish JS, style, layout, paint and composite inside that window, or the frame is dropped.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Your display and GPU</h2>
+        <p>Measured from 120 <code>requestAnimationFrame</code> callbacks.</p>
+        <div class="readout" id="hz">measuring…</div>
+        <div class="readout" id="gpu"></div>
+      </section>
+
+      <section class="card">
+        <h2>Frame-time graph</h2>
+        <p>Each bar is one frame. The dashed line is your frame budget.</p>
+        <canvas id="graph" width="600" height="160"></canvas>
+        <div class="row">
+          <button class="btn" id="block">Block 120 ms once</button>
+          <button class="btn" id="work" aria-pressed="false">Add 20 ms work per frame</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><code>setInterval</code> vs <code>requestAnimationFrame</code></h2>
+        <p>Both move 240 px/s. Only rAF is synced to the display.</p>
+        <div class="track"><div class="dot big" id="interval"></div><span>setInterval(16)</span></div>
+        <div class="track"><div class="dot big raf" id="raf"></div><span>rAF</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Frame-based vs time-based</h2>
+        <p>Top: moves 4 px per frame (speed depends on refresh rate). Bottom: moves 240 px × dt.</p>
+        <div class="track"><div class="dot big" id="frame"></div><span>+4 px / frame</span></div>
+        <div class="track"><div class="dot big raf" id="time"></div><span>240 px/s × dt</span></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

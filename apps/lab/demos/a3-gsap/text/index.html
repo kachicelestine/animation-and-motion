@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.4 GSAP text</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · GSAP</div>
+      <h1>SplitText, ScrambleText &amp; TextPlugin</h1>
+      <p>Text animation means splitting text into lines, words or characters you can stagger, while keeping it readable for screen readers and correct after a resize.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>SplitText: chars</h2>
+        <h3 class="demo-text" id="chars">Every letter is its own element.</h3>
+        <button class="btn" data-replay="chars">Replay</button>
+      </section>
+      <section class="card"><h2>SplitText: words</h2>
+        <h3 class="demo-text" id="words">Words rise one after another with a little rotation.</h3>
+        <button class="btn" data-replay="words">Replay</button>
+      </section>
+      <section class="card"><h2>SplitText: lines + mask + autoSplit</h2>
+        <p class="demo-para" id="lines">Lines slide up from behind a mask. Resize the window: autoSplit re-measures where the lines break and rebuilds the animation, so it never shows broken lines. This is the classic editorial reveal used on agency sites.</p>
+        <button class="btn" data-replay="lines">Replay</button>
+      </section>
+      <section class="card"><h2>ScrambleText</h2>
+        <h3 class="demo-text mono" id="scramble">DECRYPTING MESSAGE</h3>
+        <button class="btn" data-replay="scramble">Replay</button>
+      </section>
+      <section class="card"><h2>TextPlugin</h2>
+        <h3 class="demo-text" id="typed">&nbsp;</h3>
+        <button class="btn" data-replay="typed">Replay</button>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

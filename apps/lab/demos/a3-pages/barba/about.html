@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.23 Barba.js · About</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body data-barba="wrapper">
+  <nav class="site-nav">
+    <a href="./index.html">Home (slide)</a>
+    <a href="./index.html" data-transition="wipe">Home (wipe)</a>
+    <a href="./about.html">About (slide)</a>
+    <a href="./about.html" data-transition="wipe">About (wipe)</a>
+    <span class="log" id="log">Barba hooks will appear here</span>
+  </nav>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <main class="page" data-barba="container" data-barba-namespace="about">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Page transitions</div>
+      <h1>About this page</h1>
+      <p>This content came from <code>about.html</code>. Barba fetched it in the background and swapped it in. Only the container changed: the nav bar and the lab bar above it never reloaded.</p>
+    </header>
+    <div class="hero about">About</div>
+    <div class="cards">
+      <div class="card"><h3>Views</h3><p>Barba "views" run code for a namespace (here <code>about</code>), like starting this page's own animations.</p></div>
+      <div class="card"><h3>Prefetch</h3><p>Pages are cached after the first visit, so going back is instant.</p></div>
+      <div class="card"><h3>Today</h3><p>Cross-document view transitions (A1.10) now do this natively, without JavaScript.</p></div>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

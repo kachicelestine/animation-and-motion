@@ -1,0 +1,22 @@
+.jump { position: fixed; left: 12px; top: 50%; translate: 0 -50%; z-index: 30; display: flex; flex-direction: column; gap: 6px; }
+.jump .btn { font-size: 11px; padding: 6px 8px; }
+.sect { min-height: 60vh; }
+.toggles { gap: 30px; justify-content: center; padding: 40px 0; }
+.scrub-track { position: relative; height: 120px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.scrub-ball { position: absolute; left: 20px; top: 30px; width: 60px; height: 60px; border-radius: 50%; background: var(--accent-2); }
+
+.pin-section { height: 100vh; background: linear-gradient(180deg, #0b0d11, #131a2b 50%, #0b0d11); }
+.pin-inner { height: 100%; display: grid; place-items: center; align-content: center; gap: 30px; text-align: center; }
+.pin-inner h2 { font-size: 34px; margin: 0; }
+.pin-cards { display: flex; gap: 16px; }
+.pc { width: 120px; height: 160px; border-radius: 16px; display: grid; place-items: center; font: 900 40px system-ui; background: var(--panel-2); border: 1px solid var(--line); }
+.pin-progress { width: 300px; height: 6px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.pin-progress span { display: block; height: 100%; width: 100%; background: var(--accent-3); transform-origin: 0 0; scale: 0 1; }
+
+.batch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.batch-grid div { height: 120px; border-radius: 12px; background: linear-gradient(135deg, #2b4a86, #5a2a5a); opacity: 0; }
+
+.observer-box { height: 260px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); touch-action: none; cursor: grab; }
+.slides > div { height: 260px; display: grid; place-items: center; font: 900 40px system-ui; }
+.slides > div:nth-child(1) { background: #1d2840; } .slides > div:nth-child(2) { background: #2a1730; }
+.slides > div:nth-child(3) { background: #173026; } .slides > div:nth-child(4) { background: #302a17; }

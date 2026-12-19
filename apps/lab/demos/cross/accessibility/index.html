@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.9 Accessibility lab: reduced motion, WCAG 2.2.2, 2.3.1, 2.3.3</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 4 · Accessibility</div>
+      <h1>Accessibility lab: motion that everyone can use</h1>
+      <p>Motion can make people with vestibular disorders dizzy or nauseous, can trigger seizures when it flashes, and distracts people with attention or reading difficulties. Removing all animation is rarely the answer: motion also explains what changed. Reduce motion that is large, fast or unexpected, keep motion that explains, and always let the user pause what moves on its own.</p>
+    </header>
+
+    <section class="card setting" aria-labelledby="setting-h">
+      <h2 id="setting-h">Motion setting for this site</h2>
+      <div class="row">
+        <div role="radiogroup" aria-label="Motion" class="row" id="motion-setting">
+          <label class="inline"><input type="radio" name="motion" value="system" checked /> follow my system</label>
+          <label class="inline"><input type="radio" name="motion" value="reduce" /> reduce</label>
+          <label class="inline"><input type="radio" name="motion" value="full" /> full</label>
+        </div>
+        <span class="readout" id="mq-out"></span>
+      </div>
+      <p class="desc">Many people do not know the operating-system setting exists, so a site setting helps (and meets WCAG 2.3.3, <i>Animation from Interactions</i>, AAA). It is stored in <code>localStorage</code> and applied as a class on <code>&lt;html&gt;</code>. The CSS checks the class and the media query, and the JavaScript calls one <code>reduceMotion()</code> function. Try “reduce”, or emulate the media query in DevTools → Rendering → “Emulate CSS media feature prefers-reduced-motion”.</p>
+    </section>
+
+    <h2 class="section-title">1 · Reduce, don't remove</h2>
+    <div class="grid">
+      <section class="card">
+        <h2>Changing views</h2>
+        <div class="views" id="views"><div class="view active">View A</div><div class="view">View B</div></div>
+        <button class="btn" id="views-next">Next view</button>
+        <p class="desc">Full: the new view slides in from the side (large motion across the screen). Reduced: a short crossfade. The change is still visible, without the movement.</p>
+      </section>
+      <section class="card">
+        <h2>Parallax (motion from scrolling)</h2>
+        <div class="parallax" id="parallax"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><span>scroll the page</span></div>
+        <p class="desc">Layers moving at different speeds as you scroll is a common vestibular trigger. Reduced: the layers stay still; the content does not depend on the effect.</p>
+      </section>
+      <section class="card">
+        <h2>Success feedback</h2>
+        <div class="row"><button class="btn primary" id="save">Save</button><span class="check" id="check" aria-hidden="true">✓</span><span id="save-status" role="status" class="desc"></span></div>
+        <p class="desc">Full: the tick bounces in. Reduced: it fades in. Either way a <code>role="status"</code> live region announces “Saved” to screen readers, which see no animation at all.</p>
+      </section>
+    </div>
+
+    <h2 class="section-title">2 · WCAG 2.2.2 Pause, Stop, Hide (level A)</h2>
+    <div class="grid two">
+      <section class="card">
+        <h2>Auto-advancing carousel</h2>
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured demos">
+          <div class="slides" id="slides" aria-live="off">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">Scroll-driven animations</div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">View transitions</div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">WebGPU particles</div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">Springs</div>
+          </div>
+        </div>
+        <div class="row"><button class="btn" id="car-toggle" aria-pressed="false">Pause</button><button class="btn" id="car-prev" aria-label="Previous slide">‹</button><button class="btn" id="car-next" aria-label="Next slide">›</button><span class="readout" id="car-out"></span></div>
+        <p class="desc">Anything that moves, blinks or scrolls on its own for more than 5 seconds, next to other content, needs a way to pause, stop or hide it. Here: a Pause button, a pause while the pointer or keyboard focus is inside, and no auto-advance with reduced motion. While it auto-advances, its live region is off so it does not keep interrupting a screen reader.</p>
+      </section>
+      <section class="card">
+        <h2>News ticker</h2>
+        <div class="ticker" id="ticker"><div class="ticker-track">Sample ticker item: scroll-driven animations ✦ view transitions ✦ springs with linear() ✦ WebGPU compute particles ✦ HTML-in-Canvas ✦ </div></div>
+        <div class="row"><button class="btn" id="tick-toggle" aria-pressed="false">Pause ticker</button></div>
+        <p class="desc">A CSS animation, paused with <code>animation-play-state</code>. Reduced motion: the ticker does not scroll; the items wrap and stay readable.</p>
+      </section>
+    </div>
+
+    <h2 class="section-title">3 · WCAG 2.3.1 Three Flashes or Below Threshold (level A)</h2>
+    <section class="card">
+      <div class="flash-grid">
+        <div class="sliders">
+          <label for="f-rate">flashes per second</label><input id="f-rate" type="range" min="0.5" max="12" step="0.5" value="5" /><output id="f-rate-o"></output>
+          <label for="f-w">flash width (px)</label><input id="f-w" type="range" min="20" max="800" step="10" value="300" /><output id="f-w-o"></output>
+          <label for="f-h">flash height (px)</label><input id="f-h" type="range" min="20" max="600" step="10" value="200" /><output id="f-h-o"></output>
+          <label for="f-dark">darker state lightness</label><input id="f-dark" type="range" min="0" max="100" value="5" /><output id="f-dark-o"></output>
+          <label for="f-light">lighter state lightness</label><input id="f-light" type="range" min="0" max="100" value="95" /><output id="f-light-o"></output>
+          <label for="f-red">saturated red</label><input id="f-red" type="checkbox" /><span></span>
+        </div>
+        <div>
+          <div class="verdict" id="verdict"></div>
+          <div class="readout" id="flash-out"></div>
+        </div>
+      </div>
+      <p class="desc">This checker never shows a fast flash. It applies the WCAG definitions instead: a flash is a pair of opposing changes in relative luminance of at least 10%, where the darker state is below 0.80. Content fails if it has more than three flashes in any one second and the flashing area is larger than the threshold: 25% of a 10° field of view, which WCAG approximates as 21,824 CSS px² (a quarter of 341 × 256 px). Saturated red flashes count separately. The preview below plays at no more than 2 flashes per second, at 120 × 80 px, and only when you press the button.</p>
+      <div class="row"><button class="btn" id="f-preview">Preview (slowed to ≤ 2 Hz, small)</button><div class="flash-preview" id="flash-preview" aria-hidden="true"></div></div>
+    </section>
+
+    <h2 class="section-title">4 · Keep the meaning when text is split or drawn</h2>
+    <div class="grid two">
+      <section class="card">
+        <h2>Split text</h2>
+        <h3 class="split-demo" id="split-bad"></h3>
+        <h3 class="split-demo" id="split-good"></h3>
+        <button class="btn" id="split-play">Animate both</button>
+        <div class="readout" id="split-out"></div>
+        <p class="desc">Splitting a heading into one span per letter can make screen readers read it letter by letter (VoiceOver in particular), and search engines and translation tools may see broken words. The second heading keeps a visually hidden copy of the full text and marks the animated letters <code>aria-hidden="true"</code>. Putting <code>aria-label</code> on a plain <code>&lt;span&gt;</code> or <code>&lt;div&gt;</code> is not enough: ARIA does not allow naming generic elements, so many screen readers ignore it.</p>
+      </section>
+      <section class="card">
+        <h2>Canvas</h2>
+        <canvas id="chart" width="480" height="180" role="img" aria-describedby="chart-desc">Fallback: bar chart of weekly active users.</canvas>
+        <p id="chart-desc" class="sr-only"></p>
+        <div class="row"><button class="btn" id="chart-update">New data</button><span role="status" class="desc" id="chart-status"></span></div>
+        <p class="desc">Assistive technology cannot see pixels in a canvas. Give the canvas <code>role="img"</code> and a description that changes with the data, and announce updates in a live region. For interactive content, keep real DOM elements (HTML-in-Canvas, C4, renders DOM into canvas and keeps it accessible).</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.6 Fabric.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../raw/style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+  <style>.fabric-host { height: 60vh; min-height: 360px; border-radius: 16px; overflow: hidden; background: #07080c; }</style>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Fabric.js</h1>
+      <p>Fabric is an object model for building editors on canvas: every shape is selectable, with handles to move, scale and rotate it, and the whole canvas serializes to JSON. Animation is built in through <code>object.animate()</code>.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn" id="spin">Spin selected (easeOutBounce)</button>
+      <button class="btn" id="scatter">Scatter all</button>
+      <button class="btn" id="color">Animate colors</button>
+      <button class="btn" id="json">Log JSON</button>
+      <span class="readout" id="info">Click an object to select it. Shift-click selects several.</span>
+    </div>
+    <div class="fabric-host" id="host"><canvas id="c"></canvas></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

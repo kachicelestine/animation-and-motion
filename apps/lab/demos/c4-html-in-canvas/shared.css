@@ -1,0 +1,27 @@
+/* Shared styles for the C4 HTML-in-Canvas demos. */
+.support-table { display: grid; gap: 4px; margin: 12px 0; }
+.hic-stage { position: relative; }
+.hic-stage canvas { display: block; width: 100%; height: 460px; border-radius: 14px; background: #0b0d13; }
+.hic-stage canvas[hidden] { display: none; }
+
+/* The element drawn into the canvas. It is a real form; these styles are what the canvas draws. */
+.hic-card {
+  --hue: 220;
+  width: 360px; padding: 20px 22px; border-radius: 16px; display: grid; gap: 12px;
+  font: 15px/1.4 system-ui, sans-serif; color: #eef2ff;
+  background: linear-gradient(145deg, hsl(var(--hue) 70% 30%), hsl(calc(var(--hue) + 60) 70% 22%));
+  box-shadow: 0 10px 30px rgb(0 0 0 / .45);
+}
+.hic-card label { display: grid; gap: 4px; font-size: 13px; color: #c9d3f5; }
+.hic-card input:not([type]) , .hic-card input[type="text"] { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .25); background: rgb(0 0 0 / .25); color: #fff; }
+.hic-card .hic-check { display: flex; align-items: center; gap: 8px; }
+.hic-title { font-size: 22px; font-weight: 400; display: flex; align-items: center; gap: 10px; }
+.hic-title.bold { font-weight: 800; }
+.hic-note { margin: 0; font-size: 12px; color: #aab4d8; }
+.hic-spinner { width: 16px; height: 16px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .25); border-top-color: #fff; animation: hic-spin 1s linear infinite; }
+@keyframes hic-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hic-spinner { animation: none; } }
+
+/* Without HTML-in-Canvas the same element is shown here as ordinary DOM. */
+.hic-fallback:empty { display: none; }
+.hic-fallback { display: grid; place-items: center; padding: 32px; border-radius: 14px; background: #0b0d13; min-height: 300px; }

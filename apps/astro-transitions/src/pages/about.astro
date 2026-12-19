@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { fade } from 'astro:transitions';
+
+// A custom animation: old content drops away, new content rises in.
+const rise = {
+  forwards: {
+    old: { name: 'drop-out', duration: '0.25s', easing: 'ease-in', fillMode: 'forwards' },
+    new: { name: 'rise-in', duration: '0.45s', easing: 'cubic-bezier(.2,1.2,.4,1)', fillMode: 'backwards' },
+  },
+  backwards: {
+    old: { name: 'drop-out', duration: '0.25s', easing: 'ease-in', fillMode: 'forwards' },
+    new: { name: 'rise-in', duration: '0.45s', easing: 'cubic-bezier(.2,1.2,.4,1)', fillMode: 'backwards' },
+  },
+};
+---
+<Base title="About">
+  <main>
+    <h1 transition:name="page-title">About this demo</h1>
+    <section transition:animate={rise}>
+      <p>This is a real multi-page site: every page is its own HTML file. <code>&lt;ClientRouter /&gt;</code> fetches the next page, swaps the DOM inside <code>document.startViewTransition()</code>, and falls back to a plain swap where view transitions aren't supported.</p>
+      <ul>
+        <li><code>transition:name</code> pairs elements across pages (morph).</li>
+        <li><code>transition:animate</code> picks a built-in (<code>fade</code>, <code>slide</code>, <code>none</code>) or a custom animation, like this section's.</li>
+        <li><code>transition:persist</code> keeps a DOM node alive across pages (the nav bar).</li>
+        <li>Router events (<code>astro:page-load</code> and others) are logged in the nav.</li>
+      </ul>
+    </section>
+    <p transition:animate={fade({ duration: '1s' })}>This line uses <code>fade({'{'} duration: '1s' {'}'})</code>.</p>
+  </main>
+</Base>
+
+<style is:global>
+  @keyframes drop-out { to { opacity: 0; transform: translateY(30px); } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(-30px); } }
+</style>

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "@webgpu/types"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "paths": {
+      "@lab/*": ["./src/lab/*"],
+      // @barba/core's package.json points "types" at a folder that doesn't exist
+      "@barba/core": ["./node_modules/@barba/core/dist/core/src/src/index.d.ts"],
+      // GLSL source imports (see src/lab/glsl-module.d.ts)
+      "lygia/*": ["./src/lab/glsl-module.d.ts"]
+    }
+  },
+  "include": ["env.d.ts", "src/**/*", "demos/**/*.ts", "demos/**/*.tsx"]
+}

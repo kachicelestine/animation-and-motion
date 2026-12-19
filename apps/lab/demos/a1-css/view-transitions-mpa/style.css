@@ -1,0 +1,12 @@
+@view-transition { navigation: auto; }
+.mpa-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 16px; }
+.mpa-card { display: grid; gap: 10px; color: var(--text); text-decoration: none; font-size: 18px; padding: 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.mpa-img { aspect-ratio: 4/3; border-radius: 12px; background: radial-gradient(circle at 30% 30%, hsl(var(--h) 80% 70%), hsl(var(--h) 70% 30%)); }
+.hero { aspect-ratio: 21/9; border-radius: 24px; margin: 20px 0; }
+.detail-title { font-size: 48px; margin: 0 0 8px; view-transition-name: detail-title; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+/* The inline <head> script sets data-id before first paint, so these names exist when the transition starts. */
+html[data-id='0'] #hero { --h: 200; view-transition-name: card-0; }
+html[data-id='1'] #hero { --h: 320; view-transition-name: card-1; }
+html[data-id='2'] #hero { --h: 140; view-transition-name: card-2; }
+html[data-id='3'] #hero { --h: 40; view-transition-name: card-3; }

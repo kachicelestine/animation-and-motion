@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.15 Babylon.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · WebGPU</div>
+      <h1>Babylon.js: one scene, WebGL2 or WebGPU</h1>
+      <p>Babylon is a full engine (Microsoft-backed) with its own keyframe <code>Animation</code> class, easing functions, particles, physics and an Inspector. The same scene code runs on <code>Engine</code> (WebGL2) or <code>WebGPUEngine</code>; switching recreates the canvas because a canvas can hold only one kind of context.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn" data-engine="webgl" aria-pressed="true">WebGL2</button>
+      <button class="btn" data-engine="webgpu">WebGPU</button>
+      <button class="btn" id="replay">Replay keyframes</button>
+      <button class="btn" id="inspector">Open Inspector (loads from cdn.babylonjs.com)</button>
+      <span class="readout" id="info"></span>
+    </div>
+    <div class="gl-stage" id="stage"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

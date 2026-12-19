@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.5 Post-processing</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .fx { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 16px; margin-bottom: 12px; }
+    .fx fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 0; display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    .fx legend { padding: 0 4px; color: var(--text); font-weight: 600; }
+    .fx input[type='range'] { width: 100%; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Three.js</div>
+      <h1>Post-processing with pmndrs/postprocessing</h1>
+      <p>The scene renders into an off-screen texture; full-screen shader passes then add bloom, depth of field, chromatic aberration, vignette and grain before tone mapping. The library merges compatible effects into a single pass. <b>Click an object</b> to pull focus to it.</p>
+    </header>
+
+    <div class="fx">
+      <fieldset><legend><label><input type="checkbox" data-fx="bloom" checked /> Bloom</label></legend>
+        <label>intensity <input type="range" id="bloom-intensity" min="0" max="4" step="0.05" value="1.6" /></label>
+        <label>threshold <input type="range" id="bloom-threshold" min="0" max="1.5" step="0.01" value="0.6" /></label>
+      </fieldset>
+      <fieldset><legend><label><input type="checkbox" data-fx="dof" checked /> Depth of field</label></legend>
+        <label>bokeh scale <input type="range" id="dof-bokeh" min="0" max="8" step="0.1" value="3" /></label>
+        <label>focus range <input type="range" id="dof-range" min="0.2" max="6" step="0.1" value="1.5" /></label>
+      </fieldset>
+      <fieldset><legend><label><input type="checkbox" data-fx="ca" /> Chromatic aberration</label></legend>
+        <label>offset <input type="range" id="ca-offset" min="0" max="0.01" step="0.0001" value="0.003" /></label>
+      </fieldset>
+      <fieldset><legend><label><input type="checkbox" data-fx="vignette" checked /> Vignette</label></legend>
+        <label>darkness <input type="range" id="vig-dark" min="0" max="1" step="0.01" value="0.6" /></label>
+      </fieldset>
+      <fieldset><legend><label><input type="checkbox" data-fx="noise" checked /> Film grain</label></legend>
+        <label>opacity <input type="range" id="noise-opacity" min="0" max="0.6" step="0.01" value="0.12" /></label>
+      </fieldset>
+      <fieldset><legend>Tone mapping (always on)</legend>
+        <label>mode <select id="tone"><option value="AGX">AgX</option><option value="ACES_FILMIC">ACES filmic</option><option value="NEUTRAL">Neutral</option><option value="REINHARD2">Reinhard</option></select></label>
+      </fieldset>
+    </div>
+    <div class="gl-stage" id="stage"><div class="hud" id="hud"></div></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

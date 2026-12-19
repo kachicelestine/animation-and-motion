@@ -1,0 +1,8 @@
+@property --t { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --blob-color { syntax: '<color>'; inherits: false; initial-value: #8ab4ff; }
+.paint { height: 220px; border-radius: 14px; display: grid; place-items: center; font: 800 22px system-ui; background-color: #0e1116; }
+.supported .ripples { background-image: paint(ripples); animation: ripple-t 2.4s linear infinite; animation-play-state: paused; }
+.supported .ripples:hover { animation-play-state: running; }
+.supported .blobs { background-image: paint(blobs); animation: ripple-t 6s linear infinite; transition: --blob-color .6s; --seed: 7; }
+.supported .blobs:hover { --blob-color: #ff7ab6; }
+@keyframes ripple-t { to { --t: 1; } }

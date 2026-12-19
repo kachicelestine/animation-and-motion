@@ -1,0 +1,21 @@
+{
+  "name": "motion-canvas-lab",
+  "private": true,
+  "description": "Motion Canvas (TypeScript → video) for the animation lab, demo S.3. Separate app: Motion Canvas 3.17 needs Vite 4 or 5.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "@lezer/javascript": "^1.5.8",
+    "@motion-canvas/2d": "3.17.2",
+    "@motion-canvas/core": "3.17.2"
+  },
+  "devDependencies": {
+    "@motion-canvas/ffmpeg": "3.17.2",
+    "@motion-canvas/ui": "3.17.2",
+    "@motion-canvas/vite-plugin": "3.17.2",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}

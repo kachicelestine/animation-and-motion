@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.4 Physics as a driver: Matter.js vs Rapier 2D</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    .world { width: 100%; aspect-ratio: 5 / 3; display: block; border-radius: 10px; background: #0e1116; touch-action: none; cursor: grab; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 1 · Drivers</div>
+      <h1>Physics as a driver: Matter.js vs Rapier 2D</h1>
+      <p>A physics engine moves many bodies that collide, stack and rest. Both canvases run the same scene with the same fixed 60 Hz step and the same renderer. On the left is Matter.js (plain JavaScript); on the right is Rapier (Rust compiled to WebAssembly). Drag the bodies, add more and compare the step time. (3D engines are in C2: Rapier 3D in C2.11 and cannon-es.)</p>
+    </header>
+
+    <div class="row" style="margin-bottom: 14px">
+      <button class="btn primary" id="add">Drop 40 more</button>
+      <button class="btn" id="boom">Explode</button>
+      <button class="btn" id="reset">Reset</button>
+      <label class="inline"><input type="checkbox" id="interp" checked /> interpolate between steps</label>
+      <label class="inline">simulation speed <select id="speed"><option value="1">1×</option><option value="0.25">¼× (slow motion)</option></select></label>
+    </div>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Matter.js</h2>
+        <canvas class="world" id="matter"></canvas>
+        <div class="readout" id="matter-out"></div>
+      </section>
+      <section class="card">
+        <h2>Rapier 2D (WASM)</h2>
+        <canvas class="world" id="rapier"></canvas>
+        <div class="readout" id="rapier-out">loading WebAssembly …</div>
+      </section>
+    </div>
+
+    <h2 class="section-title">Things to notice</h2>
+    <div class="grid">
+      <section class="card"><h2>Fixed timestep</h2><p>Physics steps at a fixed 1/60 s whatever the display rate. At 120 Hz there are frames with no step; on a slow frame there are two. An accumulator collects the frame time and runs as many steps as fit, so the simulation gives the same result on every machine.</p></section>
+      <section class="card"><h2>Interpolation</h2><p>Between steps, each body is drawn at a blend of its last two positions. Untick “interpolate” on a 120 Hz+ display, or with ¼× speed, and the motion stutters: the bodies only move when a step runs.</p></section>
+      <section class="card"><h2>When not to use an engine</h2><p>For a bouncing button or a draggable card, a spring (X.6) is lighter and easier to control. Use an engine when many bodies collide, stack or have to come to rest.</p></section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.smooth-hero { display: flex; justify-content: space-around; align-items: center; height: 60vh; }
+.chip { padding: 26px 20px; border-radius: 16px; font-weight: 800; background: var(--panel-2); border: 1px solid var(--line); }
+.lag-row { display: flex; justify-content: space-around; padding: 80px 0; }
+.lag { width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0d11; }
+.img-wrap { height: 60vh; overflow: hidden; border-radius: 20px; }
+.parallax-img { height: 140%; background: radial-gradient(circle at 30% 30%, #ff7ab6, transparent 35%), radial-gradient(circle at 70% 70%, #8ab4ff, transparent 40%), repeating-linear-gradient(45deg, #151a26 0 20px, #10141d 20px 40px); }

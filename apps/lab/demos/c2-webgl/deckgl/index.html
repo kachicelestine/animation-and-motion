@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.22 deck.gl</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · data</div>
+      <h1>deck.gl: animating data on the GPU</h1>
+      <p>deck.gl draws large datasets as <b>layers</b>. When a layer’s data changes, <code>transitions</code> interpolate each point’s old and new attributes (position, color, radius) in the vertex shader, so a hundred thousand points can move at once without JavaScript touching each one per frame. It usually sits on a map; here it uses a plain 2D view.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn primary" id="shuffle">Next layout</button>
+      <label>points <select id="count"><option>10000</option><option selected>50000</option><option>100000</option><option>250000</option></select></label>
+      <label>duration <input type="range" id="duration" min="200" max="3000" step="100" value="1400" /></label>
+      <label><input type="checkbox" id="arcs" checked /> arcs</label>
+      <span class="readout" id="info"></span>
+    </div>
+    <div class="gl-stage" id="stage"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

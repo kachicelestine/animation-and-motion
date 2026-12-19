@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.23 Rive</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .panel h3 { margin: 6px 0; font-size: 14px; }
+    .panel .row { margin-bottom: 6px; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · runtimes</div>
+      <h1>Rive runtime</h1>
+      <p>Rive is a design tool whose files carry <b>animations</b> and <b>state machines</b>: designers wire states and transitions, and code only sets <b>inputs</b> (booleans, numbers, triggers). The runtime is a WebAssembly renderer; this page serves its <code>.wasm</code> locally. The sample <code>.riv</code> file loads from <code>cdn.rive.app</code>, or open your own file.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn" id="sample">Load sample (vehicles.riv)</button>
+      <label class="btn">Open a .riv file <input type="file" id="file" accept=".riv" hidden /></label>
+      <span class="readout" id="status">loading…</span>
+    </div>
+    <div class="layout">
+      <div class="gl-stage"><canvas id="rive"></canvas></div>
+      <aside class="card panel" id="panel">
+        <h2>From the file</h2>
+        <p>Buttons are built from what the file contains.</p>
+        <div><h3>Animations</h3><div class="row" id="anims"></div></div>
+        <div><h3>State machines</h3><div class="row" id="machines"></div></div>
+        <div><h3>Inputs</h3><div id="inputs"></div></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.5 Konva</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../raw/style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>Konva</h1>
+      <p>Konva adds a scene graph with events to canvas: a <b>Stage</b> holds <b>Layers</b> (each layer is its own <code>&lt;canvas&gt;</code>), and layers hold shapes that you can drag, click and tween. Only layers that change are redrawn.</p>
+    </header>
+    <div class="row controls">
+      <button class="btn" id="tween-all">Tween all (Konva.Tween)</button>
+      <button class="btn" id="spin">Start/stop orbit (Konva.Animation)</button>
+      <label><input type="checkbox" id="blur" /> blur filter on the star (cached)</label>
+      <span class="readout" id="info">Drag anything. Click a shape to bounce it.</span>
+    </div>
+    <div id="stage" class="stage-canvas konva-host"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

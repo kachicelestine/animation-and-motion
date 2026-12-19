@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.3 Animatable primitives</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Animatable primitives</h1>
+      <p>Modern CSS can animate much more than position and opacity: independent transform properties, typed custom properties, auto heights, clipping and masking, filters, blend modes, motion paths and variable-font axes.</p>
+    </header>
+    <div class="grid">
+      <section class="card"><h2>Individual transforms</h2>
+        <p><code>rotate</code> and <code>translate</code> come from two separate animations. With the <code>transform</code> shorthand, the second would overwrite the first.</p>
+        <div class="stage"><div class="row" style="gap:60px"><div><div class="box indiv"></div><p class="cap">rotate + translate</p></div><div><div class="box clash"></div><p class="cap">transform vs transform</p></div></div></div>
+      </section>
+      <section class="card"><h2><code>@property</code>: angle &amp; colour</h2>
+        <p>A registered <code>&lt;angle&gt;</code> drives a conic-gradient border.</p>
+        <div class="stage"><div class="glow-border"><span>@property --angle</span></div></div>
+      </section>
+      <section class="card"><h2><code>@property</code>: counting number</h2>
+        <p>An <code>&lt;integer&gt;</code> property, shown with <code>counter()</code>. No JavaScript.</p>
+        <div class="stage"><div class="counter"></div></div>
+        <div class="row"><label class="inline"><input type="checkbox" id="unreg" /> use an unregistered property (it can't interpolate)</label></div>
+      </section>
+      <section class="card"><h2><code>interpolate-size</code>: to <code>height: auto</code></h2>
+        <button class="btn" id="toggle-h">Toggle</button>
+        <div class="auto-panel" id="panel"><p>This panel animates between <code>0</code> and <code>auto</code>. Before <code>interpolate-size: allow-keywords</code> that needed JavaScript to measure the height first. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></div>
+        <div class="readout" id="is-support"></div>
+      </section>
+      <section class="card"><h2><code>clip-path</code></h2>
+        <p>Hover: circle reveal. The second shape morphs between two polygons with the same number of points.</p>
+        <div class="stage"><div class="row" style="gap:24px"><div class="clip-reveal">Reveal</div><div class="clip-morph"></div></div></div>
+      </section>
+      <section class="card"><h2><code>mask</code></h2>
+        <p>A gradient mask sweeps across the text. The mask position is an animated <code>@property</code>.</p>
+        <div class="stage"><div class="masked">Masked shimmer</div></div>
+      </section>
+      <section class="card"><h2><code>filter</code> &amp; <code>backdrop-filter</code></h2>
+        <div class="stage tall glass-stage"><div class="blobs"><i></i><i></i><i></i></div><div class="glass">backdrop-filter: blur()</div><div class="hue">filter</div></div>
+      </section>
+      <section class="card"><h2><code>mix-blend-mode</code></h2>
+        <div class="stage tall blend-stage"><div class="blobs"><i></i><i></i><i></i></div><div class="blend-text">difference</div></div>
+      </section>
+      <section class="card"><h2><code>offset-path</code> (motion path)</h2>
+        <p>The dot follows an SVG path; <code>offset-rotate: auto</code> turns it along the curve.</p>
+        <div class="stage tall">
+          <svg class="path-guide" viewBox="0 0 300 200"><path d="M20,160 C60,20 140,20 150,100 S240,180 280,40" /></svg>
+          <div class="rider">➤</div>
+        </div>
+      </section>
+      <section class="card"><h2>Variable fonts</h2>
+        <p>Roboto Flex animates weight (<code>wght</code>) and width (<code>wdth</code>). Hover the letters.</p>
+        <div class="stage"><div class="vf" id="vf"></div></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

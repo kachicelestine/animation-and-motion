@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "grow",
+      "targetTime": 0
+    },
+    {
+      "name": "swap",
+      "targetTime": 1.8
+    }
+  ],
+  "seed": 1739625446
+}

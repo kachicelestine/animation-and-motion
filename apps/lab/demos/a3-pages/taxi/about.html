@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.25 Taxi.js · About</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="./index.html">Home (fade)</a>
+    <a href="./index.html" data-transition="wipe">Home (wipe)</a>
+    <a href="./about.html">About (fade)</a>
+    <a href="./about.html" data-transition="wipe">About (wipe)</a>
+    <span class="log" id="log">Taxi events will appear here</span>
+  </nav>
+  <div class="wipe" aria-hidden="true"></div>
+
+  <main data-taxi>
+    <div class="page" data-taxi-view="about">
+      <header class="demo-header">
+        <div class="eyebrow">A3 · Page transitions</div>
+        <h1>About this page</h1>
+        <p>This came from <code>about.html</code>. Its view is <code>data-taxi-view="about"</code>, so Taxi used the <code>about</code> renderer, which staggers the cards in.</p>
+      </header>
+      <div class="hero about">About</div>
+      <div class="cards">
+        <div class="card"><h3>Lifecycle</h3><p>Renderers get <code>onEnter</code>, <code>onEnterCompleted</code>, <code>onLeave</code> and <code>onLeaveCompleted</code>.</p></div>
+        <div class="card"><h3>Interruptions</h3><p>Click links quickly: Taxi can allow or block interrupting a running transition.</p></div>
+        <div class="card"><h3>Scripts</h3><p>Scripts in the new page don't run unless they match <code>reloadJsFilter</code>.</p></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

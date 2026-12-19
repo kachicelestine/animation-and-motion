@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.10 React Three Fiber</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .leva-host { position: relative; min-height: 360px; }
+    .label { font: 600 12px/1 ui-sans-serif, system-ui; color: #fff; background: rgba(10, 12, 18, .75); padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+    .gl-stage .stats-gl { position: absolute !important; top: auto !important; bottom: 8px; left: 8px !important; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · React</div>
+      <h1>React Three Fiber, Drei, Leva and postprocessing</h1>
+      <p>R3F renders Three.js objects from JSX: <code>&lt;mesh&gt;</code> is a <code>THREE.Mesh</code>. React handles structure and events; per-frame animation runs in <code>useFrame</code> and writes straight to the objects, so React doesn’t re-render 60 times a second. <a href="https://drei.docs.pmnd.rs" target="_blank" rel="noopener">Drei</a> adds ready-made helpers, Leva adds the control panel, and <code>@react-three/postprocessing</code> wraps the effects from C2.5.</p>
+    </header>
+    <div class="layout">
+      <div id="root"></div>
+      <div class="leva-host" id="leva"></div>
+    </div>
+  </main>
+  <script type="module" src="./main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.7 GSAP physics, eases & GSDevTools</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · GSAP</div>
+      <h1>Physics, custom eases &amp; GSDevTools</h1>
+      <p>Physics2D and PhysicsProps simulate velocity, gravity and friction instead of using a fixed end value. CustomEase, CustomBounce, CustomWiggle and EasePack give you eases beyond the built-ins. GSDevTools (bottom of the page) is a timeline debugger.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>Physics2DPlugin confetti</h2>
+        <div class="confetti-stage" id="confetti"></div>
+        <button class="btn primary" id="burst">Confetti</button>
+      </section>
+      <section class="card"><h2>PhysicsPropsPlugin</h2>
+        <p>Each property gets its own velocity and friction. No end value.</p>
+        <div class="stage"><div class="box" id="pp"></div></div>
+        <button class="btn" id="kick">Kick</button>
+      </section>
+    </div>
+    <section class="card" style="margin-top:18px"><h2>Ease visualizer</h2>
+      <div class="ease-list" id="eases"></div>
+      <button class="btn" id="run-eases">Run</button>
+    </section>
+    <section class="card" style="margin-top:18px"><h2>Timeline for GSDevTools</h2>
+      <div class="stage"><div class="row" style="gap:24px"><div class="box sm dt"></div><div class="box sm dt"></div><div class="box sm dt"></div><div class="box sm dt"></div></div></div>
+      <p class="desc">Use the panel at the bottom: scrub, loop, slow down, set in/out points.</p>
+    </section>
+    <div style="height:120px"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

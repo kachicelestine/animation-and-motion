@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.3 GSAP ScrollSmoother</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <!-- ScrollSmoother needs this exact structure: a fixed wrapper and a content element it moves with transforms. -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main class="page">
+        <header class="demo-header">
+          <div class="eyebrow">A3 · GSAP</div>
+          <h1>ScrollSmoother</h1>
+          <p>Native scroll position, smoothed visual position. Elements with <code>data-speed</code> move at a different rate (parallax), and <code>data-lag</code> makes them trail behind.</p>
+        </header>
+        <div class="smooth-hero">
+          <div class="chip" data-speed="0.6">speed 0.6</div>
+          <div class="chip" data-speed="1">speed 1</div>
+          <div class="chip" data-speed="1.4">speed 1.4</div>
+          <div class="chip" data-speed="auto">speed auto</div>
+        </div>
+        <div class="lag-row">
+          <div class="lag" data-lag="0">lag 0</div><div class="lag" data-lag="0.2">lag 0.2</div>
+          <div class="lag" data-lag="0.4">lag 0.4</div><div class="lag" data-lag="0.6">lag 0.6</div>
+          <div class="lag" data-lag="0.8">lag 0.8</div>
+        </div>
+        <div class="img-wrap"><div class="parallax-img" data-speed="auto"></div></div>
+        <div class="spacer">Keep scrolling</div>
+        <div class="spacer">End</div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

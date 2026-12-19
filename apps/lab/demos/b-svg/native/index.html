@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.1 Native SVG animation</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">B · SVG</div>
+      <h1>Native SVG animation</h1>
+      <p>SVG can be animated three ways without a library: <b>SMIL</b> elements inside the SVG, <b>CSS</b> (transforms, strokes, and even path data with <code>d: path()</code>), and the <b>Web Animations API</b>.</p>
+    </header>
+
+    <h2 class="section-title">SMIL: animation written in the markup</h2>
+    <div class="row">
+      <button class="btn" id="smil-pause">Pause all SMIL</button>
+      <button class="btn" id="smil-restart">Restart (setCurrentTime 0)</button>
+      <span class="readout" id="smil-time">t = 0.0s</span>
+    </div>
+    <svg id="smil" class="smil" viewBox="0 0 800 160" role="img" aria-label="SMIL animations">
+      <g transform="translate(80 80)">
+        <circle r="20" fill="#8ab4ff">
+          <animate attributeName="r" values="20;45;20" dur="2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".4 0 .2 1;.4 0 .2 1" />
+        </circle>
+        <text y="70" text-anchor="middle">&lt;animate r&gt;</text>
+      </g>
+      <g transform="translate(240 80)">
+        <rect x="-35" y="-35" width="70" height="70" rx="10" fill="#ff7ab6">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
+        </rect>
+        <text y="70" text-anchor="middle">&lt;animateTransform&gt;</text>
+      </g>
+      <g transform="translate(400 80)">
+        <path id="orbit" d="M-60 0 a60 40 0 1 0 120 0 a60 40 0 1 0 -120 0" fill="none" stroke="#2f3646" stroke-dasharray="4 4" />
+        <path d="M-10 -7 L12 0 L-10 7 Z" fill="#7dffb0">
+          <animateMotion dur="3s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit" /></animateMotion>
+        </path>
+        <text y="70" text-anchor="middle">&lt;animateMotion&gt;</text>
+      </g>
+      <g transform="translate(560 80)">
+        <path fill="#ffb86b">
+          <animate attributeName="d" dur="2.4s" repeatCount="indefinite"
+            values="M-40 -40 L40 -40 L40 40 L-40 40 Z; M0 -50 L50 0 L0 50 L-50 0 Z; M-40 -40 L40 -40 L40 40 L-40 40 Z" />
+        </path>
+        <text y="70" text-anchor="middle">&lt;animate d&gt;</text>
+      </g>
+      <g transform="translate(720 80)" class="clickable">
+        <circle r="35" fill="#2b4a86">
+          <animate attributeName="fill" to="#ff7ab6" dur="0.6s" begin="click" fill="freeze" />
+          <animate attributeName="r" values="35;45;35" dur="0.6s" begin="click" />
+        </circle>
+        <text y="5" text-anchor="middle" class="on-shape">click</text>
+        <text y="70" text-anchor="middle">begin="click"</text>
+      </g>
+    </svg>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>CSS transforms: <code>transform-box</code></h2>
+        <p class="hint">Both gears rotate 360°. The left one uses the default reference box (the whole SVG), so it orbits. The right one has <code>transform-box: fill-box</code>, so it spins around its own center.</p>
+        <svg viewBox="0 0 300 140" class="gears">
+          <g class="gear wrong"><use href="#gear-shape" x="80" y="70" /></g>
+          <g class="gear right"><use href="#gear-shape" x="220" y="70" /></g>
+          <defs>
+            <path id="gear-shape" fill="#8ab4ff" d="M-8 -40 L8 -40 L10 -28 L20 -24 L30 -32 L41 -21 L33 -11 L37 -1 L49 1 L49 17 L37 19 L33 29 L41 39 L30 50 L20 42 L10 46 L8 58 L-8 58 L-10 46 L-20 42 L-30 50 L-41 39 L-33 29 L-37 19 L-49 17 L-49 1 L-37 -1 L-33 -11 L-41 -21 L-30 -32 L-20 -24 L-10 -28 Z M0 -4 a13 13 0 1 0 0.1 0 Z" transform="translate(0 -9) scale(.9)" fill-rule="evenodd" />
+          </defs>
+        </svg>
+      </section>
+
+      <section class="card">
+        <h2>Line drawing: <code>stroke-dashoffset</code></h2>
+        <p class="hint">The path has <code>pathLength="1"</code>, so <code>stroke-dasharray: 1</code> and <code>stroke-dashoffset: 1 → 0</code> draw it, whatever its real length.</p>
+        <svg viewBox="0 0 400 140" class="signature">
+          <path id="sig" pathLength="1" d="M20 100 C 40 20, 80 20, 70 90 S 110 130, 130 70 S 170 20, 180 80 Q 190 120, 215 85 T 260 80 C 280 40, 300 120, 320 70 S 360 40, 380 90" />
+        </svg>
+        <button class="btn" id="draw">Draw</button>
+      </section>
+
+      <section class="card">
+        <h2>CSS <code>d: path()</code> morph</h2>
+        <p id="d-support"></p>
+        <svg viewBox="0 0 200 200" class="morph"><path id="morph" /></svg>
+        <button class="btn" id="morph-btn">Morph</button>
+        <p class="readout">Both shapes are 10-point paths with the same commands (<code>M</code>, 9 × <code>L</code>, <code>Z</code>). That's what makes the CSS transition possible.</p>
+      </section>
+
+      <section class="card">
+        <h2>WAAPI on SVG + hover icons</h2>
+        <p class="hint">In SVG 2, <code>r</code>, <code>cx</code>, <code>fill</code> and friends are CSS properties, so <code>element.animate()</code> can animate them.</p>
+        <svg viewBox="0 0 300 120" class="waapi"><circle id="pulse" cx="60" cy="60" r="20" /><circle id="slide" cx="160" cy="60" r="14" /></svg>
+        <div class="row icons">
+          <button class="icon-btn" id="burger" aria-label="Menu" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><line class="l1" x1="4" y1="7" x2="20" y2="7" /><line class="l2" x1="4" y1="12" x2="20" y2="12" /><line class="l3" x1="4" y1="17" x2="20" y2="17" /></svg>
+          </button>
+          <button class="icon-btn check" aria-label="Check">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" pathLength="1" /><path d="M7.5 12.5 l3 3 l6 -7" pathLength="1" /></svg>
+          </button>
+          <button class="icon-btn heart" aria-label="Like">
+            <svg viewBox="0 0 24 24"><path d="M12 20 C 4 14, 2 10, 4 7 C 6 4, 10 4, 12 8 C 14 4, 18 4, 20 7 C 22 10, 20 14, 12 20 Z" /></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C1.3 p5.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C1 · Canvas 2D</div>
+      <h1>p5.js</h1>
+      <p>p5.js is a creative-coding library from the Processing community. You write <code>setup()</code> once and <code>draw()</code> runs every frame, with simple drawing functions like <code>circle()</code> and <code>fill()</code>. The same sketch API also has a 3D <code>WEBGL</code> mode.</p>
+    </header>
+    <div class="row">
+      <button class="btn" data-mode="2d" aria-pressed="true">2D (canvas 2D)</button>
+      <button class="btn" data-mode="webgl" aria-pressed="false">WEBGL (3D)</button>
+      <span class="readout" id="info"></span>
+    </div>
+    <div id="sketch" class="sketch"></div>
+    <section class="card">
+      <h2>The 2D sketch</h2>
+      <pre><code>p.draw = () =&gt; {
+  p.background(7, 8, 12, 40);            // translucent: leaves trails
+  for (let i = 0; i &lt; 24; i++) {
+    const n = p.noise(i * 0.15, p.frameCount * 0.01);   // Perlin noise in 0..1
+    const r = 60 + n * 200;
+    const a = i / 24 * p.TWO_PI + p.frameCount * 0.004;
+    p.circle(cx + p.cos(a) * r, cy + p.sin(a) * r, 8 + n * 30);
+  }
+};</code></pre>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

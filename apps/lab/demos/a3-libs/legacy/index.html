@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.15 Legacy libraries</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Legacy</div>
+      <h1>Legacy libraries</h1>
+      <p>Still in many codebases, so worth recognizing. Each card names its modern replacement.</p>
+    </header>
+    <div class="grid two">
+      <section class="card"><h2>Velocity.js</h2><p>jQuery-era animation engine. Modern replacement: WAAPI or Motion.</p>
+        <div class="stage"><div class="box" id="velocity"></div></div><button class="btn" id="run-velocity">Run</button></section>
+      <section class="card"><h2>Popmotion</h2><p>Functional animation primitives, now folded into Motion.</p>
+        <div class="stage"><div class="box" id="popmotion"></div></div><button class="btn" id="run-popmotion">Spring</button></section>
+      <section class="card"><h2>Mo.js</h2><p>Motion-graphics bursts and shapes. No direct successor; GSAP or Rive for new work.</p>
+        <div class="stage tall" id="mojs-stage"><span class="hint">Click anywhere in this box</span></div></section>
+      <section class="card"><h2>ScrollMagic &amp; AOS</h2><p>Scroll the page. ScrollMagic toggles a class on the box below; AOS fades the cards. Replacements: ScrollTrigger, scroll-driven CSS, native scroll triggers.</p></section>
+    </div>
+    <div class="spacer">Scroll ↓</div>
+    <div id="sm-trigger" class="sm-zone"><div class="box" id="sm-box"></div><span>ScrollMagic scene (indicator-free)</span></div>
+    <div class="aos-grid">
+      <div class="card" data-aos="fade-up">AOS fade-up</div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="100">AOS zoom-in</div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">AOS flip-left</div>
+    </div>
+    <div class="spacer">End</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+apps/lab/public/media/
+apps/lab/public/models/
+*.log
+.DS_Store

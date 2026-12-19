@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S.1 Authoring tools: tool → file → runtime → branch</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <style>
+    table.pipe { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.pipe th, table.pipe td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+    table.pipe th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    table.pipe td:first-child { font-weight: 600; white-space: nowrap; }
+    .branch { display: inline-block; font: 600 12px ui-monospace, Consolas, monospace; padding: 1px 7px; border-radius: 6px; background: rgb(138 180 255 / .15); color: #8ab4ff; }
+    .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .filter button[aria-pressed="true"] { outline: 2px solid var(--accent, #8ab4ff); }
+    tr[hidden] { display: none; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Side family · Authoring tools</div>
+      <h1>Authoring tools: from a design app to a runtime on the page</h1>
+      <p>Designers often animate in a visual tool, not in code. Each tool exports a <b>file</b>, and a <b>runtime</b> library plays that file in the browser on one of the lab’s branches. Choosing a tool therefore also chooses the runtime’s size, its rendering technology, and what developers can change at run time. Filter by output branch, then open the linked demo for each runtime.</p>
+    </header>
+
+    <div class="filter" role="group" aria-label="Filter by branch">
+      <button class="btn" data-branch="all" aria-pressed="true">All</button>
+      <button class="btn" data-branch="A">A · DOM/CSS</button>
+      <button class="btn" data-branch="B">B · SVG</button>
+      <button class="btn" data-branch="C">C · Canvas/WebGL</button>
+      <button class="btn" data-branch="D">D · Video</button>
+    </div>
+
+    <table class="pipe" id="pipe">
+      <thead><tr><th>Tool</th><th>Exports</th><th>Runtime in the browser</th><th>Branch</th><th>In this lab</th></tr></thead>
+      <tbody>
+        <tr data-branch="A"><td>Webflow Interactions</td><td>the published site</td><td>GSAP (Webflow’s interactions run on it)</td><td><span class="branch">A</span></td><td><a href="/demos/a3-gsap/core/">A3.1 GSAP core</a></td></tr>
+        <tr data-branch="A"><td>Framer</td><td>the published site / React components</td><td>Motion (formerly Framer Motion)</td><td><span class="branch">A</span></td><td><a href="/demos/a3-motion/react/">A3.9 Motion for React</a></td></tr>
+        <tr data-branch="B C"><td>After Effects + Bodymovin / LottieFiles plugin</td><td>Lottie JSON or .lottie</td><td>lottie-web (SVG, canvas, HTML; legacy) or dotLottie (ThorVG in WASM: software, WebGL 2, WebGPU)</td><td><span class="branch">B</span> <span class="branch">C</span></td><td><a href="/demos/b-svg/lottie/">B.6 Lottie</a></td></tr>
+        <tr data-branch="B C D"><td>Cavalry · LottieFiles Creator · Jitter</td><td>Lottie (Jitter also exports video and GIF)</td><td>Lottie players; &lt;video&gt; / &lt;img&gt;</td><td><span class="branch">B</span> <span class="branch">C</span> <span class="branch">D</span></td><td><a href="/demos/b-svg/lottie/">B.6</a> · <a href="/demos/d-video/formats/">D.1</a> · <a href="/demos/d-video/animated-images/">D.3</a></td></tr>
+        <tr data-branch="C"><td>Rive</td><td>.riv (state machines, data binding)</td><td>Rive runtime: C++ compiled to WASM; Rive Renderer on WebGL 2, or Canvas 2D</td><td><span class="branch">C</span></td><td><a href="/demos/c2-webgl/rive/">C2.23 Rive</a></td></tr>
+        <tr data-branch="C"><td>Spline</td><td>.splinecode scene</td><td>@splinetool/runtime (built on Three.js)</td><td><span class="branch">C</span></td><td><a href="/demos/c2-webgl/spline/">C2.24 Spline</a></td></tr>
+        <tr data-branch="C"><td>Unicorn Studio</td><td>scene JSON</td><td>Unicorn SDK: no-code WebGL shader effects</td><td><span class="branch">C</span></td><td><a href="/demos/c2-webgl/runtimes/">C2.25 Exported runtimes</a></td></tr>
+        <tr data-branch="B"><td>SVGator</td><td>animated SVG (CSS or JS player)</td><td>none, or a small JS player inside the SVG</td><td><span class="branch">B</span></td><td><a href="/demos/b-svg/native/">B.1 Native SVG animation</a></td></tr>
+        <tr data-branch="C"><td>Adobe Animate <span class="muted">(legacy)</span></td><td>HTML5 Canvas document (JS)</td><td>CreateJS (EaselJS + TweenJS)</td><td><span class="branch">C</span></td><td><a href="/demos/c1-canvas/createjs/">C1.8 CreateJS</a></td></tr>
+        <tr data-branch="C"><td>Blender · Cinema 4D · Houdini</td><td>glTF / GLB (+ Draco, meshopt, KTX2 via gltf-transform)</td><td>Three.js, Babylon.js, PlayCanvas… (GLTFLoader + AnimationMixer)</td><td><span class="branch">C</span></td><td><a href="/demos/c2-webgl/three-basics/">C2.3 Three.js glTF</a></td></tr>
+        <tr data-branch="C"><td>Unity · Godot</td><td>WebGL / WebAssembly build (Unity 6: WebGPU experimental)</td><td>the engine itself, compiled to WASM</td><td><span class="branch">C</span></td><td><a href="/demos/c2-webgl/runtimes/">C2.25 Exported runtimes</a></td></tr>
+        <tr data-branch="none"><td>Figma prototypes (Smart Animate)</td><td>design hand-off only</td><td>none: developers rebuild the motion in code (A or B)</td><td>–</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <section class="card">
+      <h2>Questions to ask before choosing a tool</h2>
+      <ul>
+        <li><b>Runtime weight:</b> a Lottie or Rive runtime is tens to hundreds of KB (plus WASM); a CSS or WAAPI animation needs none.</li>
+        <li><b>Interactivity:</b> Rive state machines and Spline events react to input; a Lottie or a video only plays, seeks and loops.</li>
+        <li><b>Text and accessibility:</b> text inside a canvas or a video is invisible to screen readers and search. Keep real text in the DOM.</li>
+        <li><b>Who edits it later:</b> a designer re-exports the file, a developer edits code. Pick based on who changes it most.</li>
+        <li><b>Reduced motion:</b> every runtime needs a paused or static fallback for <code>prefers-reduced-motion</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

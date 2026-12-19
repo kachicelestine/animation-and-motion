@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D.1 Video formats, codecs & transparent video</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .alpha-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+      background: repeating-conic-gradient(#20242f 0 25%, #151821 0 50%) 0 0 / 32px 32px; }
+    .alpha-stage.colorful { background: linear-gradient(120deg, #2b4dff, #ff5fa8, #ffd27a, #7dffb0); background-size: 300% 300%; animation: bg-move 8s ease-in-out infinite alternate; }
+    @keyframes bg-move { to { background-position: 100% 100%; } }
+    .alpha-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+    @media (prefers-reduced-motion: reduce) { .alpha-stage.colorful { animation: none; } }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">D · Video</div>
+      <h1>Video formats, codecs and transparent video</h1>
+      <p>Video is motion rendered ahead of time: the browser only decodes and shows frames, usually on dedicated hardware. A <code>&lt;video&gt;</code> lists several <code>&lt;source&gt;</code>s and the browser plays the first one it supports, so the order is a choice: smallest file first (AV1), widest support last (H.264). Below: what this browser can decode, which file it chose, and a video with an alpha channel playing over moving CSS.</p>
+    </header>
+
+    <section class="card">
+      <h2>What this browser decodes</h2>
+      <p class="muted">"canPlayType" answers "probably", "maybe" or "". MediaCapabilities also says whether decoding is smooth and power-efficient (usually: hardware-accelerated).</p>
+      <table class="caps"><thead><tr><th>Codec</th><th>MIME type</th><th>canPlayType</th><th>supported</th><th>smooth</th><th>power-efficient</th></tr></thead><tbody id="caps"></tbody></table>
+    </section>
+
+    <div class="vid-grid">
+      <figure>
+        <video id="multi" autoplay muted loop playsinline preload="metadata">
+          <source src="/media/clip-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' />
+          <source src="/media/clip.webm" type='video/webm; codecs="vp9"' />
+          <source src="/media/clip.mp4" type='video/mp4; codecs="avc1.640028"' />
+        </video>
+        <figcaption>Three sources: AV1 MP4 → VP9 WebM → H.264 MP4. Playing: <b id="chosen">…</b></figcaption>
+      </figure>
+      <figure>
+        <div class="alpha-stage colorful" id="alpha-stage">
+          <!-- Safari would need HEVC with alpha (video/mp4; codecs="hvc1") listed first. -->
+          <video id="alpha" src="/media/alpha.webm" autoplay muted loop playsinline></video>
+        </div>
+        <figcaption>VP9 WebM with an alpha channel over animated CSS. <label><input type="checkbox" id="checker" /> checkerboard background</label></figcaption>
+      </figure>
+    </div>
+
+    <section class="card">
+      <h2>File sizes for the same clip</h2>
+      <table class="caps"><thead><tr><th>File</th><th>Codec</th><th>Size</th></tr></thead><tbody id="sizes"></tbody></table>
+      <p class="muted">Autoplay rules: browsers autoplay only muted videos (or after a user gesture). <code>playsinline</code> stops iOS from going fullscreen. With <code>prefers-reduced-motion: reduce</code> this page pauses the autoplaying videos and shows their controls instead.</p>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

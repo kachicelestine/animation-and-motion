@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.12 Popover, dialog & details</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Popover, dialog &amp; details</h1>
+      <p>Native UI elements now animate in <em>and</em> out with CSS alone: <code>@starting-style</code> for entry, <code>allow-discrete</code> on <code>display</code> and <code>overlay</code> for exit, and <code>::details-content</code> for accordions.</p>
+    </header>
+    <div class="grid">
+      <section class="card"><h2><code>popover</code></h2>
+        <button class="btn primary" popovertarget="pop">Open popover</button>
+        <div id="pop" popover class="pop"><b>I'm a popover.</b><p>Esc or click outside to close. I animate out before <code>display: none</code>.</p></div>
+      </section>
+      <section class="card"><h2><code>&lt;dialog&gt;</code> + <code>::backdrop</code></h2>
+        <button class="btn primary" id="open-dialog">Open dialog</button>
+        <dialog id="dlg" class="dlg"><h3>Modal dialog</h3><p>The backdrop fades and blurs; the dialog scales in from <code>@starting-style</code>.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+      </section>
+      <section class="card"><h2><code>&lt;details&gt;</code> accordion</h2>
+        <details class="acc" name="acc"><summary>What is ::details-content?</summary><p>A pseudo-element wrapping everything except the summary, so the content can transition its block-size.</p></details>
+        <details class="acc" name="acc"><summary>Why interpolate-size?</summary><p>The open size is <code>auto</code>. Animating to <code>auto</code> needs <code>interpolate-size: allow-keywords</code>.</p></details>
+        <details class="acc" name="acc"><summary>What does name="acc" do?</summary><p>Details elements with the same name form an exclusive accordion: opening one closes the others.</p></details>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

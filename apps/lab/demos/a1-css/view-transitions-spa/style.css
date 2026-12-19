@@ -1,0 +1,21 @@
+.gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.gallery.list { grid-template-columns: 1fr; }
+.tile { border: 0; padding: 0; cursor: pointer; border-radius: 16px; overflow: hidden; background: var(--panel); color: var(--text); text-align: left; display: flex; flex-direction: column; view-transition-class: tile; }
+.gallery.list .tile { flex-direction: row; align-items: center; }
+.tile .img { aspect-ratio: 4 / 3; width: 100%; }
+.gallery.list .tile .img { width: 120px; aspect-ratio: 4 / 3; }
+.tile .label { padding: 10px 12px; font-weight: 700; }
+.detail { display: grid; gap: 18px; }
+.detail .img { width: 100%; aspect-ratio: 16 / 7; border-radius: 22px; }
+.detail h2 { font-size: 36px; margin: 0; }
+.detail .row { justify-content: space-between; }
+
+/* Morph timing for every tile group; direction-aware slides via transition types */
+::view-transition-group(*.tile) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+html:active-view-transition-type(forward) { &::view-transition-old(detail-body) { animation: slide-out-left .35s both; } &::view-transition-new(detail-body) { animation: slide-in-right .35s both; } }
+html:active-view-transition-type(backward) { &::view-transition-old(detail-body) { animation: slide-out-right .35s both; } &::view-transition-new(detail-body) { animation: slide-in-left .35s both; } }
+@keyframes slide-out-left { to { translate: -60px 0; opacity: 0; } }
+@keyframes slide-in-right { from { translate: 60px 0; opacity: 0; } }
+@keyframes slide-out-right { to { translate: 60px 0; opacity: 0; } }
+@keyframes slide-in-left { from { translate: -60px 0; opacity: 0; } }

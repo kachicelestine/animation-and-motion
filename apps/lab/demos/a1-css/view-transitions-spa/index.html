@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.9 View transitions (same-document)</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>View transitions (same-document)</h1>
+      <p><code>document.startViewTransition(update)</code> snapshots the page, runs your DOM update, then animates from the old snapshot to the new one. Elements with the same <code>view-transition-name</code> morph into each other.</p>
+    </header>
+    <div id="support"></div>
+    <div class="row" style="margin:12px 0 18px">
+      <button class="btn" id="layout" aria-pressed="false">Layout: grid</button>
+      <button class="btn" id="shuffle">Shuffle</button>
+    </div>
+    <div id="app"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

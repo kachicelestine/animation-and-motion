@@ -1,0 +1,8 @@
+.row label { display: inline-flex; gap: 6px; align-items: center; }
+.row select { padding: 6px 8px; border-radius: 8px; border: 1px solid #2f3646; background: #0e1116; color: var(--text); font: inherit; }
+.grid { margin-top: 20px; }
+.big { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 12px 0; }
+number-flow { --number-flow-mask-height: .2em; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 70vh; }
+.stat { text-align: center; }
+.stat .big { font-size: 48px; }

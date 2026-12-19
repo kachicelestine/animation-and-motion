@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X.8 Performance lab: property cost, CLS, INP, resolution, tools</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">Cross-cutting 3 · Performance</div>
+      <h1>Performance lab: what animation costs</h1>
+      <p>A frame lasts 16.7 ms at 60 Hz and 8.3 ms at 120 Hz. Each experiment below measures one way animation can overrun that budget, with the browser's own APIs: requestAnimationFrame intervals, Long Animation Frames, layout-shift and event-timing entries. L.2 covers the compositor thread and layout thrashing.</p>
+    </header>
+
+    <div class="grid two">
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>1 · What each animated property costs</h2>
+        <div class="row">
+          <label class="inline">property
+            <select id="prop">
+              <option value="transform">transform (composite only)</option>
+              <option value="opacity">opacity (composite only)</option>
+              <option value="left">left / top (layout every frame)</option>
+              <option value="size">width / height (layout every frame)</option>
+              <option value="shadow">box-shadow (paint every frame)</option>
+              <option value="blur">filter: blur() (paint + GPU)</option>
+            </select>
+          </label>
+          <label class="inline">elements <input type="range" id="count" min="50" max="1500" step="50" value="400" /> <span id="count-o"></span></label>
+          <label class="inline"><input type="checkbox" id="busy" /> also add 8 ms of JavaScript per frame</label>
+          <button class="btn" id="measure">Measure 3 s</button>
+        </div>
+        <div class="boxes" id="boxes"></div>
+        <div class="readout" id="prop-out">press “Measure 3 s”</div>
+        <p class="desc">The boxes use CSS animations. Transform and opacity animations run on the compositor thread, so the main thread stays free; the rAF rate stays at your refresh rate. left/top and width/height force layout on every frame; box-shadow and blur force paint. Watch the rAF rate and the long animation frames (frames over 50 ms, via the <code>long-animation-frame</code> PerformanceObserver). Tick the JavaScript option: the transform boxes keep moving smoothly anyway (L.2 shows why). In DevTools → Rendering, turn on <b>Paint flashing</b> and <b>Frame rendering stats</b>.</p>
+      </section>
+
+      <section class="card">
+        <h2>2 · Layout shift (CLS)</h2>
+        <div class="row">
+          <button class="btn" id="cls-height">Open banner: animate height</button>
+          <button class="btn" id="cls-transform">Open banner: transform overlay</button>
+          <button class="btn" id="cls-reset">Reset</button>
+        </div>
+        <div class="cls-box" id="cls-box">
+          <div class="banner" id="banner">Cookie banner / promo / late ad</div>
+          <div class="cls-content" id="cls-content"><b>Article text.</b> Something pushes this paragraph down after the page has loaded. If it happens without user input, it counts towards Cumulative Layout Shift, one of the Core Web Vitals.</div>
+        </div>
+        <div class="readout" id="cls-out">layout shift: 0.0000</div>
+        <p class="desc">The banner opens 1 second after your click: shifts within 500 ms of an input do not count, and a real late banner has no input at all. Animating <code>height</code> moves the text on every frame: each frame is a layout shift. Sliding a <code>transform</code> overlay over the content shifts nothing.</p>
+      </section>
+
+      <section class="card">
+        <h2>3 · Responsiveness (INP)</h2>
+        <div class="row">
+          <button class="btn press" id="inp-block">Work first (blocks 200 ms)</button>
+          <button class="btn press" id="inp-yield">Feedback first, then work</button>
+        </div>
+        <div class="readout" id="inp-out">click both buttons</div>
+        <p class="desc">Interaction to Next Paint measures from the click to the next frame that shows a response. The first button runs 200 ms of work in the click handler, so its pressed state cannot appear until the work is done. The second sets the pressed state, waits for the next frame (<code>requestAnimationFrame</code> + <code>setTimeout</code>; <code>scheduler.yield()</code> where supported), then does the same work. Same work, much better INP. The numbers come from the Event Timing API.</p>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>4 · Canvas resolution, GPU fill rate and frame tools</h2>
+        <div class="row">
+          <label class="inline">pixel ratio <select id="dpr">
+            <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="native">native (devicePixelRatio)</option>
+          </select></label>
+          <label class="inline">noise octaves <input type="range" id="oct" min="1" max="10" value="6" /></label>
+          <button class="btn" id="spector">Capture a frame with Spector.js</button>
+        </div>
+        <div class="gl-wrap"><canvas id="gl"></canvas><div id="stats-host"></div></div>
+        <div class="readout" id="gl-out"></div>
+        <p class="desc">A fragment shader runs once per pixel, so the cost grows with the <i>square</i> of the pixel ratio: 2× draws 4 times as many pixels as 1×, and a 3× phone draws 9 times as many. Capping the DPR at 1.5–2 (and lower while things move) is often the cheapest optimisation for full-screen WebGL. The panel at the top left is stats.js (click it to switch between FPS, ms and MB). Spector.js records every WebGL call of one frame, with state and shaders: the WebGL equivalent of the Performance panel.</p>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>5 · content-visibility: skip work for what is off screen</h2>
+        <div class="row">
+          <label class="inline"><input type="checkbox" id="cv" /> <code>content-visibility: auto</code> on each item</label>
+          <button class="btn" id="cv-run">Restyle all 3000 items</button>
+        </div>
+        <div class="cv-list" id="cv-list"></div>
+        <div class="readout" id="cv-out"></div>
+        <p class="desc">The button changes a style that affects every item and times the style and layout that follows. With <code>content-visibility: auto</code> (and <code>contain-intrinsic-size</code> so the scrollbar stays stable), the browser skips layout and paint for items outside the viewport. Animations inside skipped content are skipped too, which saves work in long feeds with animated items.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.4 D3 transitions</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">B · SVG</div>
+      <h1>D3 transitions</h1>
+      <p>D3 binds data to DOM elements with a <b>join</b>: new data <i>enters</i>, changed data <i>updates</i>, removed data <i>exits</i>. Adding <code>.transition()</code> animates each of the three groups differently. That's how charts animate between datasets.</p>
+    </header>
+
+    <section class="card">
+      <h2>Bar chart: enter / update / exit</h2>
+      <div class="row">
+        <button class="btn primary" id="shuffle">Shuffle data</button>
+        <button class="btn" id="add">Add bar</button>
+        <button class="btn" id="remove">Remove bar</button>
+        <label><input type="checkbox" id="sort" /> Sort</label>
+        <label>ease
+          <select id="ease"><option>easeCubicInOut</option><option>easeElasticOut</option><option>easeBounceOut</option><option>easeBackOut</option><option>easeLinear</option></select>
+        </label>
+      </div>
+      <svg id="bars" viewBox="0 0 800 320"></svg>
+      <p class="readout">Green bars entered, blue updated, red bars are exiting. Click quickly: each transition starts from wherever the bar is now.</p>
+    </section>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Donut: custom <code>attrTween</code></h2>
+        <svg id="donut" viewBox="-160 -160 320 320"></svg>
+        <div class="row"><button class="btn" id="donut-btn">New data</button></div>
+        <p class="readout">Interpolating two arc path strings directly would distort them. Instead the tween interpolates the start and end <em>angles</em>, then rebuilds the arc each frame.</p>
+      </section>
+      <section class="card">
+        <h2>Staggered, chained transitions</h2>
+        <svg id="dots" viewBox="0 0 400 260"></svg>
+        <div class="row"><button class="btn" id="dots-btn">Wave</button></div>
+        <p class="readout"><code>.delay((d, i) => …)</code> staggers, and <code>.transition()</code> on a transition chains the next step.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

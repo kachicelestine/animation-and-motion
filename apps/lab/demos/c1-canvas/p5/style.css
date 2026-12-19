@@ -1,0 +1,3 @@
+.sketch { height: 60vh; min-height: 360px; border-radius: 16px; overflow: hidden; background: #07080c; margin: 12px 0 24px; }
+.sketch canvas { display: block; }
+pre { margin: 0; overflow: auto; font-size: 13px; line-height: 1.5; }

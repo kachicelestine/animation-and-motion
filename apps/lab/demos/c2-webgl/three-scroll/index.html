@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.6 Scroll story with Three.js</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div><span id="chapter-label">intro</span></div>
+
+  <main class="story">
+    <section class="chapter intro">
+      <div class="eyebrow">C2 · WebGL · Three.js + GSAP</div>
+      <h1>A scroll story</h1>
+      <p>One GSAP timeline holds the whole camera move. <code>ScrollTrigger</code> with <code>scrub</code> maps scroll position to timeline time, so scrolling up plays it backwards. GSAP tweens plain numbers, so it can drive camera positions, rotations and shader uniforms just like CSS.</p>
+      <p class="hint">Scroll down ↓</p>
+    </section>
+    <section class="chapter" data-label="1 · close-up"><h2>1. Close-up</h2><p>The camera starts near the crystal. Its position, the look-at target and the crystal’s rotation are all tweens on the same timeline.</p></section>
+    <section class="chapter right" data-label="2 · pull back"><h2>2. Pull back</h2><p>Pulling back reveals the rings. <code>scrub: 1</code> adds one second of smoothing between the scroll position and the timeline.</p></section>
+    <section class="chapter" data-label="3 · burst"><h2>3. Burst</h2><p>The rings fly apart and tilt. Each ring has its own tween, offset in time with a stagger.</p></section>
+    <section class="chapter right" data-label="4 · color"><h2>4. Color shift</h2><p>The material color and the fog tween toward warm tones. A shader uniform moves the particles into a swirl.</p></section>
+    <section class="chapter" data-label="5 · overhead"><h2>5. Overhead</h2><p>The last chapter flies the camera above everything. Scroll back up to rewind the story.</p></section>
+    <section class="chapter end"><p>End. <a href="/">Back to the atlas</a></p></section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D.2 Scroll-scrubbed video</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .scrub-track { height: 400vh; position: relative; margin-top: 24px; }
+    .scrub-sticky { position: sticky; top: 64px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 800px) { .scrub-sticky { grid-template-columns: 1fr; } }
+    .scrub-sticky figure { margin: 0; }
+    .scrub-sticky video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b0d13; }
+    .scrub-sticky figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .meter { font: 600 12px/1.5 ui-monospace, Consolas, monospace; color: var(--accent-3); }
+    .progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--accent, #8ab4ff); width: 0; z-index: 5; }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">D · Video</div>
+      <h1>Scroll-scrubbed video: why keyframes matter</h1>
+      <p>Scroll drives <code>video.currentTime</code>, so the video plays forward and backward with the page (the effect on product pages). Both videos below show the same clip. The left one was encoded with <b>every frame a keyframe</b> (<code>-g 1</code>); the right one with a keyframe only every 150 frames, the default for streaming. To show a frame, the decoder must start from the keyframe before it and decode every frame in between, so seeking the right one is slow and jumpy, especially backward. The meters show the measured seek time.</p>
+      <p><b>Scroll slowly down, then back up.</b></p>
+    </header>
+    <div class="scrub-track" id="track">
+      <div class="scrub-sticky">
+        <figure>
+          <video id="intra" muted playsinline preload="auto">
+            <source src="/media/scrub.mp4" type='video/mp4; codecs="avc1.640028"' />
+            <source src="/media/scrub.webm" type='video/webm; codecs="vp8"' />
+          </video>
+          <figcaption>All keyframes (<code>-g 1</code>) · <span class="meter" id="m-intra">…</span></figcaption>
+        </figure>
+        <figure>
+          <video id="gop" muted playsinline preload="auto">
+            <source src="/media/scrub-gop.mp4" type='video/mp4; codecs="avc1.640028"' />
+            <source src="/media/scrub-gop.webm" type='video/webm; codecs="vp9"' />
+          </video>
+          <figcaption>Keyframe every 150 frames · <span class="meter" id="m-gop">…</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <section class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li>Scroll progress (0 → 1 across the tall section) maps to a target time. Each frame the displayed time eases toward it, so wheel steps look smooth.</li>
+        <li>A new seek starts only when the previous one finished (<code>seeking</code> is false). Queuing seeks faster than the decoder can serve them only adds lag.</li>
+        <li>All-keyframe files are larger: compare the file sizes in D.1. An alternative is an image sequence on canvas (C1), which decodes each frame as a separate image.</li>
+        <li>The same effect is possible without JavaScript once scroll-driven animations can drive media time; today it needs this script.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

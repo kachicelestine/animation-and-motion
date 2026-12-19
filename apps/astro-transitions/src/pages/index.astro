@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { items } from '../data';
+---
+<Base title="Gallery">
+  <main>
+    <h1 transition:name="page-title">Astro <code>&lt;ClientRouter /&gt;</code></h1>
+    <p>Click a card. Each card and its detail-page hero share a <code>transition:name</code>, so the browser morphs one into the other. The URL changes, and the back button animates too.</p>
+    <ul class="grid">
+      {items.map((item) => (
+        <li>
+          <a href={`/item/${item.id}/`} class="card">
+            <div class="swatch" style={`background:${item.bg}`} transition:name={`swatch-${item.id}`}></div>
+            <span transition:name={`title-${item.id}`}>{item.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
+
+<style>
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .card { display: block; padding: 12px; border-radius: 16px; background: var(--panel); border: 1px solid #222838; color: var(--text); text-decoration: none; font-weight: 700; }
+  .card:hover { border-color: var(--accent); }
+  .swatch { aspect-ratio: 4 / 3; border-radius: 10px; margin-bottom: 10px; }
+  span { display: inline-block; }
+</style>

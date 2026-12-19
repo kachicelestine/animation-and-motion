@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.11 Element-scoped view transitions</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Element-scoped view transitions</h1>
+      <p><code>element.startViewTransition()</code> limits a transition to one subtree. Several can run at once, they can nest, and the rest of the page stays interactive.</p>
+    </header>
+    <div id="support"></div>
+    <div class="row" style="margin:12px 0"><input id="typing" class="type-test" placeholder="Type here while lists animate…" /></div>
+    <div class="grid two">
+      <section class="card"><div class="row"><h2 style="margin:0">List A</h2><button class="btn" data-shuffle="a">Shuffle A</button></div><ul class="vt-list" id="a"></ul></section>
+      <section class="card"><div class="row"><h2 style="margin:0">List B</h2><button class="btn" data-shuffle="b">Shuffle B</button></div><ul class="vt-list" id="b"></ul></section>
+    </div>
+    <p class="desc" style="margin-top:12px">Click both Shuffle buttons quickly. In this browser the fallback is: <b id="mode"></b>.</p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.spring-track { position: relative; height: 56px; border-radius: 12px; background: #0e1116; margin: 6px 0; }
+.spring-track .ball { position: absolute; top: 8px; left: 8px; width: 40px; height: 40px; border-radius: 50%; }
+.spring-track span { position: absolute; right: 12px; top: 18px; font-size: 12px; color: var(--muted); }
+.trail { display: flex; flex-direction: column; gap: 4px; }
+.trail div { font: 900 34px/1.1 system-ui; overflow: hidden; }
+.tlist { display: grid; gap: 6px; min-height: 200px; }
+.titem { padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid #2f3646; display: flex; justify-content: space-between; }
+.titem button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.1 Transitions & @starting-style</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Transitions &amp; <code>@starting-style</code></h1>
+      <p>A transition animates a property when its value changes. <code>@starting-style</code> gives brand-new elements a “before” state, and <code>transition-behavior: allow-discrete</code> lets <code>display: none</code> wait until the exit finishes.</p>
+    </header>
+    <div class="grid two">
+      <section class="card">
+        <h2>Hover &amp; focus</h2>
+        <p>Each property has its own duration, delay and easing.</p>
+        <div class="stage">
+          <div class="row">
+            <button class="t-btn a">Lift</button>
+            <button class="t-btn b">Glow</button>
+            <button class="t-btn c">Fill</button>
+          </div>
+        </div>
+        <pre>transition:
+  translate .25s cubic-bezier(.3,.7,.4,1.5),
+  box-shadow .4s ease-out .05s,
+  background-color .6s;</pre>
+      </section>
+
+      <section class="card">
+        <h2>State changes</h2>
+        <p>Click the card. JS only toggles a class; CSS does the animating.</p>
+        <div class="stage"><div class="flip-card" id="flip" tabindex="0"><span>Click me</span></div></div>
+        <div class="readout" id="log">transitionend: –</div>
+      </section>
+
+      <section class="card">
+        <h2>Enter &amp; exit with <code>@starting-style</code></h2>
+        <p>New items start from <code>@starting-style</code>. Removed items transition to <code>display: none</code> first.</p>
+        <div class="row">
+          <button class="btn primary" id="add">Add item</button>
+          <label class="inline"><input type="checkbox" id="no-starting" /> disable @starting-style</label>
+        </div>
+        <ul class="items" id="items"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Toggle <code>display</code></h2>
+        <p>Without <code>allow-discrete</code>, <code>display: none</code> applies instantly and the fade is lost.</p>
+        <div class="row">
+          <button class="btn" id="toggle-discrete">Toggle (allow-discrete)</button>
+          <button class="btn" id="toggle-normal">Toggle (normal)</button>
+        </div>
+        <div class="stage">
+          <div class="row"><div class="box discrete" id="discrete"></div><div class="box normal" id="normal"></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

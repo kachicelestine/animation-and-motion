@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D.3 Animated images: GIF, APNG, WebP, AVIF</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../../c2-webgl/shared.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">D · Animated images</div>
+      <h1>Animated images: GIF, APNG, animated WebP and AVIF</h1>
+      <p>The same 3-second animation in four formats. Animated images need no script and play anywhere an <code>&lt;img&gt;</code> goes (including email and Markdown), but an <code>&lt;img&gt;</code> cannot be paused, scrubbed or slowed down, and it ignores <code>prefers-reduced-motion</code>. GIF is also limited to 256 colors and is by far the largest. WebCodecs’ <code>ImageDecoder</code> fixes the control problem: it decodes individual frames, which a canvas can play at any speed.</p>
+    </header>
+
+    <div class="vid-grid" id="formats"></div>
+
+    <section class="card">
+      <h2>Frame control with ImageDecoder (WebCodecs)</h2>
+      <div class="row controls">
+        <label>file <select id="file"></select></label>
+        <button class="btn" id="play">Pause</button>
+        <button class="btn" id="step">Step ▶</button>
+        <label>speed <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1" /></label>
+        <label>frame <input type="range" id="frame" min="0" max="1" value="0" /></label>
+        <span class="readout" id="dec-stats"></span>
+      </div>
+      <div class="vid-grid"><figure><canvas id="dec" width="320" height="180" aria-label="The selected animated image, decoded frame by frame"></canvas><figcaption>Decoded by <code>ImageDecoder</code>, drawn with <code>drawImage(VideoFrame)</code>.</figcaption></figure></div>
+    </section>
+
+    <section class="card">
+      <h2>Respecting reduced motion</h2>
+      <p>A <code>&lt;picture&gt;</code> can switch to a still image when the user asks for less motion. Turn on “reduce motion” in your OS (or in DevTools → Rendering → Emulate CSS prefers-reduced-motion) and this one stops:</p>
+      <div class="vid-grid">
+        <figure>
+          <picture>
+            <source srcset="/media/frames/f_000.webp" media="(prefers-reduced-motion: reduce)" />
+            <img src="/media/anim.webp" alt="Drifting color gradients" />
+          </picture>
+          <figcaption><code>&lt;source media="(prefers-reduced-motion: reduce)"&gt;</code> → a still frame</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

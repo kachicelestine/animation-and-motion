@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.12 TresJS</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · Vue</div>
+      <h1>TresJS: Three.js as Vue components</h1>
+      <p>TresJS is React Three Fiber’s idea for Vue. Every Three.js class becomes a <code>&lt;Tres*&gt;</code> element (<code>&lt;TresMesh&gt;</code>, <code>&lt;TresBoxGeometry&gt;</code>), props update the objects reactively, and <code>useLoop().onBeforeRender</code> runs per-frame code outside Vue’s reactivity.</p>
+    </header>
+    <div id="app"></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

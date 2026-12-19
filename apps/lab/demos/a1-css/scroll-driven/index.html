@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1.6 Scroll-driven animations</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A1 · Native CSS</div>
+      <h1>Scroll-driven animations</h1>
+      <p><code>animation-timeline</code> swaps the clock for a scroll position. <code>scroll()</code> tracks a scroller; <code>view()</code> tracks an element crossing the viewport. Scroll down slowly.</p>
+    </header>
+    <div id="support"></div>
+    <section class="hero-parallax">
+      <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+      <h2 class="parallax-title">Parallax with <code>view()</code></h2>
+    </section>
+
+    <h2 class="section-title">Reveal on enter (<code>animation-range: entry</code>)</h2>
+    <div class="reveal-grid">
+      <div class="reveal card">One</div><div class="reveal card">Two</div><div class="reveal card">Three</div>
+      <div class="reveal card">Four</div><div class="reveal card">Five</div><div class="reveal card">Six</div>
+    </div>
+
+    <h2 class="section-title">Image zoom across the whole view range</h2>
+    <div class="zoom-frame"><div class="zoom-img"></div><span>cover 0% → cover 100%</span></div>
+
+    <h2 class="section-title">Horizontal scroll section</h2>
+    <p class="desc">A tall section with a sticky inner track. Its <code>view-timeline</code> moves the track sideways.</p>
+  </main>
+  <section class="h-section">
+    <div class="h-sticky">
+      <div class="h-track">
+        <div class="h-card">01 · scroll()</div><div class="h-card">02 · view()</div><div class="h-card">03 · animation-range</div>
+        <div class="h-card">04 · view-timeline-name</div><div class="h-card">05 · timeline-scope</div><div class="h-card">06 · done</div>
+      </div>
+    </div>
+  </section>
+  <main class="page" style="padding-top:40px">
+    <h2 class="section-title">Named timeline with <code>timeline-scope</code></h2>
+    <p class="desc">The badge (outside the list) is animated by a timeline defined on the list. <code>timeline-scope</code> on a shared parent makes the name visible to both.</p>
+    <div class="scope-wrap">
+      <div class="badge">list progress</div>
+      <div class="named-list">
+        <div>Scroll this list →</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+      </div>
+    </div>
+    <div class="spacer">End of page</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

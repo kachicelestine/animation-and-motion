@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A3.22 Locomotive Scroll v5</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <div class="hud readout" id="hud">progress 0%</div>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">A3 · Smooth scroll</div>
+      <h1>Locomotive Scroll v5</h1>
+      <p>Version 5 is a rewrite: Lenis does the smooth scrolling, and Locomotive adds HTML attributes for parallax and in-view detection. You write <code>data-scroll</code> attributes and almost no JavaScript.</p>
+    </header>
+
+    <h2 class="section-title">Parallax: <code>data-scroll-speed</code></h2>
+    <div class="parallax">
+      <div class="layer" data-scroll data-scroll-speed="-0.3">-0.3</div>
+      <div class="layer" data-scroll data-scroll-speed="0">0</div>
+      <div class="layer" data-scroll data-scroll-speed="0.2">0.2</div>
+      <div class="layer" data-scroll data-scroll-speed="0.5">0.5</div>
+      <div class="layer" data-scroll data-scroll-speed="0.8">0.8</div>
+    </div>
+
+    <h2 class="section-title">In-view classes: <code>data-scroll</code> → <code>.is-inview</code></h2>
+    <div class="reveal-grid">
+      <div class="reveal" data-scroll>once</div>
+      <div class="reveal" data-scroll data-scroll-repeat>repeat</div>
+      <div class="reveal" data-scroll data-scroll-offset="30%, 30%" data-scroll-repeat>offset 30%</div>
+    </div>
+
+    <h2 class="section-title">CSS progress: <code>data-scroll-css-progress</code></h2>
+    <div class="progress-card" data-scroll data-scroll-css-progress>
+      <div class="meter"><div></div></div>
+      <p>Locomotive writes <code>--progress</code> (0 to 1) on this element while it crosses the viewport. The bar and the rotation use only that variable.</p>
+      <div class="spinner"></div>
+    </div>
+
+    <h2 class="section-title">Events: <code>data-scroll-call</code></h2>
+    <div class="call-zone" data-scroll data-scroll-call="zoneEvent" data-scroll-repeat>
+      Scroll past me. I dispatch a <code>zoneEvent</code> event on <code>window</code>.
+      <ol id="calls" class="readout"></ol>
+    </div>
+
+    <div class="spacer">End of page</div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

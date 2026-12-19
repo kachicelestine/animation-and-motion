@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2.21 Shader playground and Vanta</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="../shared.css" />
+  <style>
+    .play { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .play { grid-template-columns: 1fr; } }
+    #code { width: 100%; min-height: 420px; resize: vertical; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 13px/1.5 ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2; }
+    #errors { color: var(--warn); white-space: pre-wrap; margin: 8px 0 0; min-height: 1.5em; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+    .vanta-host { position: relative; height: 340px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    .vanta-host .over { position: absolute; left: 16px; bottom: 16px; z-index: 2; pointer-events: none; }
+    .vanta-host .over h3 { margin: 0; font-size: 28px; letter-spacing: -.02em; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+  </style>
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">C2 · WebGL · shaders</div>
+      <h1>Shader playground and Vanta presets</h1>
+      <p>A fragment shader runs once for every pixel, every frame, in parallel on the GPU. Shadertoy-style effects are only this: a full-screen triangle and a <code>mainImage()</code> function that gets the pixel position plus <code>iTime</code>, <code>iResolution</code> and <code>iMouse</code>. Edit the code and press <b>Run</b> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</p>
+    </header>
+
+    <div class="row controls">
+      <label>preset <select id="preset"></select></label>
+      <button class="btn primary" id="run">Run (Ctrl+Enter)</button>
+      <label><input type="checkbox" id="pause" /> pause time</label>
+      <span class="readout" id="stats"></span>
+    </div>
+    <div class="play">
+      <div>
+        <textarea id="code" spellcheck="false" aria-label="GLSL fragment shader source"></textarea>
+        <pre id="errors" aria-live="polite"></pre>
+      </div>
+      <div class="gl-stage"><canvas id="c" aria-label="Shader output. Move the mouse over it."></canvas></div>
+    </div>
+
+    <h2 class="section-title">Vanta.js: ready-made backgrounds</h2>
+    <p class="desc" style="margin-bottom: 12px">Vanta wraps Three.js effects as one-line website backgrounds: <code>FOG({ el, THREE, color… })</code>. It is no longer actively developed and was built for older Three.js releases; some effects still run on the current version.</p>
+    <div class="row controls">
+      <label>effect <select id="vanta-effect">
+        <option value="fog">FOG (shader)</option>
+        <option value="halo">HALO (shader)</option>
+        <option value="cells">CELLS (shader)</option>
+        <option value="waves">WAVES (mesh)</option>
+        <option value="net">NET (lines)</option>
+      </select></label>
+      <span class="readout" id="vanta-info"></span>
+    </div>
+    <div class="vanta-host" id="vanta"><div class="over"><h3>A hero section</h3><p class="desc">with a Vanta background</p></div></div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

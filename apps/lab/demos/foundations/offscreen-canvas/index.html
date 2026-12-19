@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L.4 OffscreenCanvas in a Web Worker</title>
+  <link rel="stylesheet" href="/src/lab/demo.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="/src/lab/boot.ts"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="demo-header">
+      <div class="eyebrow">L · Foundations · Level 1</div>
+      <h1>OffscreenCanvas in a Web Worker</h1>
+      <p><code>canvas.transferControlToOffscreen()</code> hands a canvas to a worker. The worker runs its own animation loop, so a busy main thread can't stall it.</p>
+    </header>
+    <div class="row" style="margin-bottom:16px">
+      <button class="btn primary" id="block">Block main thread 2 s</button>
+      <span class="readout" id="status"></span>
+    </div>
+    <div class="grid two">
+      <section class="card"><h2>Main thread</h2><canvas id="main" class="particles"></canvas></section>
+      <section class="card" id="worker-card"><h2>Worker (OffscreenCanvas)</h2><canvas id="worker" class="particles"></canvas></section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
